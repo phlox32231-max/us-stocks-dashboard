@@ -1844,5 +1844,21 @@
   });
 })();
 </script>
+<script>
+(function(){
+  var b=document.getElementById('mcOnly'), q=document.getElementById('q');
+  if(!b||!q) return;
+  b.addEventListener('click', function(){
+    var on = b.getAttribute('aria-pressed') !== 'true';
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if(on){
+      var t = document.querySelector('.tab[data-tab="up"]');
+      if(t && t.getAttribute('aria-selected') !== 'true') t.click();
+    }
+    q.value = on ? '초소형' : '';
+    q.dispatchEvent(new Event('input', {bubbles:true}));
+  });
+})();
+</script>
 </body>
 </html>
