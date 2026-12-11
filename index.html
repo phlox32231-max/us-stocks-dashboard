@@ -13,7 +13,7 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<title>미국 급등주 · 2026-12-11 본장</title>
+<title>미국 급등주 · 2026-12-11 정규장 마감</title>
 <style>
   :root{
     --bg:#f4f5f7;--card:#ffffff;--tx:#15181d;--tx2:#4d5563;--tx3:#6b7585;--line:#e9ecf1;
@@ -262,625 +262,584 @@
 </head>
 <body>
 <div class="app">  <header class="hero">
-    <p class="kick">🌙 소미 님 전용 · 2026년 12월 11일(금) 미국 본장 초반 · 한국 12/12 00:05</p>
-    <h1>어제 -3% 폭락 다음 날 — 지수는 보합, 유가 -6.7%에 항공주만 +10%, 초소형 수급주는 프리장 상승분을 반납했어요 <span>나스닥 +0.2% · 필반도체 +1.4% · 원/달러 1,326.9원</span></h1>
-    <div class="mkt"><span>나스닥 <b class="u">23,377 +0.2%</b></span><span>S&amp;P500 <b class="u">7,049 +0.0%</b></span><span>다우 <b class="u">49,158 +0.0%</b></span><span>러셀2000 <b class="d">2,649 -0.2%</b></span><span>필반도체 <b class="u">8,916 +1.4%</b></span><span>VIX <b>26.2</b></span><span>원/달러 <b>1,326.9</b></span><span>WTI <b class="d">76.44 -6.7%</b></span></div>
+    <p class="kick">🌙 소미 님 전용 · 2026년 12월 11일(금) 정규장 마감 · 한국 12/12 07:07</p>
+    <h1>한국은 '검은 금요일'(-5.36%)인데 미국은 반등 — 브로드컴 실적에 반도체 +4.2%, 기름값 -6%에 항공주 +7~10% <span>12/11 정규장 마감 · 나스닥 +1.08% · 필반도체 +4.24%</span></h1>
+    <div class="mkt"><span>나스닥 <b class="u">23,588 +1.08%</b></span><span>S&amp;P500 <b class="u">7,066 +0.28%</b></span><span>다우 <b class="d">48,994 -0.32%</b></span><span>러셀2000 <b class="d">2,646 -0.26%</b></span><span>필반도체 <b class="u">9,168 +4.24%</b></span><span>VIX <b class="u">23.25 -11.4%</b></span><span>원/달러 <b class="d">1,327.0</b></span><span>WTI <b class="d">76.97 -6.03%</b></span></div>
     <a class="diag" href="./diagnose.html"><span aria-hidden="true">🔍</span> 종목 진단 <span class="ar">점수·적정가·매수 신호 →</span></a>
   </header>
 
   <div class="srchbar">
     <div class="searchbox">
       <span class="mag" aria-hidden="true">🔍</span>
-      <input id="q" type="search" inputmode="search" placeholder="종목명·티커로 찾기 (예: 스티치, 솔루나, SFIX, 항공)"
+      <input id="q" type="search" inputmode="search" placeholder="종목명·티커로 찾기 (예: 케이블, 스티치, SOXL, 엔비디아)"
              autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="종목 검색" />
       <button type="button" id="clr" class="clr" hidden aria-label="검색어 지우기">✕</button>
     </div>
     <div class="tabs" role="tablist">
-      <button type="button" class="tab on" data-tab="up" role="tab" aria-selected="true">🔥 본장 급등 <span class="cnt">20</span></button>
-      <button type="button" class="tab" data-tab="kr" role="tab" aria-selected="false">🇰🇷 서학개미 인기 <span class="cnt">21</span></button>
+      <button type="button" class="tab on" data-tab="up" role="tab" aria-selected="true">🔥 정규장 마감 급등 <span class="cnt">19</span></button>
+      <button type="button" class="tab" data-tab="kr" role="tab" aria-selected="false">🇰🇷 서학개미 인기 <span class="cnt">17</span></button>
     </div>
     <div class="mcf">
-      <button type="button" id="mcOnly" class="mcbtn" aria-pressed="false">⚠️ 초소형 15곳만 보기</button>
-      <span class="mchint">초소형(시총 3억 달러 미만)은 거래가 얇아 등락률 의미가 작아요</span>
-    </div>
-  </div>
-
-  <div class="ext" id="ext" hidden>
-    <h3>‘<span id="extq"></span>’ 실시간으로 확인</h3>
-    <p>가격은 몇 초 만에 바뀌어요. 실시간 시세는 아래에서 바로 보세요.</p>
-    <div class="rt">
-      <a class="rtbtn toss" id="lkToss" href="https://www.tossinvest.com/" target="_blank" rel="noopener">토스증권 <span class="ar">↗</span></a>
-      <a class="rtbtn yahoo" id="lkYahoo" href="https://finance.yahoo.com/" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
-      <a class="rtbtn naver" id="lkNaver" href="https://finance.naver.com/" target="_blank" rel="noopener">네이버 금융 <span class="ar">↗</span></a>
+      <button type="button" id="mcOnly" class="mcbtn" aria-pressed="false">⚠️ 초소형주만 보기</button>
+      <span class="mchint">초소형(시총 1억 달러 미만)은 체결이 얇아 등락률 의미가 작아요</span>
     </div>
   </div>
 
   <main>
     <details class="gist" id="gist" open>
-      <summary><span aria-hidden="true">📌</span> 12/11 본장 초반 3줄 요약 <span class="chev" aria-hidden="true">▾</span></summary>
+      <summary><span aria-hidden="true">📌</span> 12/11 정규장 마감 3줄 요약 <span class="chev" aria-hidden="true">▾</span></summary>
       <ol>
-<li><b>어제의 -3% 폭락이 오늘은 멈췄어요(보합)</b> — 나스닥 <b>+0.2%</b>·S&amp;P500 <b>+0.0%</b>·다우 <b>+0.0%</b>, 중소형 러셀2000은 <b>-0.2%</b>로 아직 약해요. 반도체만 <b>필라델피아 +1.4%</b>로 반등했는데, <b>브로드컴</b>이 어제 밤 4분기 매출 <b>$354억(+97%)</b>·AI 반도체 매출 <b>$223억(+245%)</b>을 내고 내년 AI 매출 전망을 <b>$1,250억</b>으로 올린 덕이에요(브로드컴 +3.0%).</li>
-<li><b>오늘 돈이 움직인 곳은 ‘유가 -6.7%’예요</b> — 이스라엘 의회가 네타냐후를 밀어내고 <b>아이젠코트 소수정부</b>를 승인했고, 미국 하원은 이란 군사행동 중단 결의를 통과시켰어요. WTI <b>$76.44(-6.7%)</b>로 8월 이후 최저, 항공유 값이 내려가며 항공주가 폭등했어요: <b>알래스카 +10.5%(52주 신고가)·프런티어 +9.6%·제트블루 +8.3%·사우스웨스트 +7.7%·유나이티드 +7.5%·아메리칸 +7.0%</b>, 항공 ETF(JETS) +5.8%, 크루즈·여행주도 동반 상승이에요.</li>
-<li><b>급등 20곳 중 15곳이 초소형 — 프리장에 뛴 종목은 본장에서 반납했어요</b> — TRNR은 프리장 +158% → 지금 <b>-24%</b>, DRMA 프리장 +58% → <b>-28%</b>, 코셉트(CORT)는 프리장 고점 $95(+38%) → <b>+7.8%</b>, 솔루나는 프리장 +58% → +36%예요. 반면 <b>실적(SFIX +38%)·AI 데이터센터 임대 계약(SLNH +36%)·합병(ARTV +17%)</b>처럼 숫자로 확인된 종목은 자리를 지켰어요. 오늘 급등 20곳 중 1주가 5만 원을 넘는 곳은 <b>알래스카 항공(5만 1,400원)</b> 하나뿐이고, 나머지 19곳은 1주 <b>1만 2,200원 이하</b>예요.</li>
+<li><b>브로드컴이 반도체를 살렸어요</b> — 브로드컴이 밤사이 4분기 매출 <b>$354억(+97%)</b>·AI 반도체 매출 <b>$223억(+245%)</b>을 내고 내년 AI 매출 전망을 <b>$1,250억</b>으로 올렸어요. 필라델피아 반도체 <b>+4.24%</b>, 나스닥 <b>+1.08%</b>(23,588), S&amp;P500 <b>+0.28%</b>로 반등했고 <b>VIX는 26.23 → 23.25(-11.4%)</b>로 진정됐어요. 다우는 <b>-0.32%</b>로 갈렸어요.</li>
+<li><b>오늘의 진짜 재료는 '기름값 -6%'였어요</b> — WTI가 <b>$76.97(-6.03%)</b>로 무너졌어요. 미국 의회의 이란 추가 지원 예산 논의와 이스라엘 새 총리(가디 아이젠코트) 선출로 확전 위험이 줄었다는 해석이 붙었어요. 그래서 항공주가 일제히 폭등했어요 — <b>알래스카 +10.3%·사우스웨스트 +7.5%·유나이티드 +7.3%·델타 +6.2%·제트블루 +7.2%</b>.</li>
+<li><b>그래도 급등 상위는 '초소형 수급'이 차지했어요</b> — <b>케이블원 +168.7%</b>(부도 고비 넘김·5,512만 주), <b>그린레인 +137.1%</b>(전략 검토), <b>Z스퀘어드 +79.6%</b>(무공시). 실적이 확인된 건 <b>스티치 픽스 +55.4%</b>(1분기 서프라이즈)와 <b>마이크론 +6.6%</b>(바이백 제한 만료)였어요. 19곳 중 <b>14곳이 시총 1억 달러 미만</b>이고, 이스라엘 기업 1곳(XTLB +54.9%)은 빼서 맨 아래에 적었어요.</li>
       </ol>
     </details>
 
     <details class="gist" id="cmp">
       <summary><span aria-hidden="true">🌏</span> 시황 숫자로 보기 · 오늘 무슨 일 · 이스라엘 제외 <span class="chev" aria-hidden="true">▾</span></summary>
-      <div class="facts"><div><span>나스닥</span><b class="u">23,377.27 (+0.18%)</b></div><div><span>S&amp;P500</span><b class="u">7,049.20 (+0.04%)</b></div><div><span>다우</span><b class="u">49,158.04 (+0.02%)</b></div><div><span>러셀2000(중소형)</span><b class="d">2,648.60 (-0.17%)</b></div><div><span>필라델피아 반도체</span><b class="u">8,915.84 (+1.38%)</b></div><div><span>VIX(공포지수)</span><b>26.16 (-0.27%)</b></div><div><span>미 국채 10년물</span><b>4.879%</b></div><div><span>달러 인덱스</span><b class="d">105.39 (-0.26%)</b></div><div><span>원/달러</span><b>1,326.9원 (-0.25%)</b></div><div><span>WTI 원유</span><b class="d">$76.44 (-6.68%)</b></div><div><span>코스피 (12/11 마감)</span><b class="d">5,064.32 (-5.35%)</b></div><div><span>코스닥 (12/11 마감)</span><b class="d">707.88 (-3.52%)</b></div></div>
-      <p class="src" style="margin:8px 0 0"><b>오늘 무슨 일이</b> — ① <b>유가가 무너졌어요.</b> 이스라엘 의회가 네타냐후 총리를 밀어내고 <b>가디 아이젠코트</b>의 소수정부를 승인했고(대이란 강경책 완화 기대), 미 하원은 이란 군사행동에 의회 승인을 요구하는 결의를 통과시켰어요. WTI $76.4(-6.7%)·브렌트도 -5%대로 8월 이후 최저, 주간으로 7% 하락이에요. ② <b>AI 자금줄 걱정은 아직 진행형.</b> 엔비디아가 투자한 Nscale의 데이터센터 공사 중단에 이어 자금 조달 협의 소식이 나왔고, 구글(-3.6%)·플래닛랩스(-14%)·델(-8%)처럼 AI 인프라에 많이 걸린 종목이 빠졌어요. ③ <b>그 와중에 브로드컴이 실적으로 반도체를 살렸어요.</b> 4분기 매출 $354억(+97%), AI 반도체 $223억(+245%), 내년 AI 매출 전망 $1,250억 상향, $200억 자사주 매입까지 — 반도체 지수가 +1.4%예요. ④ <b>연준은 여전히 매파.</b> 어제 25bp 인상을 포함해 추가 인상 시사가 이어지며 10년물 4.88%, VIX 26이에요.</p>
-      <p class="src" style="margin:8px 0 0"><b>소미 님께 중요한 것</b> — 오늘 국내장은 <b>코스피 -5.35%(5,064.32)</b>로 크게 빠졌는데, 미국은 보합으로 버티고 있어요(코스피 3배 ETF KORU -5.2%). <b>미국은 ‘지수’가 아니라 ‘재료별’로 갈린 하루</b>예요 — 유가가 내려 항공·여행이 오르고, AI 인프라에 걸린 돈은 빠지고, 실적 낸 회사만 올라요. 지금 급등 상위 20곳은 <b>1주 4,000원대 이하가 대부분</b>이고 30분 만에 20~80%씩 움직여요. <b>오늘은 사기보다 ‘어디로 갈라졌는지’ 보는 날</b>로 잡는 게 좋아요.</p>
-      <p class="src" style="margin:8px 0 0"><b>🇮🇱 이스라엘 기업이라 제외함</b> — 오늘 상승률 상위권에 이스라엘 본사 기업이 있었어요: <b>XTLB(XTL 바이오파마) +56.6%</b>(거래량 3,500만 주, 전체 2위), <b>BRNX(브렌엑스) +23.4%</b>(2,890만 주), <b>NNOX(나노엑스) +8.2%</b>, <b>QTEX(큐트렉스) +3.9%</b>, <b>MBLY(모빌아이) +5.3%</b>. 소미 님 지시대로 순위에서 빼고 여기에만 적어요. 앞으로도 목록의 모든 종목에 본사 국가를 표기하고, 이스라엘 기업은 후보에서 제외할게요.</p>
-      <p class="src" style="margin:8px 0 0"><b>참고(뽑은 기준)</b> — 나스닥·뉴욕증권거래소·AMEX 상장 보통주 중 <b>시총 100만 달러 이상, 본장 거래량 15만 주 이상</b>을 모아 등락률 순으로 20곳을 골랐어요. 장외(OTC) 종목과 호가만 있는 종목, 이스라엘 기업은 뺐고 <b>초소형주는 빼지 않았어요</b>(⚠️ 표시). 프리장 상승률은 19:30·20:20 브리핑에 적었던 값을 그대로 비교했어요.</p>
+      <div class="facts"><div><span>나스닥</span><b class="u">23,587.96 (+1.08%)</b></div><div><span>S&amp;P500</span><b class="u">7,066.17 (+0.28%)</b></div><div><span>다우존스</span><b class="d">48,993.88 (-0.32%)</b></div><div><span>필라델피아 반도체</span><b class="u">9,167.84 (+4.24%)</b></div><div><span>러셀2000</span><b class="d">2,646.16 (-0.26%)</b></div><div><span>VIX(공포지수)</span><b class="u">23.25 (-11.36%)</b></div><div><span>미 국채 10년물</span><b class="u">4.883% (-4.6bp)</b></div><div><span>달러 인덱스</span><b class="u">105.51 (-0.16%)</b></div><div><span>원/달러</span><b class="d">1,327.0원 (+0.56%)</b></div><div><span>WTI(1월물)</span><b class="d">$76.97 (-6.03%)</b></div><div><span>비트코인</span><b class="d">6,319만 원 (-0.69%)</b></div><div><span>코스피 (12/11 마감)</span><b class="d">5,064.32 (-5.36%)</b></div></div>
+      <p class="src" style="margin:8px 0 0"><b>오늘 무슨 일이</b> — 어제(12/10) 미국 3대 지수가 -3% 무너진 원인이던 'AI 설비투자 자금줄' 우려를 브로드컴 실적이 하루 만에 눌렀어요. 브로드컴은 4분기 매출 $354억(+97%), AI 반도체 매출 $223억(+245%), 내년 AI 매출 전망 $1,250억을 내놨고 주가는 <b>+7.7%($347)</b> 올랐어요. 여기에 유가가 -6% 빠지며 항공·여행주가 폭등했고, 11월 CPI가 3.7%로 확인된 뒤 '금리 인상이 길어질 것'이라는 부담도 일부 풀렸어요(10년물 4.883%, -4.6bp). 다만 다우는 -0.32%로, 방어주·산업재는 아직 무거웠어요.</p>
+      <p class="src" style="margin:8px 0 0"><b>한국은 반대였어요</b> — 같은 날 국내장은 <b>'검은 금요일'</b>이었어요. 코스피 <b>5,064.32(-5.36%)</b>·코스닥 <b>707.88(-3.53%)</b>로, 오전 9시 7분 <b>매도 사이드카</b>까지 걸렸어요. 외국인이 <b>2조 6,909억 원</b>을 순매도(6거래일 연속)했고 삼성전자 -5.89%·SK하이닉스 -8.12%였어요. 미국이 반등한 만큼 <b>월요일(12/14) 국내장은 반등 출발 가능성</b>이 있지만, 외국인 매도가 멈추는지가 먼저예요.</p>
+      <p class="src" style="margin:8px 0 0"><b>🇮🇱 이스라엘 기업이라 제외함</b> — <b>XTLB(XTL 바이오파마슈티컬스)</b> 1.89달러 <b>+54.92%</b>(거래 4,759만 주·시총 519만 달러)는 본사가 이스라엘이라 순위에서 빼고 여기에만 적었어요. 이번 상위 20곳 중 이스라엘 기업은 이 1곳이에요.</p>
+      <p class="src" style="margin:8px 0 0"><b>참고</b> — 상위 19곳 중 14곳이 시총 1억 달러 미만이에요. 오늘 30% 넘게 오른 종목 절반은 <b>하루 거래가 10만 주 안팎</b>(BLIV 2만·RPGL 2.6만·TANH 4만·PED 9.3만·LZMH 12.8만)이라, 등락률은 '가격'이 아니라 '호가'예요.</p>
     </details>
 
     <ul class="list" id="listUp">
-<li class="ghead"><b>🔥 미국 본장 급등 20곳</b> 12/11 본장 초반 · 한국 12/12 00:05 기준 · TOP 20 전원 포함 (이스라엘 5곳 제외)<span>재료 확인(SFIX·SLNH·ARTV·MEI·ALK) vs 무공시 수급(OLOX·PASW·NXL·YSXT·NXAT·PMEC)</span></li>
-<li class="row" role="button" tabindex="0" data-i="0" data-key="OLOX" data-s="올레녹스 인더스트리즈 OLOX 텍사스 에너지·발전·비트코인 채굴 🇺🇸 미국 초소형" aria-label="올레녹스 인더스트리즈 +82.13% 상세 보기"><span class="num">1</span><div class="nm"><b>올레녹스 인더스트리즈</b><span>OLOX · 🇺🇸 텍사스 에너지·발전·비트코인 채굴</span></div><span class="pct u">+82.13%</span><span class="sig">🔴</span></li>
-<li class="row" role="button" tabindex="0" data-i="1" data-key="SFIX" data-s="스티치 픽스 SFIX AI 스타일링 의류 구독 🇺🇸 미국" aria-label="스티치 픽스 +38.29% 상세 보기"><span class="num">2</span><div class="nm"><b>스티치 픽스</b><span>SFIX · 🇺🇸 AI 스타일링 의류 구독</span></div><span class="pct u">+38.29%</span><span class="sig">🟢</span></li>
-<li class="row" role="button" tabindex="0" data-i="2" data-key="PASW" data-s="핑안 바이오메디컬 PASW 항암 특허 포트폴리오 🇭🇰 홍콩 초소형" aria-label="핑안 바이오메디컬 +37.33% 상세 보기"><span class="num">3</span><div class="nm"><b>핑안 바이오메디컬</b><span>PASW · 🇭🇰 항암 특허 포트폴리오</span></div><span class="pct u">+37.33%</span><span class="sig">🔴</span></li>
-<li class="row" role="button" tabindex="0" data-i="3" data-key="SLNH" data-s="솔루나 홀딩스 SLNH 그린에너지 데이터센터·비트코인 🇺🇸 미국 초소형" aria-label="솔루나 홀딩스 +36.09% 상세 보기"><span class="num">4</span><div class="nm"><b>솔루나 홀딩스</b><span>SLNH · 🇺🇸 그린에너지 데이터센터·비트코인</span></div><span class="pct u">+36.09%</span><span class="sig">🟡</span></li>
-<li class="row" role="button" tabindex="0" data-i="4" data-key="NXL" data-s="넥살린 테크놀로지 NXL 불면증 뇌자극 의료기기 🇺🇸 미국 초소형" aria-label="넥살린 테크놀로지 +34.48% 상세 보기"><span class="num">5</span><div class="nm"><b>넥살린 테크놀로지</b><span>NXL · 🇺🇸 불면증 뇌자극 의료기기</span></div><span class="pct u">+34.48%</span><span class="sig">🔴</span></li>
-<li class="row" role="button" tabindex="0" data-i="5" data-key="YSXT" data-s="YSX 테크 YSXT 중국 보험·금융 IT 🇨🇳 중국 초소형" aria-label="YSX 테크 +32.93% 상세 보기"><span class="num">6</span><div class="nm"><b>YSX 테크</b><span>YSXT · 🇨🇳 중국 보험·금융 IT</span></div><span class="pct u">+32.93%</span><span class="sig">🔴</span></li>
-<li class="row" role="button" tabindex="0" data-i="6" data-key="PMEC" data-s="프라임치 홀딩스 PMEC 싱가포르 청소로봇·시설관리 🇸🇬 싱가포르 초소형" aria-label="프라임치 홀딩스 +24.74% 상세 보기"><span class="num">7</span><div class="nm"><b>프라임치 홀딩스</b><span>PMEC · 🇸🇬 싱가포르 청소로봇·시설관리</span></div><span class="pct u">+24.74%</span><span class="sig">🔴</span></li>
-<li class="row" role="button" tabindex="0" data-i="7" data-key="SDA" data-s="썬카 테크놀로지 SDA 중국 자동차보험 부가서비스·IT 🇨🇳 중국 초소형" aria-label="썬카 테크놀로지 +22.59% 상세 보기"><span class="num">8</span><div class="nm"><b>썬카 테크놀로지</b><span>SDA · 🇨🇳 중국 자동차보험 부가서비스·IT</span></div><span class="pct u">+22.59%</span><span class="sig">🔴</span></li>
-<li class="row" role="button" tabindex="0" data-i="8" data-key="CABO" data-s="케이블 원 CABO 미국 케이블·인터넷 🇺🇸 미국 초소형" aria-label="케이블 원 +22.11% 상세 보기"><span class="num">9</span><div class="nm"><b>케이블 원</b><span>CABO · 🇺🇸 미국 케이블·인터넷</span></div><span class="pct u">+22.11%</span><span class="sig">🔴</span></li>
-<li class="row" role="button" tabindex="0" data-i="9" data-key="GVH" data-s="글로바벤드 홀딩스 GVH 호주 물류·이커머스 🇦🇺 호주 초소형" aria-label="글로바벤드 홀딩스 +21.43% 상세 보기"><span class="num">10</span><div class="nm"><b>글로바벤드 홀딩스</b><span>GVH · 🇦🇺 호주 물류·이커머스</span></div><span class="pct u">+21.43%</span><span class="sig">🔴</span></li>
-<li class="row" role="button" tabindex="0" data-i="10" data-key="NXAT" data-s="넥서스 어드밴스드 테크놀로지스 NXAT 케이맨 껍데기 회사 🇰🇾 케이맨제도 초소형" aria-label="넥서스 어드밴스드 테크놀로지스 +19.15% 상세 보기"><span class="num">11</span><div class="nm"><b>넥서스 어드밴스드 테크놀로지스</b><span>NXAT · 🇰🇾 케이맨 껍데기 회사</span></div><span class="pct u">+19.15%</span><span class="sig">🔴</span></li>
-<li class="row" role="button" tabindex="0" data-i="11" data-key="SPWR" data-s="선파워 SPWR 미국 태양광 🇺🇸 미국 초소형" aria-label="선파워 +18.91% 상세 보기"><span class="num">12</span><div class="nm"><b>선파워</b><span>SPWR · 🇺🇸 미국 태양광</span></div><span class="pct u">+18.91%</span><span class="sig">🔴</span></li>
-<li class="row" role="button" tabindex="0" data-i="12" data-key="MEI" data-s="메소드 일렉트로닉스 MEI 자동차·데이터센터 커넥터 🇺🇸 미국 초소형" aria-label="메소드 일렉트로닉스 +17.55% 상세 보기"><span class="num">13</span><div class="nm"><b>메소드 일렉트로닉스</b><span>MEI · 🇺🇸 자동차·데이터센터 커넥터</span></div><span class="pct u">+17.55%</span><span class="sig">🟡</span></li>
-<li class="row" role="button" tabindex="0" data-i="13" data-key="ARTV" data-s="아티바 바이오테라퓨틱스 ARTV NK세포 항암 치료제 🇺🇸 미국 초소형" aria-label="아티바 바이오테라퓨틱스 +17.43% 상세 보기"><span class="num">14</span><div class="nm"><b>아티바 바이오테라퓨틱스</b><span>ARTV · 🇺🇸 NK세포 항암 치료제</span></div><span class="pct u">+17.43%</span><span class="sig">🟡</span></li>
-<li class="row" role="button" tabindex="0" data-i="14" data-key="WNW" data-s="메이우 테크놀로지 WNW 중국 생활가전·온라인 유통 🇨🇳 중국 초소형" aria-label="메이우 테크놀로지 +17.30% 상세 보기"><span class="num">15</span><div class="nm"><b>메이우 테크놀로지</b><span>WNW · 🇨🇳 중국 생활가전·온라인 유통</span></div><span class="pct u">+17.30%</span><span class="sig">🔴</span></li>
-<li class="row" role="button" tabindex="0" data-i="15" data-key="MATH" data-s="메탈파 테크놀로지 MATH 홍콩 디지털자산 금융 🇭🇰 홍콩 초소형" aria-label="메탈파 테크놀로지 +11.46% 상세 보기"><span class="num">16</span><div class="nm"><b>메탈파 테크놀로지</b><span>MATH · 🇭🇰 홍콩 디지털자산 금융</span></div><span class="pct u">+11.46%</span><span class="sig">🔴</span></li>
-<li class="row" role="button" tabindex="0" data-i="16" data-key="ALK" data-s="알래스카 항공 ALK 미국 항공사 🇺🇸 미국" aria-label="알래스카 항공 +10.50% 상세 보기"><span class="num">17</span><div class="nm"><b>알래스카 항공</b><span>ALK · 🇺🇸 미국 항공사</span></div><span class="pct u">+10.50%</span><span class="sig">🟡</span></li>
-<li class="row" role="button" tabindex="0" data-i="17" data-key="ULCC" data-s="프런티어 그룹 ULCC 미국 저가항공(프런티어) 🇺🇸 미국" aria-label="프런티어 그룹 +9.64% 상세 보기"><span class="num">18</span><div class="nm"><b>프런티어 그룹</b><span>ULCC · 🇺🇸 미국 저가항공(프런티어)</span></div><span class="pct u">+9.64%</span><span class="sig">🟡</span></li>
-<li class="row" role="button" tabindex="0" data-i="18" data-key="FNKO" data-s="펀코 FNKO 피규어·캐릭터 굿즈 🇺🇸 미국" aria-label="펀코 +9.53% 상세 보기"><span class="num">19</span><div class="nm"><b>펀코</b><span>FNKO · 🇺🇸 피규어·캐릭터 굿즈</span></div><span class="pct u">+9.53%</span><span class="sig">🟡</span></li>
-<li class="row" role="button" tabindex="0" data-i="19" data-key="CAL" data-s="캘러리스 CAL 신발(Famous Footwear) 🇺🇸 미국" aria-label="캘러리스 +8.37% 상세 보기"><span class="num">20</span><div class="nm"><b>캘러리스</b><span>CAL · 🇺🇸 신발(Famous Footwear)</span></div><span class="pct u">+8.37%</span><span class="sig">🟡</span></li></ul>
+<li class="ghead"><b>🔥 미국 정규장 마감 급등 19곳</b> 12/11(금) 정규장 마감 · TOP 20 중 이스라엘 1곳 제외<span>실적(스티치 픽스·마이크론) vs 생존·수급(케이블원·그린레인·Z스퀘어드)</span></li>
+<li class="row" role="button" tabindex="0" data-i="0" data-key="CABO" data-s="케이블 원 CABO 미국 케이블 인터넷·TV 🇺🇸 미국(애리조나 피닉스) 초소형" aria-label="케이블 원 +168.71% 상세 보기"><span class="num">1</span><div class="nm"><b>케이블 원</b><span>CABO · 🇺🇸 미국 케이블 인터넷·TV</span></div><span class="pct u">+168.71%</span><span class="sig">🟡</span></li>
+<li class="row" role="button" tabindex="0" data-i="1" data-key="GNLN" data-s="그린레인 홀딩스 GNLN 베라체인(BERA) 코인 보유 🇺🇸 미국(플로리다 보카레이턴) 초소형" aria-label="그린레인 홀딩스 +137.11% 상세 보기"><span class="num">2</span><div class="nm"><b>그린레인 홀딩스</b><span>GNLN · 🇺🇸 베라체인(BERA) 코인 보유</span></div><span class="pct u">+137.11%</span><span class="sig">🟡</span></li>
+<li class="row" role="button" tabindex="0" data-i="2" data-key="ZSQR" data-s="Z 스퀘어드 ZSQR 도지코인 채굴·AI 데이터센터 🇺🇸 미국(플로리다 포트로더데일)" aria-label="Z 스퀘어드 +79.64% 상세 보기"><span class="num">3</span><div class="nm"><b>Z 스퀘어드</b><span>ZSQR · 🇺🇸 도지코인 채굴·AI 데이터센터</span></div><span class="pct u">+79.64%</span><span class="sig">🔴</span></li>
+<li class="row" role="button" tabindex="0" data-i="3" data-key="PASW" data-s="핑안 바이오메디컬 PASW 의류 공급망 관리(중국·홍콩) 🇭🇰 홍콩 초소형" aria-label="핑안 바이오메디컬 +61.31% 상세 보기"><span class="num">4</span><div class="nm"><b>핑안 바이오메디컬</b><span>PASW · 🇭🇰 의류 공급망 관리(중국·홍콩)</span></div><span class="pct u">+61.31%</span><span class="sig">🔴</span></li>
+<li class="row" role="button" tabindex="0" data-i="4" data-key="TANH" data-s="탄테크 홀딩스 TANH 대나무 숯 생활용품 🇨🇳 중국(저장성 리수이) 초소형" aria-label="탄테크 홀딩스 +60.47% 상세 보기"><span class="num">5</span><div class="nm"><b>탄테크 홀딩스</b><span>TANH · 🇨🇳 대나무 숯 생활용품</span></div><span class="pct u">+60.47%</span><span class="sig">🔴</span></li>
+<li class="row" role="button" tabindex="0" data-i="5" data-key="SFIX" data-s="스티치 픽스 SFIX AI 온라인 스타일링 🇺🇸 미국(샌프란시스코)" aria-label="스티치 픽스 +55.41% 상세 보기"><span class="num">6</span><div class="nm"><b>스티치 픽스</b><span>SFIX · 🇺🇸 AI 온라인 스타일링</span></div><span class="pct u">+55.41%</span><span class="sig">🟢</span></li>
+<li class="row" role="button" tabindex="0" data-i="6" data-key="FISN" data-s="딥 피션 FISN 지하 1마일 소형 원자로 🇺🇸 미국(캘리포니아)" aria-label="딥 피션 +51.79% 상세 보기"><span class="num">7</span><div class="nm"><b>딥 피션</b><span>FISN · 🇺🇸 지하 1마일 소형 원자로</span></div><span class="pct u">+51.79%</span><span class="sig">🟡</span></li>
+<li class="row" role="button" tabindex="0" data-i="7" data-key="GVH" data-s="글로버벤드 GVH 크로스보더 물류 🇦🇺 호주(퍼스) 초소형" aria-label="글로버벤드 +51.45% 상세 보기"><span class="num">8</span><div class="nm"><b>글로버벤드</b><span>GVH · 🇦🇺 크로스보더 물류</span></div><span class="pct u">+51.45%</span><span class="sig">🔴</span></li>
+<li class="row" role="button" tabindex="0" data-i="8" data-key="PMEC" data-s="프라임크 홀딩스 PMEC 시설관리·청소로봇 🇸🇬 싱가포르 초소형" aria-label="프라임크 홀딩스 +51.26% 상세 보기"><span class="num">9</span><div class="nm"><b>프라임크 홀딩스</b><span>PMEC · 🇸🇬 시설관리·청소로봇</span></div><span class="pct u">+51.26%</span><span class="sig">🔴</span></li>
+<li class="row" role="button" tabindex="0" data-i="9" data-key="RMSG" data-s="리얼 메신저 RMSG 부동산 채팅 플랫폼 🇺🇸 미국(캘리포니아 코스타메사) 초소형" aria-label="리얼 메신저 +48.94% 상세 보기"><span class="num">10</span><div class="nm"><b>리얼 메신저</b><span>RMSG · 🇺🇸 부동산 채팅 플랫폼</span></div><span class="pct u">+48.94%</span><span class="sig">🔴</span></li>
+<li class="row" role="button" tabindex="0" data-i="10" data-key="AIIO" data-s="로보AI AIIO AI·로보틱스(두바이) 🇦🇪 아랍에미리트(두바이) 초소형" aria-label="로보AI +46.82% 상세 보기"><span class="num">11</span><div class="nm"><b>로보AI</b><span>AIIO · 🇦🇪 AI·로보틱스(두바이)</span></div><span class="pct u">+46.82%</span><span class="sig">🟡</span></li>
+<li class="row" role="button" tabindex="0" data-i="11" data-key="AUC" data-s="ATIF 홀딩스 AUC 상장자문·금 토큰화 🇺🇸 미국(캘리포니아 어바인)" aria-label="ATIF 홀딩스 +37.38% 상세 보기"><span class="num">12</span><div class="nm"><b>ATIF 홀딩스</b><span>AUC · 🇺🇸 상장자문·금 토큰화</span></div><span class="pct u">+37.38%</span><span class="sig">🟡</span></li>
+<li class="row" role="button" tabindex="0" data-i="12" data-key="BLIV" data-s="비라이브 BLIV 라이브커머스 SaaS 🇸🇬 싱가포르 초소형" aria-label="비라이브 +37.16% 상세 보기"><span class="num">13</span><div class="nm"><b>비라이브</b><span>BLIV · 🇸🇬 라이브커머스 SaaS</span></div><span class="pct u">+37.16%</span><span class="sig">🔴</span></li>
+<li class="row" role="button" tabindex="0" data-i="13" data-key="PSIG" data-s="PS 인터내셔널 PSIG 항공·해상 화물운송 🇭🇰 홍콩(구룡베이) 초소형" aria-label="PS 인터내셔널 +35.37% 상세 보기"><span class="num">14</span><div class="nm"><b>PS 인터내셔널</b><span>PSIG · 🇭🇰 항공·해상 화물운송</span></div><span class="pct u">+35.37%</span><span class="sig">🔴</span></li>
+<li class="row" role="button" tabindex="0" data-i="14" data-key="VEEA" data-s="비아 VEEA 엣지컴퓨팅·보안연결 🇺🇸 미국(뉴욕) 초소형" aria-label="비아 +34.16% 상세 보기"><span class="num">15</span><div class="nm"><b>비아</b><span>VEEA · 🇺🇸 엣지컴퓨팅·보안연결</span></div><span class="pct u">+34.16%</span><span class="sig">🔴</span></li>
+<li class="row" role="button" tabindex="0" data-i="15" data-key="ELPW" data-s="이롱 파워 ELPW 고출력 리튬이온 배터리 🇨🇳 중국(장시성 난창) 초소형" aria-label="이롱 파워 +33.33% 상세 보기"><span class="num">16</span><div class="nm"><b>이롱 파워</b><span>ELPW · 🇨🇳 고출력 리튬이온 배터리</span></div><span class="pct u">+33.33%</span><span class="sig">🔴</span></li>
+<li class="row" role="button" tabindex="0" data-i="16" data-key="LZMH" data-s="LZ 테크놀로지 LZMH 중국 스마트 커뮤니티·광고 🇨🇳 중국 초소형" aria-label="LZ 테크놀로지 +30.56% 상세 보기"><span class="num">17</span><div class="nm"><b>LZ 테크놀로지</b><span>LZMH · 🇨🇳 중국 스마트 커뮤니티·광고</span></div><span class="pct u">+30.56%</span><span class="sig">🔴</span></li>
+<li class="row" role="button" tabindex="0" data-i="17" data-key="PED" data-s="PEDEVCO PED 미국 원유·가스 개발 🇺🇸 미국(텍사스 휴스턴)" aria-label="PEDEVCO +29.99% 상세 보기"><span class="num">18</span><div class="nm"><b>PEDEVCO</b><span>PED · 🇺🇸 미국 원유·가스 개발</span></div><span class="pct u">+29.99%</span><span class="sig">🟡</span></li>
+<li class="row" role="button" tabindex="0" data-i="18" data-key="RPGL" data-s="리퍼블릭 파워 RPGL 싱가포르 ERP·RWA 🇸🇬 싱가포르 초소형" aria-label="리퍼블릭 파워 +29.98% 상세 보기"><span class="num">19</span><div class="nm"><b>리퍼블릭 파워</b><span>RPGL · 🇸🇬 싱가포르 ERP·RWA</span></div><span class="pct u">+29.98%</span><span class="sig">🔴</span></li></ul>
 
 <ul class="list" id="listKr" hidden>
-<li class="ghead"><b>🇰🇷 서학개미 인기·거래상위 21곳</b> 토스증권 해외 실시간 거래대금·급상승 순위 (한국 12/11 23:57 표시값)<span>거래대금 1위 SOXL(+3.5%) · 3위 엔비디아(-0.4%) · 급상승 1위 스티치 픽스(+40.5%) · 급상승 12위 알래스카 항공(+10.4%)</span></li>
-<li class="row" role="button" tabindex="0" data-k="0" data-key="SOXL" data-s="SOXL (반도체 3배) SOXL 반도체 3배 레버리지 ETF 미국" aria-label="SOXL (반도체 3배) +3.50% 상세 보기"><span class="num">1위</span><div class="nm"><b>SOXL (반도체 3배)</b><span>SOXL · 🇺🇸 반도체 3배 레버리지 ETF</span></div><span class="pct u">+3.50%</span><span class="sig">🔴</span></li>
-<li class="row" role="button" tabindex="0" data-k="1" data-key="SOXS" data-s="SOXS (반도체 3배 인버스) SOXS 반도체 3배 인버스 ETF 미국" aria-label="SOXS (반도체 3배 인버스) -3.01% 상세 보기"><span class="num">2위</span><div class="nm"><b>SOXS (반도체 3배 인버스)</b><span>SOXS · 🇺🇸 반도체 3배 인버스 ETF</span></div><span class="pct d">-3.01%</span><span class="sig">🔴</span></li>
-<li class="row" role="button" tabindex="0" data-k="2" data-key="NVDA" data-s="엔비디아 NVDA AI 반도체 1위 미국" aria-label="엔비디아 -0.39% 상세 보기"><span class="num">3위</span><div class="nm"><b>엔비디아</b><span>NVDA · 🇺🇸 AI 반도체 1위</span></div><span class="pct d">-0.39%</span><span class="sig">🔴</span></li>
-<li class="row" role="button" tabindex="0" data-k="3" data-key="GOOGL" data-s="알파벳 A GOOGL 구글·AI 미국" aria-label="알파벳 A -2.80% 상세 보기"><span class="num">4위</span><div class="nm"><b>알파벳 A</b><span>GOOGL · 🇺🇸 구글·AI</span></div><span class="pct d">-2.80%</span><span class="sig">🔴</span></li>
-<li class="row" role="button" tabindex="0" data-k="4" data-key="QQQM" data-s="QQQM (나스닥100) QQQM 나스닥100 ETF 미국" aria-label="QQQM (나스닥100) +0.30% 상세 보기"><span class="num">6위</span><div class="nm"><b>QQQM (나스닥100)</b><span>QQQM · 🇺🇸 나스닥100 ETF</span></div><span class="pct u">+0.30%</span><span class="sig">🟡</span></li>
-<li class="row" role="button" tabindex="0" data-k="5" data-key="MU" data-s="마이크론 테크놀로지 MU HBM·메모리 반도체 미국" aria-label="마이크론 테크놀로지 +2.92% 상세 보기"><span class="num">9위</span><div class="nm"><b>마이크론 테크놀로지</b><span>MU · 🇺🇸 HBM·메모리 반도체</span></div><span class="pct u">+2.92%</span><span class="sig">🟡</span></li>
-<li class="row" role="button" tabindex="0" data-k="6" data-key="IREN" data-s="아이렌 IREN 비트코인 채굴·AI 데이터센터 미국" aria-label="아이렌 -7.93% 상세 보기"><span class="num">10위</span><div class="nm"><b>아이렌</b><span>IREN · 🇺🇸 비트코인 채굴·AI 데이터센터</span></div><span class="pct d">-7.93%</span><span class="sig">🔴</span></li>
-<li class="row" role="button" tabindex="0" data-k="7" data-key="TSLA" data-s="테슬라 TSLA 전기차 미국" aria-label="테슬라 -0.39% 상세 보기"><span class="num">11위</span><div class="nm"><b>테슬라</b><span>TSLA · 🇺🇸 전기차</span></div><span class="pct d">-0.39%</span><span class="sig">🟡</span></li>
-<li class="row" role="button" tabindex="0" data-k="8" data-key="AVGO" data-s="브로드컴 AVGO AI 반도체·네트워크 미국" aria-label="브로드컴 +4.14% 상세 보기"><span class="num">12위</span><div class="nm"><b>브로드컴</b><span>AVGO · 🇺🇸 AI 반도체·네트워크</span></div><span class="pct u">+4.14%</span><span class="sig">🟢</span></li>
-<li class="row" role="button" tabindex="0" data-k="9" data-key="SNDK" data-s="샌디스크 SNDK 낸드·SSD 미국" aria-label="샌디스크 -1.20% 상세 보기"><span class="num">14위</span><div class="nm"><b>샌디스크</b><span>SNDK · 🇺🇸 낸드·SSD</span></div><span class="pct d">-1.20%</span><span class="sig">🔴</span></li>
-<li class="row" role="button" tabindex="0" data-k="10" data-key="MSTR" data-s="스트래티지 MSTR 비트코인 보유 회사 미국" aria-label="스트래티지 -5.08% 상세 보기"><span class="num">15위</span><div class="nm"><b>스트래티지</b><span>MSTR · 🇺🇸 비트코인 보유 회사</span></div><span class="pct d">-5.08%</span><span class="sig">🔴</span></li>
-<li class="row" role="button" tabindex="0" data-k="11" data-key="IONQ" data-s="아이온큐 IONQ 양자컴퓨터 미국" aria-label="아이온큐 -5.39% 상세 보기"><span class="num">16위</span><div class="nm"><b>아이온큐</b><span>IONQ · 🇺🇸 양자컴퓨터</span></div><span class="pct d">-5.39%</span><span class="sig">🔴</span></li>
-<li class="row" role="button" tabindex="0" data-k="12" data-key="KORU" data-s="KORU (코스피 3배) KORU 코스피 3배 레버리지 ETF 미국" aria-label="KORU (코스피 3배) -3.84% 상세 보기"><span class="num">17위</span><div class="nm"><b>KORU (코스피 3배)</b><span>KORU · 🇺🇸 코스피 3배 레버리지 ETF</span></div><span class="pct d">-3.84%</span><span class="sig">🔴</span></li>
-<li class="row" role="button" tabindex="0" data-k="13" data-key="NBIS" data-s="네비우스 그룹 NBIS AI 클라우드 미국" aria-label="네비우스 그룹 -6.90% 상세 보기"><span class="num">20위</span><div class="nm"><b>네비우스 그룹</b><span>NBIS · 🇺🇸 AI 클라우드</span></div><span class="pct d">-6.90%</span><span class="sig">🔴</span></li>
-<li class="row" role="button" tabindex="0" data-k="14" data-key="SFIX" data-s="스티치 픽스 SFIX AI 스타일링 의류 구독 미국" aria-label="스티치 픽스 +40.54% 상세 보기"><span class="num">급상승 1위</span><div class="nm"><b>스티치 픽스</b><span>SFIX · 🇺🇸 AI 스타일링 의류 구독</span></div><span class="pct u">+40.54%</span><span class="sig">🟢</span></li>
-<li class="row" role="button" tabindex="0" data-k="15" data-key="YSXT" data-s="YSX 테크 YSXT 중국 보험·금융 IT 미국" aria-label="YSX 테크 +32.93% 상세 보기"><span class="num">급상승 2위</span><div class="nm"><b>YSX 테크</b><span>YSXT · 🇺🇸 중국 보험·금융 IT</span></div><span class="pct u">+32.93%</span><span class="sig">🔴</span></li>
-<li class="row" role="button" tabindex="0" data-k="16" data-key="ARTV" data-s="아티바 바이오테라퓨틱스 ARTV NK세포 항암 치료제 미국" aria-label="아티바 바이오테라퓨틱스 +17.81% 상세 보기"><span class="num">급상승 5위</span><div class="nm"><b>아티바 바이오테라퓨틱스</b><span>ARTV · 🇺🇸 NK세포 항암 치료제</span></div><span class="pct u">+17.81%</span><span class="sig">🟡</span></li>
-<li class="row" role="button" tabindex="0" data-k="17" data-key="ALK" data-s="알래스카 항공 ALK 미국 항공사 미국" aria-label="알래스카 항공 +10.38% 상세 보기"><span class="num">급상승 12위</span><div class="nm"><b>알래스카 항공</b><span>ALK · 🇺🇸 미국 항공사</span></div><span class="pct u">+10.38%</span><span class="sig">🟡</span></li>
-<li class="row" role="button" tabindex="0" data-k="18" data-key="JBLU" data-s="제트블루 항공 JBLU 미국 저가항공 미국" aria-label="제트블루 항공 +8.43% 상세 보기"><span class="num">급상승 29위</span><div class="nm"><b>제트블루 항공</b><span>JBLU · 🇺🇸 미국 저가항공</span></div><span class="pct u">+8.43%</span><span class="sig">🟡</span></li>
-<li class="row" role="button" tabindex="0" data-k="19" data-key="UAL" data-s="유나이티드 항공 UAL 미국 대형 항공사 미국" aria-label="유나이티드 항공 +7.87% 상세 보기"><span class="num">급상승 35위</span><div class="nm"><b>유나이티드 항공</b><span>UAL · 🇺🇸 미국 대형 항공사</span></div><span class="pct u">+7.87%</span><span class="sig">🟡</span></li>
-<li class="row" role="button" tabindex="0" data-k="20" data-key="DUOL" data-s="듀오링고 DUOL 언어학습 앱 미국" aria-label="듀오링고 +5.95% 상세 보기"><span class="num">급상승 62위</span><div class="nm"><b>듀오링고</b><span>DUOL · 🇺🇸 언어학습 앱</span></div><span class="pct u">+5.95%</span><span class="sig">🟡</span></li>
+<li class="ghead"><b>🇰🇷 서학개미 인기 17곳</b> 토스증권 해외 실시간 차트 · 12/12 07:07 기준<span>1위 SOXL(정규 +10.4%) · 3위 YSX 테크(-11.4%) · 13위 마이크론(+6.6%) · 83위 스티치 픽스(+55.4%)</span></li>
+<li class="row" role="button" tabindex="0" data-k="0" data-key="SOXL" data-s="SOXL (반도체 3배) SOXL 반도체 3배 레버리지 ETF 🇺🇸 미국" aria-label="SOXL (반도체 3배) +10.37% 상세 보기"><span class="num">1위</span><div class="nm"><b>SOXL (반도체 3배)</b><span>SOXL · 🇺🇸 반도체 3배 레버리지 ETF</span></div><span class="pct u">+10.37%</span><span class="sig">🟡</span></li>
+<li class="row" role="button" tabindex="0" data-k="1" data-key="SOXS" data-s="SOXS (반도체 인버스 3배) SOXS 반도체 하락 3배 ETF 🇺🇸 미국" aria-label="SOXS (반도체 인버스 3배) -11.29% 상세 보기"><span class="num">2위</span><div class="nm"><b>SOXS (반도체 인버스 3배)</b><span>SOXS · 🇺🇸 반도체 하락 3배 ETF</span></div><span class="pct d">-11.29%</span><span class="sig">🔴</span></li>
+<li class="row" role="button" tabindex="0" data-k="2" data-key="YSXT" data-s="YSX 테크 YSXT 중국 차량보험 부가서비스 🇨🇳 중국(광저우)" aria-label="YSX 테크 -11.38% 상세 보기"><span class="num">3위</span><div class="nm"><b>YSX 테크</b><span>YSXT · 🇨🇳 중국 차량보험 부가서비스</span></div><span class="pct d">-11.38%</span><span class="sig">🔴</span></li>
+<li class="row" role="button" tabindex="0" data-k="3" data-key="NVDA" data-s="엔비디아 NVDA AI 반도체 1위 🇺🇸 미국" aria-label="엔비디아 +1.56% 상세 보기"><span class="num">4위</span><div class="nm"><b>엔비디아</b><span>NVDA · 🇺🇸 AI 반도체 1위</span></div><span class="pct u">+1.56%</span><span class="sig">🟡</span></li>
+<li class="row" role="button" tabindex="0" data-k="4" data-key="IREN" data-s="아이렌 IREN 비트코인 채굴·AI 데이터센터 🇦🇺 호주(시드니)" aria-label="아이렌 -12.23% 상세 보기"><span class="num">5위</span><div class="nm"><b>아이렌</b><span>IREN · 🇦🇺 비트코인 채굴·AI 데이터센터</span></div><span class="pct d">-12.23%</span><span class="sig">🔴</span></li>
+<li class="row" role="button" tabindex="0" data-k="5" data-key="SPCX" data-s="스페이스X SPCX 우주발사·스타링크 🇺🇸 미국" aria-label="스페이스X +3.98% 상세 보기"><span class="num">6위</span><div class="nm"><b>스페이스X</b><span>SPCX · 🇺🇸 우주발사·스타링크</span></div><span class="pct u">+3.98%</span><span class="sig">🟡</span></li>
+<li class="row" role="button" tabindex="0" data-k="6" data-key="KORU" data-s="KORU (한국 3배) KORU 한국 주식 3배 ETF 🇺🇸 미국" aria-label="KORU (한국 3배) -1.77% 상세 보기"><span class="num">7위</span><div class="nm"><b>KORU (한국 3배)</b><span>KORU · 🇺🇸 한국 주식 3배 ETF</span></div><span class="pct d">-1.77%</span><span class="sig">🔴</span></li>
+<li class="row" role="button" tabindex="0" data-k="7" data-key="TSLA" data-s="테슬라 TSLA 전기차·자율주행 🇺🇸 미국" aria-label="테슬라 +0.37% 상세 보기"><span class="num">8위</span><div class="nm"><b>테슬라</b><span>TSLA · 🇺🇸 전기차·자율주행</span></div><span class="pct u">+0.37%</span><span class="sig">🟡</span></li>
+<li class="row" role="button" tabindex="0" data-k="8" data-key="IONQ" data-s="아이온큐 IONQ 양자컴퓨터 🇺🇸 미국" aria-label="아이온큐 -3.40% 상세 보기"><span class="num">9위</span><div class="nm"><b>아이온큐</b><span>IONQ · 🇺🇸 양자컴퓨터</span></div><span class="pct d">-3.40%</span><span class="sig">🔴</span></li>
+<li class="row" role="button" tabindex="0" data-k="9" data-key="LAES" data-s="실스큐(SEALSQ) LAES 양자내성 보안칩 🇨🇭 스위스" aria-label="실스큐(SEALSQ) -0.59% 상세 보기"><span class="num">10위</span><div class="nm"><b>실스큐(SEALSQ)</b><span>LAES · 🇨🇭 양자내성 보안칩</span></div><span class="pct d">-0.59%</span><span class="sig">🟡</span></li>
+<li class="row" role="button" tabindex="0" data-k="10" data-key="BNAI" data-s="브랜드 인게이지먼트 네트워크 BNAI AI 아바타 상담 🇺🇸 미국" aria-label="브랜드 인게이지먼트 네트워크 -9.62% 상세 보기"><span class="num">11위</span><div class="nm"><b>브랜드 인게이지먼트 네트워크</b><span>BNAI · 🇺🇸 AI 아바타 상담</span></div><span class="pct d">-9.62%</span><span class="sig">🔴</span></li>
+<li class="row" role="button" tabindex="0" data-k="11" data-key="HIMS" data-s="힘스 앤 허스 헬스 HIMS 온라인 진료·다이어트약 🇺🇸 미국" aria-label="힘스 앤 허스 헬스 -3.08% 상세 보기"><span class="num">12위</span><div class="nm"><b>힘스 앤 허스 헬스</b><span>HIMS · 🇺🇸 온라인 진료·다이어트약</span></div><span class="pct d">-3.08%</span><span class="sig">🔴</span></li>
+<li class="row" role="button" tabindex="0" data-k="12" data-key="MU" data-s="마이크론 테크놀로지 MU D램·HBM 메모리 🇺🇸 미국" aria-label="마이크론 테크놀로지 +6.62% 상세 보기"><span class="num">13위</span><div class="nm"><b>마이크론 테크놀로지</b><span>MU · 🇺🇸 D램·HBM 메모리</span></div><span class="pct u">+6.62%</span><span class="sig">🟢</span></li>
+<li class="row" role="button" tabindex="0" data-k="13" data-key="GDXU" data-s="GDXU (금광 3배) GDXU 금광주 3배 ETF 🇺🇸 미국" aria-label="GDXU (금광 3배) +1.16% 상세 보기"><span class="num">14위</span><div class="nm"><b>GDXU (금광 3배)</b><span>GDXU · 🇺🇸 금광주 3배 ETF</span></div><span class="pct u">+1.16%</span><span class="sig">🟡</span></li>
+<li class="row" role="button" tabindex="0" data-k="14" data-key="QLD" data-s="QLD (나스닥100 2배) QLD 나스닥100 2배 ETF 🇺🇸 미국" aria-label="QLD (나스닥100 2배) +2.48% 상세 보기"><span class="num">15위</span><div class="nm"><b>QLD (나스닥100 2배)</b><span>QLD · 🇺🇸 나스닥100 2배 ETF</span></div><span class="pct u">+2.48%</span><span class="sig">🟡</span></li>
+<li class="row" role="button" tabindex="0" data-k="15" data-key="AIIO" data-s="로보AI AIIO AI·로보틱스(두바이) 🇦🇪 아랍에미리트" aria-label="로보AI +46.82% 상세 보기"><span class="num">48위</span><div class="nm"><b>로보AI</b><span>AIIO · 🇦🇪 AI·로보틱스(두바이)</span></div><span class="pct u">+46.82%</span><span class="sig">🟡</span></li>
+<li class="row" role="button" tabindex="0" data-k="16" data-key="SFIX" data-s="스티치 픽스 SFIX AI 온라인 스타일링 🇺🇸 미국" aria-label="스티치 픽스 +55.41% 상세 보기"><span class="num">83위</span><div class="nm"><b>스티치 픽스</b><span>SFIX · 🇺🇸 AI 온라인 스타일링</span></div><span class="pct u">+55.41%</span><span class="sig">🟢</span></li>
 </ul>
     <div class="empty" id="empty" hidden></div>
   </main>
 <div class="cards" id="cards" hidden>
-<article class="card" data-i="0" id="card-up-OLOX">
-  <div class="ctop"><span class="rk">1위</span><span class="tk">OLOX · 텍사스 에너지·발전·비트코인 채굴</span></div>
-  <h2>올레녹스 인더스트리즈</h2>
-  <p class="what">텍사스의 석유·가스 생산, 가스처리, 발전, 비트코인 채굴, 모듈러 건축을 한 회사에 묶은 미국 초소형 에너지 회사예요.</p>
-  <div class="prow"><span class="price">$0.4189 · 556원</span><span class="pct u">+82.13%</span></div>
-  <span class="badge bg-r">🔴 초고위험·수급 급등</span> <span class="badge bg-mc">⚠️ 초소형주</span> <span class="badge bg-b">희석 의무 소멸</span>
-  <div class="pos3"><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>12/10 종가</span><b>$0.2300</b></div><div><span>시총</span><b>29억 원</b></div></div>
-  <div class="barwrap">
-    <div class="bar"><span class="fill" style="width:88%"></span></div>
-    <p class="posnote">본장 최저 $0.2403 ─ 현재 <b>88%</b> 위치 ─ 본장 최고 $0.4430</p>
-  </div>
-  <p class="posnote">본장 $0.4189 (+82.13%) · 거래량 9,735만 주 · 52주 $0.09 ~ $38.40 · 시총 약 29억 원 ($2.2M)</p>
-  <div class="why"><h3>왜 움직였나요?</h3><p>오늘 아침(ET 08시) 보도자료로 <b>Series C 전환우선주 의무가 모두 끝나 추가 신주 발행이 없다</b>고 밝혔어요. ‘신주가 쏟아진다’는 희석 부담이 사라지자 <b>9,700만 주</b>가 몰리며 $0.23 → $0.44(<b>+82%</b>)까지 갔어요. 시총 29억 원짜리 회사의 거래량이 회사 전체 주식 수를 몇 배 넘게 도는 중이에요.</p></div>
-  <div class="ai"><h3>🤖 AI 한마디</h3><p>희석이 끝났다는 건 ‘물량 폭탄이 없다’는 뜻이지 ‘회사가 좋아졌다’는 뜻이 아니에요. 시총 29억 원이라 100만 원만 넣어도 가격을 밀어 올려요. 구경만 하세요.</p></div>
-  <div class="rt">
-    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/OLOX" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
-    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/OLOX" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
-  </div>
-  <p class="asof">위 가격은 <b>미국 12/11(금) 본장</b>(한국 12/12 00:05) 현재가이고, 등락률은 <b>12/10(목) 정규장 종가</b>와 비교한 값이에요. 본장 초반 30분이라 몇 분 만에 확 바뀌어요.</p>
-  <details class="more">
-    <summary>자세히 보기 (숫자·출처)</summary>
-    <div class="facts"><div><span>본장 현재가</span><b>$0.4189 (+82.13%) · 약 556원</b></div><div><span>12/10 정규장 종가</span><b>$0.2300 (등락률 기준)</b></div><div><span>본장 거래량</span><b>9,735만 주</b></div><div><span>시가총액</span><b>약 29억 원 ($2.2M)</b></div><div><span>52주 범위</span><b>$0.09 ~ $38.40</b></div><div><span>오늘 본장 범위</span><b>$0.2403 ~ $0.4430 (현재 88% 위치)</b></div><div><span>프리장 흐름</span><b>프리장 +3.2%</b></div><div><span>본사 국가</span><b>🇺🇸 미국(텍사스)</b></div></div>
-    <p class="src">Yahoo Finance 본장 · TradingView · 토스증권 · 뉴스 교차 확인 · 환율 1,326.9원 · 조회 미국 12/11(금) 10:05 ET = 한국 12/12(토) 00:05 기준</p>
-  </details>
-</article>
-
-<article class="card" data-i="1" id="card-up-SFIX">
-  <div class="ctop"><span class="rk">2위</span><span class="tk">SFIX · AI 스타일링 의류 구독</span></div>
-  <h2>스티치 픽스</h2>
-  <p class="what">AI가 골라 준 옷을 집에서 입어 보고 사는 의류 구독(스타일 박스) 회사예요.</p>
-  <div class="prow"><span class="price">$3.07 · 4,074원</span><span class="pct u">+38.29%</span></div>
-  <span class="badge bg-g">🟢 실적·재료 확인</span> <span class="badge bg-b">실적 발표</span>
-  <div class="pos3"><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>12/10 종가</span><b>$2.22</b></div><div><span>시총</span><b>5,220억 원</b></div></div>
-  <div class="barwrap">
-    <div class="bar"><span class="fill" style="width:81%"></span></div>
-    <p class="posnote">본장 최저 $2.55 ─ 현재 <b>81%</b> 위치 ─ 본장 최고 $3.19</p>
-  </div>
-  <p class="posnote">본장 $3.07 (+38.29%) · 거래량 888만 주 · 52주 $2.10 ~ $5.75 · 시총 약 5,220억 원 ($393.4M)</p>
-  <div class="why"><h3>왜 움직였나요?</h3><p>12/10 장 마감 후 1분기(회계 2027) 실적에서 <b>적자가 줄고 고객 유지율이 7년 만에 최고</b>를 찍었어요. 비용 감축도 예상보다 빨랐어요. 프리장 +19.8%에서 본장 <b>+38%</b>로 상승이 확대됐어요 — 오늘 급등 상위 20곳 중 숫자로 확인된 실적 종목은 이거 하나예요.</p></div>
-  <div class="ai"><h3>🤖 AI 한마디</h3><p>재료는 진짜인데 매출은 오히려 줄었어요. ‘적자 축소’로 오른 주식이라 다음 분기 매출이 또 줄면 되돌려질 수 있어요.</p></div>
-  <div class="rt">
-    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/SFIX" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
-    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/SFIX" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
-  </div>
-  <p class="asof">위 가격은 <b>미국 12/11(금) 본장</b>(한국 12/12 00:05) 현재가이고, 등락률은 <b>12/10(목) 정규장 종가</b>와 비교한 값이에요. 본장 초반 30분이라 몇 분 만에 확 바뀌어요.</p>
-  <details class="more">
-    <summary>자세히 보기 (숫자·출처)</summary>
-    <div class="facts"><div><span>본장 현재가</span><b>$3.07 (+38.29%) · 약 4,074원</b></div><div><span>12/10 정규장 종가</span><b>$2.22 (등락률 기준)</b></div><div><span>본장 거래량</span><b>888만 주</b></div><div><span>시가총액</span><b>약 5,220억 원 ($393.4M)</b></div><div><span>52주 범위</span><b>$2.10 ~ $5.75</b></div><div><span>오늘 본장 범위</span><b>$2.55 ~ $3.19 (현재 81% 위치)</b></div><div><span>프리장 흐름</span><b>프리장 +19.8%</b></div><div><span>본사 국가</span><b>🇺🇸 미국(샌프란시스코)</b></div></div>
-    <p class="src">Yahoo Finance 본장 · TradingView · 토스증권 · 뉴스 교차 확인 · 환율 1,326.9원 · 조회 미국 12/11(금) 10:05 ET = 한국 12/12(토) 00:05 기준</p>
-  </details>
-</article>
-
-<article class="card" data-i="2" id="card-up-PASW">
-  <div class="ctop"><span class="rk">3위</span><span class="tk">PASW · 항암 특허 포트폴리오</span></div>
-  <h2>핑안 바이오메디컬</h2>
-  <p class="what">종양 관련 의료기술 특허를 사들이며 항암 특허 포트폴리오를 만드는 홍콩 초소형 회사예요.</p>
-  <div class="prow"><span class="price">$1.03 · 1,367원</span><span class="pct u">+37.33%</span></div>
-  <span class="badge bg-r">🔴 초고위험·수급 급등</span> <span class="badge bg-mc">⚠️ 초소형주</span> <span class="badge bg-b">무공시 2일째</span>
-  <div class="pos3"><div><span>본사 국가</span><b>🇭🇰 홍콩</b></div><div><span>12/10 종가</span><b>$0.7500</b></div><div><span>시총</span><b>34억 원</b></div></div>
-  <div class="barwrap">
-    <div class="bar"><span class="fill" style="width:87%"></span></div>
-    <p class="posnote">본장 최저 $0.8228 ─ 현재 <b>87%</b> 위치 ─ 본장 최고 $1.06</p>
-  </div>
-  <p class="posnote">본장 $1.03 (+37.33%) · 거래량 1,492만 주 · 52주 $0.50 ~ $28.56 · 시총 약 34억 원 ($2.6M)</p>
-  <div class="why"><h3>왜 움직였나요?</h3><p>오늘 새 공시는 없어요. 어제 +59% 뛴 데 이어 오늘도 <b>1,490만 주</b>가 몰렸어요. 10/21 <b>40주를 1주로 합치는 역분할</b>을 했고, 11/4 특허 매입 계약이 마지막 재료예요.</p></div>
-  <div class="ai"><h3>🤖 AI 한마디</h3><p>이틀 만에 두 배 가까이 오른 뒤예요. 역분할 이력이 있는 초소형주는 고점에서 물량이 풀리면 급하게 빠져요.</p></div>
-  <div class="rt">
-    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/PASW" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
-    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/PASW" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
-  </div>
-  <p class="asof">위 가격은 <b>미국 12/11(금) 본장</b>(한국 12/12 00:05) 현재가이고, 등락률은 <b>12/10(목) 정규장 종가</b>와 비교한 값이에요. 본장 초반 30분이라 몇 분 만에 확 바뀌어요.</p>
-  <details class="more">
-    <summary>자세히 보기 (숫자·출처)</summary>
-    <div class="facts"><div><span>본장 현재가</span><b>$1.03 (+37.33%) · 약 1,367원</b></div><div><span>12/10 정규장 종가</span><b>$0.7500 (등락률 기준)</b></div><div><span>본장 거래량</span><b>1,492만 주</b></div><div><span>시가총액</span><b>약 34억 원 ($2.6M)</b></div><div><span>52주 범위</span><b>$0.50 ~ $28.56</b></div><div><span>오늘 본장 범위</span><b>$0.8228 ~ $1.06 (현재 87% 위치)</b></div><div><span>프리장 흐름</span><b>프리장 +9.0%</b></div><div><span>본사 국가</span><b>🇭🇰 홍콩</b></div></div>
-    <p class="src">Yahoo Finance 본장 · TradingView · 토스증권 · 뉴스 교차 확인 · 환율 1,326.9원 · 조회 미국 12/11(금) 10:05 ET = 한국 12/12(토) 00:05 기준</p>
-  </details>
-</article>
-
-<article class="card" data-i="3" id="card-up-SLNH">
-  <div class="ctop"><span class="rk">4위</span><span class="tk">SLNH · 그린에너지 데이터센터·비트코인</span></div>
-  <h2>솔루나 홀딩스</h2>
-  <p class="what">재생에너지 전기를 쓰는 데이터센터를 짓고 비트코인 채굴을 돌리는 미국 회사예요.</p>
-  <div class="prow"><span class="price">$0.4355 · 578원</span><span class="pct u">+36.09%</span></div>
-  <span class="badge bg-y">🟡 이벤트·수급 주시</span> <span class="badge bg-mc">⚠️ 초소형주</span> <span class="badge bg-b">AI 데이터센터 임대</span>
-  <div class="pos3"><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>12/10 종가</span><b>$0.3200</b></div><div><span>시총</span><b>1,387억 원</b></div></div>
-  <div class="barwrap">
-    <div class="bar"><span class="fill" style="width:41%"></span></div>
-    <p class="posnote">본장 최저 $0.3879 ─ 현재 <b>41%</b> 위치 ─ 본장 최고 $0.5038</p>
-  </div>
-  <p class="posnote">본장 $0.4355 (+36.09%) · 거래량 12,264만 주 · 52주 $0.28 ~ $2.36 · 시총 약 1,387억 원 ($104.5M)</p>
-  <div class="why"><h3>왜 움직였나요?</h3><p>오늘 아침 <b>Applied Digital과 ‘도로시 3’ 합작법인을 완성</b>했고, <b>ChronoScale이 52.8MW AI 데이터센터를 10억 5,000만 달러(약 1조 3,900억 원)에 임대</b>하는 계약을 맺었다고 공시했어요. 프리장 +58%까지 갔다가 지금 +36%예요. <b>1억 2,200만 주</b>가 거래됐어요.</p></div>
-  <div class="ai"><h3>🤖 AI 한마디</h3><p>계약 규모는 큰데 회사가 실제로 받는 몫과 자금 조달 조건을 봐야 해요. 프리장 고점($0.50)에서 이미 13% 내려왔어요.</p></div>
-  <div class="rt">
-    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/SLNH" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
-    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/SLNH" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
-  </div>
-  <p class="asof">위 가격은 <b>미국 12/11(금) 본장</b>(한국 12/12 00:05) 현재가이고, 등락률은 <b>12/10(목) 정규장 종가</b>와 비교한 값이에요. 본장 초반 30분이라 몇 분 만에 확 바뀌어요.</p>
-  <details class="more">
-    <summary>자세히 보기 (숫자·출처)</summary>
-    <div class="facts"><div><span>본장 현재가</span><b>$0.4355 (+36.09%) · 약 578원</b></div><div><span>12/10 정규장 종가</span><b>$0.3200 (등락률 기준)</b></div><div><span>본장 거래량</span><b>12,264만 주</b></div><div><span>시가총액</span><b>약 1,387억 원 ($104.5M)</b></div><div><span>52주 범위</span><b>$0.28 ~ $2.36</b></div><div><span>오늘 본장 범위</span><b>$0.3879 ~ $0.5038 (현재 41% 위치)</b></div><div><span>프리장 흐름</span><b>프리장 +58.0%</b></div><div><span>본사 국가</span><b>🇺🇸 미국(뉴욕 올버니)</b></div></div>
-    <p class="src">Yahoo Finance 본장 · TradingView · 토스증권 · 뉴스 교차 확인 · 환율 1,326.9원 · 조회 미국 12/11(금) 10:05 ET = 한국 12/12(토) 00:05 기준</p>
-  </details>
-</article>
-
-<article class="card" data-i="4" id="card-up-NXL">
-  <div class="ctop"><span class="rk">5위</span><span class="tk">NXL · 불면증 뇌자극 의료기기</span></div>
-  <h2>넥살린 테크놀로지</h2>
-  <p class="what">뇌에 약한 전류를 흘려 불면증·우울증을 치료하는 의료기기를 만드는 미국 초소형 회사예요.</p>
-  <div class="prow"><span class="price">$2.34 · 3,105원</span><span class="pct u">+34.48%</span></div>
-  <span class="badge bg-r">🔴 초고위험·수급 급등</span> <span class="badge bg-mc">⚠️ 초소형주</span> <span class="badge bg-b">FDA 임상 프로토콜</span>
-  <div class="pos3"><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>12/10 종가</span><b>$1.74</b></div><div><span>시총</span><b>34억 원</b></div></div>
-  <div class="barwrap">
-    <div class="bar"><span class="fill" style="width:77%"></span></div>
-    <p class="posnote">본장 최저 $1.86 ─ 현재 <b>77%</b> 위치 ─ 본장 최고 $2.48</p>
-  </div>
-  <p class="posnote">본장 $2.34 (+34.48%) · 거래량 252만 주 · 52주 $1.11 ~ $29.61 · 시총 약 34억 원 ($2.6M)</p>
-  <div class="why"><h3>왜 움직였나요?</h3><p>12/10 <b>FDA와 협의한 핵심 임상(HALO Clarity, 불면증) 프로토콜을 확정</b>했다고 발표했어요. 시총 34억 원짜리에 <b>250만 주</b>가 몰리며 +34%예요.</p></div>
-  <div class="ai"><h3>🤖 AI 한마디</h3><p>임상 ‘계획’을 확정한 단계예요. 결과가 나오기까지 시간이 걸리고, 그 전에 자금을 또 조달하면 주식이 늘어나요.</p></div>
-  <div class="rt">
-    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/NXL" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
-    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/NXL" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
-  </div>
-  <p class="asof">위 가격은 <b>미국 12/11(금) 본장</b>(한국 12/12 00:05) 현재가이고, 등락률은 <b>12/10(목) 정규장 종가</b>와 비교한 값이에요. 본장 초반 30분이라 몇 분 만에 확 바뀌어요.</p>
-  <details class="more">
-    <summary>자세히 보기 (숫자·출처)</summary>
-    <div class="facts"><div><span>본장 현재가</span><b>$2.34 (+34.48%) · 약 3,105원</b></div><div><span>12/10 정규장 종가</span><b>$1.74 (등락률 기준)</b></div><div><span>본장 거래량</span><b>252만 주</b></div><div><span>시가총액</span><b>약 34억 원 ($2.6M)</b></div><div><span>52주 범위</span><b>$1.11 ~ $29.61</b></div><div><span>오늘 본장 범위</span><b>$1.86 ~ $2.48 (현재 77% 위치)</b></div><div><span>프리장 흐름</span><b>프리장 +7.5%</b></div><div><span>본사 국가</span><b>🇺🇸 미국(휴스턴)</b></div></div>
-    <p class="src">Yahoo Finance 본장 · TradingView · 토스증권 · 뉴스 교차 확인 · 환율 1,326.9원 · 조회 미국 12/11(금) 10:05 ET = 한국 12/12(토) 00:05 기준</p>
-  </details>
-</article>
-
-<article class="card" data-i="5" id="card-up-YSXT">
-  <div class="ctop"><span class="rk">6위</span><span class="tk">YSXT · 중국 보험·금융 IT</span></div>
-  <h2>YSX 테크</h2>
-  <p class="what">중국 보험사·금융회사에 IT 시스템과 마케팅 서비스를 파는 회사예요.</p>
-  <div class="prow"><span class="price">$4.44 · 5,891원</span><span class="pct u">+32.93%</span></div>
-  <span class="badge bg-r">🔴 초고위험·수급 급등</span> <span class="badge bg-mc">⚠️ 초소형주</span> <span class="badge bg-b">2일 폭등</span>
-  <div class="pos3"><div><span>본사 국가</span><b>🇨🇳 중국</b></div><div><span>12/10 종가</span><b>$3.34</b></div><div><span>시총</span><b>1,752억 원</b></div></div>
-  <div class="barwrap">
-    <div class="bar"><span class="fill" style="width:59%"></span></div>
-    <p class="posnote">본장 최저 $3.68 ─ 현재 <b>59%</b> 위치 ─ 본장 최고 $4.97</p>
-  </div>
-  <p class="posnote">본장 $4.44 (+32.93%) · 거래량 2,246만 주 · 52주 $0.44 ~ $4.97 · 시총 약 1,752억 원 ($132.0M)</p>
-  <div class="why"><h3>왜 움직였나요?</h3><p>어제 <b>하루 +530%</b> 폭등했던 종목이 오늘 또 <b>+33%</b>예요. 이틀째 공시도 뉴스도 없어요(최근 1개월 SEC 제출 서류 없음). 어제 3,100만 주, 오늘 <b>2,200만 주</b>가 거래됐는데 평소 거래량은 700만 주 수준이었어요.</p></div>
-  <div class="ai"><h3>🤖 AI 한마디</h3><p>이틀 만에 6배가 된 주식이에요. 재료가 없으니 ‘누가 먼저 팔까’ 싸움만 남았어요. 따라가지 마세요.</p></div>
-  <div class="rt">
-    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/YSXT" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
-    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/YSXT" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
-  </div>
-  <p class="asof">위 가격은 <b>미국 12/11(금) 본장</b>(한국 12/12 00:05) 현재가이고, 등락률은 <b>12/10(목) 정규장 종가</b>와 비교한 값이에요. 본장 초반 30분이라 몇 분 만에 확 바뀌어요.</p>
-  <details class="more">
-    <summary>자세히 보기 (숫자·출처)</summary>
-    <div class="facts"><div><span>본장 현재가</span><b>$4.44 (+32.93%) · 약 5,891원</b></div><div><span>12/10 정규장 종가</span><b>$3.34 (등락률 기준)</b></div><div><span>본장 거래량</span><b>2,246만 주</b></div><div><span>시가총액</span><b>약 1,752억 원 ($132.0M)</b></div><div><span>52주 범위</span><b>$0.44 ~ $4.97</b></div><div><span>오늘 본장 범위</span><b>$3.68 ~ $4.97 (현재 59% 위치)</b></div><div><span>프리장 흐름</span><b>프리장 +29.0%</b></div><div><span>본사 국가</span><b>🇨🇳 중국</b></div></div>
-    <p class="src">Yahoo Finance 본장 · TradingView · 토스증권 · 뉴스 교차 확인 · 환율 1,326.9원 · 조회 미국 12/11(금) 10:05 ET = 한국 12/12(토) 00:05 기준</p>
-  </details>
-</article>
-
-<article class="card" data-i="6" id="card-up-PMEC">
-  <div class="ctop"><span class="rk">7위</span><span class="tk">PMEC · 싱가포르 청소로봇·시설관리</span></div>
-  <h2>프라임치 홀딩스</h2>
-  <p class="what">싱가포르 시설관리 회사로, 청소용 자율주행 로봇 ‘HYTRON’을 만들어 팔아요.</p>
-  <div class="prow"><span class="price">$0.4129 · 548원</span><span class="pct u">+24.74%</span></div>
-  <span class="badge bg-r">🔴 초고위험·수급 급등</span> <span class="badge bg-mc">⚠️ 초소형주</span> <span class="badge bg-b">거래량 10배</span>
-  <div class="pos3"><div><span>본사 국가</span><b>🇸🇬 싱가포르</b></div><div><span>12/10 종가</span><b>$0.3310</b></div><div><span>시총</span><b>179억 원</b></div></div>
-  <div class="barwrap">
-    <div class="bar"><span class="fill" style="width:88%"></span></div>
-    <p class="posnote">본장 최저 $0.3077 ─ 현재 <b>88%</b> 위치 ─ 본장 최고 $0.4275</p>
-  </div>
-  <p class="posnote">본장 $0.4129 (+24.74%) · 거래량 1,437만 주 · 52주 $0.25 ~ $1.16 · 시총 약 179억 원 ($13.5M)</p>
-  <div class="why"><h3>왜 움직였나요?</h3><p>오늘 새 공시는 없어요. 10월부터 이어진 HYTRON 납품·MOU 소식에 오늘 <b>1,400만 주</b>(평소 140만 주)가 몰리며 +25%예요. 프리장은 -2.4%였다가 본장에서 뒤집혔어요.</p></div>
-  <div class="ai"><h3>🤖 AI 한마디</h3><p>거래량이 10배로 늘었는데 재료는 지난달 뉴스예요. 시총 180억 원이라 사고팔 때 호가 차이(스프레드)가 커요.</p></div>
-  <div class="rt">
-    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/PMEC" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
-    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/PMEC" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
-  </div>
-  <p class="asof">위 가격은 <b>미국 12/11(금) 본장</b>(한국 12/12 00:05) 현재가이고, 등락률은 <b>12/10(목) 정규장 종가</b>와 비교한 값이에요. 본장 초반 30분이라 몇 분 만에 확 바뀌어요.</p>
-  <details class="more">
-    <summary>자세히 보기 (숫자·출처)</summary>
-    <div class="facts"><div><span>본장 현재가</span><b>$0.4129 (+24.74%) · 약 548원</b></div><div><span>12/10 정규장 종가</span><b>$0.3310 (등락률 기준)</b></div><div><span>본장 거래량</span><b>1,437만 주</b></div><div><span>시가총액</span><b>약 179억 원 ($13.5M)</b></div><div><span>52주 범위</span><b>$0.25 ~ $1.16</b></div><div><span>오늘 본장 범위</span><b>$0.3077 ~ $0.4275 (현재 88% 위치)</b></div><div><span>프리장 흐름</span><b>프리장 -2.4%</b></div><div><span>본사 국가</span><b>🇸🇬 싱가포르</b></div></div>
-    <p class="src">Yahoo Finance 본장 · TradingView · 토스증권 · 뉴스 교차 확인 · 환율 1,326.9원 · 조회 미국 12/11(금) 10:05 ET = 한국 12/12(토) 00:05 기준</p>
-  </details>
-</article>
-
-<article class="card" data-i="7" id="card-up-SDA">
-  <div class="ctop"><span class="rk">8위</span><span class="tk">SDA · 중국 자동차보험 부가서비스·IT</span></div>
-  <h2>썬카 테크놀로지</h2>
-  <p class="what">중국에서 자동차 보험 가입·차량 서비스를 온라인으로 연결해 주는 회사예요.</p>
-  <div class="prow"><span class="price">$0.4119 · 547원</span><span class="pct u">+22.59%</span></div>
-  <span class="badge bg-r">🔴 초고위험·수급 급등</span> <span class="badge bg-mc">⚠️ 초소형주</span> <span class="badge bg-b">자사주 매입</span>
-  <div class="pos3"><div><span>본사 국가</span><b>🇨🇳 중국</b></div><div><span>12/10 종가</span><b>$0.3360</b></div><div><span>시총</span><b>503억 원</b></div></div>
-  <div class="barwrap">
-    <div class="bar"><span class="fill" style="width:96%"></span></div>
-    <p class="posnote">본장 최저 $0.3653 ─ 현재 <b>96%</b> 위치 ─ 본장 최고 $0.4140</p>
-  </div>
-  <p class="posnote">본장 $0.4119 (+22.59%) · 거래량 3,439만 주 · 52주 $0.13 ~ $2.45 · 시총 약 503억 원 ($37.9M)</p>
-  <div class="why"><h3>왜 움직였나요?</h3><p>12/10 9개월 실적을 냈고, 11/6 <b>1,000만 달러 자사주 매입</b>을 승인했어요. 오늘 <b>3,400만 주</b>가 거래되며 +23%예요. 프리장 +12.9%에서 본장에 두 배로 확대됐어요.</p></div>
-  <div class="ai"><h3>🤖 AI 한마디</h3><p>중국 소형주는 공시가 영어로 늦게 풀려요. 시총 500억 원, 1주 500원대라 호가 몇 개에 10%씩 움직여요.</p></div>
-  <div class="rt">
-    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/SDA" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
-    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/SDA" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
-  </div>
-  <p class="asof">위 가격은 <b>미국 12/11(금) 본장</b>(한국 12/12 00:05) 현재가이고, 등락률은 <b>12/10(목) 정규장 종가</b>와 비교한 값이에요. 본장 초반 30분이라 몇 분 만에 확 바뀌어요.</p>
-  <details class="more">
-    <summary>자세히 보기 (숫자·출처)</summary>
-    <div class="facts"><div><span>본장 현재가</span><b>$0.4119 (+22.59%) · 약 547원</b></div><div><span>12/10 정규장 종가</span><b>$0.3360 (등락률 기준)</b></div><div><span>본장 거래량</span><b>3,439만 주</b></div><div><span>시가총액</span><b>약 503억 원 ($37.9M)</b></div><div><span>52주 범위</span><b>$0.13 ~ $2.45</b></div><div><span>오늘 본장 범위</span><b>$0.3653 ~ $0.4140 (현재 96% 위치)</b></div><div><span>프리장 흐름</span><b>프리장 +12.9%</b></div><div><span>본사 국가</span><b>🇨🇳 중국</b></div></div>
-    <p class="src">Yahoo Finance 본장 · TradingView · 토스증권 · 뉴스 교차 확인 · 환율 1,326.9원 · 조회 미국 12/11(금) 10:05 ET = 한국 12/12(토) 00:05 기준</p>
-  </details>
-</article>
-
-<article class="card" data-i="8" id="card-up-CABO">
-  <div class="ctop"><span class="rk">9위</span><span class="tk">CABO · 미국 케이블·인터넷</span></div>
+<article class="card" data-i="0" id="card-up-CABO">
+  <div class="ctop"><span class="rk">1위</span><span class="tk">CABO · 미국 케이블 인터넷·TV</span></div>
   <h2>케이블 원</h2>
-  <p class="what">미국 시골 지역에 케이블 TV·인터넷을 공급하는 회사예요.</p>
-  <div class="prow"><span class="price">$1.79 · 2,382원</span><span class="pct u">+22.11%</span></div>
-  <span class="badge bg-r">🔴 초고위험·수급 급등</span> <span class="badge bg-mc">⚠️ 초소형주</span> <span class="badge bg-b">⚠️ 상장 기준 미달</span>
-  <div class="pos3"><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>12/10 종가</span><b>$1.47</b></div><div><span>시총</span><b>130억 원</b></div></div>
+  <p class="what">미국 24개 주에서 '스파클라이트' 브랜드로 인터넷·TV·전화를 파는 케이블 통신회사예요. 2020년엔 주가가 $2,000대였어요.</p>
+  <div class="prow"><span class="price">$3.95</span><span class="pct u">+168.71%</span></div>
+  <span class="badge bg-y">🟡 이벤트·수급 주시</span> <span class="badge bg-mc">⚠️ 초소형주</span> <span class="badge bg-b">부도 고비 넘김</span>
+  <div class="pos3"><div><span>본사 국가</span><b>🇺🇸 미국(애리조나 피닉스)</b></div><div><span>12/10 종가</span><b>$1.47</b></div><div><span>시총</span><b>약 298억 원($22.4M)</b></div></div>
   <div class="barwrap">
-    <div class="bar"><span class="fill" style="width:73%"></span></div>
-    <p class="posnote">본장 최저 $1.53 ─ 현재 <b>73%</b> 위치 ─ 본장 최고 $1.89</p>
+    <div class="bar"><span class="fill" style="width:76%"></span></div>
+    <p class="posnote">오늘 최저 $1.52 ─ 현재 <b>76%</b> 위치 ─ 오늘 최고 $4.70</p>
   </div>
-  <p class="posnote">본장 $1.79 (+22.11%) · 거래량 38.9만 주 · 52주 $1.33 ~ $138.00 · 시총 약 130억 원 ($9.8M)</p>
-  <div class="why"><h3>왜 움직였나요?</h3><p>11/16 <b>뉴욕증권거래소 계속 상장 기준 미달 통보</b>를 받았고, 12/8엔 미국 케이블 회사 두 곳이 법정관리(Chapter 11)에 들어갔다는 보도가 나왔어요. 52주 최고 $138에서 $1.8까지 무너진 주식이 오늘 +22% 반등한 거예요.</p></div>
-  <div class="ai"><h3>🤖 AI 한마디</h3><p>상장폐지 위험이 걸린 회사의 반등이에요. 52주 최고가 $138, 지금 $1.8 — 이 숫자가 회사에 무슨 일이 있었는지 말해 줘요.</p></div>
+  <p class="posnote">마감 $3.95 (+168.71%) · 거래량 5,512만 주 · 52주 $1.33 ~ $138.00 · 시총 약 298억 원($22.4M)</p>
+  <div class="why"><h3>왜 움직였나요?</h3><p>오늘 아침 8-K 공시로 <b>11월에 건너뛴 이자 $1,000만</b>(2030년 만기 4.00% 회사채)을 12/15 기한 전에 내겠다고 밝혀 <b>부도(디폴트) 고비를 넘겼어요</b>. 같은 날 뉴욕지법이 대주단 CoBank가 걸었던 가처분(TRO)을 풀어줘 <b>$4.8억 메가브로드밴드 인수</b>도 다시 길이 열렸어요. 그래도 회사는 '자금 조달이 안 되면 인수도 장담 못 한다'고 했어요. 평소 67만 주 거래되던 종목에 <b>5,512만 주</b>가 몰렸어요.</p></div>
+  <div class="ai"><h3>🤖 AI 한마디</h3><p>오른 건 '회사가 살아남았다'는 안도였어요. 52주 최고 $138에서 지금 $3.95 — 1년에 -97% 빠진 자리이고, 12/15 이후에도 자금 조달 뉴스가 계속 나와야 해요. 애프터에서는 -6%로 되돌렸어요.</p></div>
   <div class="rt">
     <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/CABO" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
     <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/CABO" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
   </div>
-  <p class="asof">위 가격은 <b>미국 12/11(금) 본장</b>(한국 12/12 00:05) 현재가이고, 등락률은 <b>12/10(목) 정규장 종가</b>와 비교한 값이에요. 본장 초반 30분이라 몇 분 만에 확 바뀌어요.</p>
+  <p class="asof">위 가격·등락률은 <b>미국 12/11(금) 정규장 마감</b>(한국 12/12 07:07) 기준이고, 등락률은 <b>12/10(목) 정규장 종가</b>와 비교한 값이에요.</p>
   <details class="more">
     <summary>자세히 보기 (숫자·출처)</summary>
-    <div class="facts"><div><span>본장 현재가</span><b>$1.79 (+22.11%) · 약 2,382원</b></div><div><span>12/10 정규장 종가</span><b>$1.47 (등락률 기준)</b></div><div><span>본장 거래량</span><b>38.9만 주</b></div><div><span>시가총액</span><b>약 130억 원 ($9.8M)</b></div><div><span>52주 범위</span><b>$1.33 ~ $138.00</b></div><div><span>오늘 본장 범위</span><b>$1.53 ~ $1.89 (현재 73% 위치)</b></div><div><span>프리장 흐름</span><b>프리장 +13.6%</b></div><div><span>본사 국가</span><b>🇺🇸 미국(애리조나)</b></div></div>
-    <p class="src">Yahoo Finance 본장 · TradingView · 토스증권 · 뉴스 교차 확인 · 환율 1,326.9원 · 조회 미국 12/11(금) 10:05 ET = 한국 12/12(토) 00:05 기준</p>
+    <div class="facts"><div><span>마감가</span><b>$3.95 (+168.71%) · 약 5,242원</b></div><div><span>12/10 종가</span><b>$1.47 (등락률 기준)</b></div><div><span>애프터마켓</span><b>$3.71 (-6.08%)</b></div><div><span>거래량</span><b>5,512만 주</b></div><div><span>시가총액</span><b>약 298억 원($22.4M)</b></div><div><span>52주 범위</span><b>$1.33 ~ $138.00</b></div><div><span>오늘 장중 범위</span><b>$1.52 ~ $4.70 (현재 76% 위치)</b></div><div><span>본사 국가</span><b>🇺🇸 미국(애리조나 피닉스)</b></div><div><span>재료</span><b>8-K: 미납 이자 $1,000만 지급 + 법원 가처분(TRO) 해제</b></div><div><span>위험</span><b>부도 위험을 넘긴 '생존형' 급등 · 52주 고점 대비 -97%</b></div></div>
+    <p class="src">StockAnalysis(S&P Global 종가) · Yahoo Finance · 뉴스 교차 확인 · 환율 1,327원 · 조회 2026-12-11 정규장 마감 (한국 12/12 07:07 기준)</p>
   </details>
 </article>
 
-<article class="card" data-i="9" id="card-up-GVH">
-  <div class="ctop"><span class="rk">10위</span><span class="tk">GVH · 호주 물류·이커머스</span></div>
-  <h2>글로바벤드 홀딩스</h2>
-  <p class="what">호주에서 온라인 쇼핑 물류·풀필먼트를 하는 초소형 회사예요.</p>
-  <div class="prow"><span class="price">$0.8500 · 1,128원</span><span class="pct u">+21.43%</span></div>
-  <span class="badge bg-r">🔴 초고위험·수급 급등</span> <span class="badge bg-mc">⚠️ 초소형주</span> <span class="badge bg-b">말레이시아 인수</span>
-  <div class="pos3"><div><span>본사 국가</span><b>🇦🇺 호주</b></div><div><span>12/10 종가</span><b>$0.7000</b></div><div><span>시총</span><b>44억 원</b></div></div>
+<article class="card" data-i="1" id="card-up-GNLN">
+  <div class="ctop"><span class="rk">2위</span><span class="tk">GNLN · 베라체인(BERA) 코인 보유</span></div>
+  <h2>그린레인 홀딩스</h2>
+  <p class="what">전자담배·흡연 액세서리를 팔다가, 지금은 베라체인(BERA) 코인을 사 모으는 '디지털자산 트레저리' 회사로 바뀐 초소형주예요.</p>
+  <div class="prow"><span class="price">$1.15</span><span class="pct u">+137.11%</span></div>
+  <span class="badge bg-y">🟡 이벤트·수급 주시</span> <span class="badge bg-mc">⚠️ 초소형주</span> <span class="badge bg-b">애프터 +29.6%</span>
+  <div class="pos3"><div><span>본사 국가</span><b>🇺🇸 미국(플로리다 보카레이턴)</b></div><div><span>12/10 종가</span><b>$0.4850</b></div><div><span>시총</span><b>약 13.5억 원($1.0M)</b></div></div>
+  <div class="barwrap">
+    <div class="bar"><span class="fill" style="width:20%"></span></div>
+    <p class="posnote">오늘 최저 $1.00 ─ 현재 <b>20%</b> 위치 ─ 오늘 최고 $1.74</p>
+  </div>
+  <p class="posnote">마감 $1.15 (+137.11%) · 거래량 1억 945만 주 · 52주 $0.35 ~ $27.92 · 시총 약 13.5억 원($1.0M)</p>
+  <div class="why"><h3>왜 움직였나요?</h3><p>오늘 아침 <b>'전략적 대안 검토'</b>를 발표했어요. A.G.P.를 재무자문으로 세우고 <b>합병·사업결합 등 모든 선택지</b>를 본다고요. 현금·스테이블코인 $750만과 BERA 9,580만 개($610만)를 들고 있고 장기부채는 없어요. BERA 가격이 계속 빠지고 투자 수요가 식어서 검토에 들어간 거예요. 발행주식 88.7만 주에 <b>1억 945만 주</b>가 거래(회전 120배)됐어요.</p></div>
+  <div class="ai"><h3>🤖 AI 한마디</h3><p>오른 이유가 '실적'이 아니라 <b>'팔릴 수도 있다'</b>는 기대예요. 시총 13억 원짜리라 호가 한 칸에 20%씩 움직여요. 애프터에서 +29.6% 더 갔지만, 이런 종목은 다음 날 반납도 흔해요.</p></div>
+  <div class="rt">
+    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/GNLN" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
+    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/GNLN" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
+  </div>
+  <p class="asof">위 가격·등락률은 <b>미국 12/11(금) 정규장 마감</b>(한국 12/12 07:07) 기준이고, 등락률은 <b>12/10(목) 정규장 종가</b>와 비교한 값이에요.</p>
+  <details class="more">
+    <summary>자세히 보기 (숫자·출처)</summary>
+    <div class="facts"><div><span>마감가</span><b>$1.15 (+137.11%) · 약 1,526원</b></div><div><span>12/10 종가</span><b>$0.4850 (등락률 기준)</b></div><div><span>애프터마켓</span><b>$1.49 (+29.57%)</b></div><div><span>거래량</span><b>1억 945만 주</b></div><div><span>시가총액</span><b>약 13.5억 원($1.0M)</b></div><div><span>52주 범위</span><b>$0.35 ~ $27.92</b></div><div><span>오늘 장중 범위</span><b>$1.00 ~ $1.74 (현재 20% 위치)</b></div><div><span>본사 국가</span><b>🇺🇸 미국(플로리다 보카레이턴)</b></div><div><span>재료</span><b>전략적 대안 검토(A.G.P. 선임) · 현금 $750만·BERA $610만</b></div><div><span>위험</span><b>초소형(시총 $1.0M) · 무공시 아닌 '전략 검토' · 1억 주 회전</b></div></div>
+    <p class="src">StockAnalysis(S&P Global 종가) · Yahoo Finance · 뉴스 교차 확인 · 환율 1,327원 · 조회 2026-12-11 정규장 마감 (한국 12/12 07:07 기준)</p>
+  </details>
+</article>
+
+<article class="card" data-i="2" id="card-up-ZSQR">
+  <div class="ctop"><span class="rk">3위</span><span class="tk">ZSQR · 도지코인 채굴·AI 데이터센터</span></div>
+  <h2>Z 스퀘어드</h2>
+  <p class="what">도지코인·라이트코인을 캐는 채굴장 6곳을 돌리면서, 아칸소 엘도라도에 150MW짜리 AI 데이터센터 캠퍼스를 짓는 회사예요.</p>
+  <div class="prow"><span class="price">$3.00</span><span class="pct u">+79.64%</span></div>
+  <span class="badge bg-r">🔴 초고위험·수급 급등</span> <span class="badge bg-b">애프터 -19%</span>
+  <div class="pos3"><div><span>본사 국가</span><b>🇺🇸 미국(플로리다 포트로더데일)</b></div><div><span>12/10 종가</span><b>$1.67</b></div><div><span>시총</span><b>약 2,119억 원($159.7M)</b></div></div>
+  <div class="barwrap">
+    <div class="bar"><span class="fill" style="width:91%"></span></div>
+    <p class="posnote">오늘 최저 $1.47 ─ 현재 <b>91%</b> 위치 ─ 오늘 최고 $3.15</p>
+  </div>
+  <p class="posnote">마감 $3.00 (+79.64%) · 거래량 151만 주 · 52주 $1.27 ~ $18.80 · 시총 약 2,119억 원($159.7M)</p>
+  <div class="why"><h3>왜 움직였나요?</h3><p>오늘 새 공시가 없어요. 11/24 주주서한(부채 없는 AI 캠퍼스 확장·임차 협의)과 11/18 89.56에이커 부지 옵션 계약이 재료로 남아 있는데, 오늘은 평균 42만 주의 3.6배인 <b>151만 주</b>가 몰려 +80%가 났어요. 외신도 '설명되지 않는 급등'으로 표현했어요.</p></div>
+  <div class="ai"><h3>🤖 AI 한마디</h3><p>재료 없이 80% 오른 날은 다음 날 절반이 빠지는 일이 흔해요. 실제로 <b>애프터에서 -19%</b>로 돌아섰어요. 매출은 아직 거의 없고 손실만 쌓이는 회사예요.</p></div>
+  <div class="rt">
+    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/ZSQR" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
+    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/ZSQR" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
+  </div>
+  <p class="asof">위 가격·등락률은 <b>미국 12/11(금) 정규장 마감</b>(한국 12/12 07:07) 기준이고, 등락률은 <b>12/10(목) 정규장 종가</b>와 비교한 값이에요.</p>
+  <details class="more">
+    <summary>자세히 보기 (숫자·출처)</summary>
+    <div class="facts"><div><span>마감가</span><b>$3.00 (+79.64%) · 약 3,981원</b></div><div><span>12/10 종가</span><b>$1.67 (등락률 기준)</b></div><div><span>애프터마켓</span><b>$2.43 (-19.00%)</b></div><div><span>거래량</span><b>151만 주</b></div><div><span>시가총액</span><b>약 2,119억 원($159.7M)</b></div><div><span>52주 범위</span><b>$1.27 ~ $18.80</b></div><div><span>오늘 장중 범위</span><b>$1.47 ~ $3.15 (현재 91% 위치)</b></div><div><span>본사 국가</span><b>🇺🇸 미국(플로리다 포트로더데일)</b></div><div><span>재료</span><b>무공시 수급 (AI 캠퍼스·부지 옵션 재료 잔존)</b></div><div><span>위험</span><b>무공시 급등 · 매출 미미 · 애프터 -19%</b></div></div>
+    <p class="src">StockAnalysis(S&P Global 종가) · Yahoo Finance · 뉴스 교차 확인 · 환율 1,327원 · 조회 2026-12-11 정규장 마감 (한국 12/12 07:07 기준)</p>
+  </details>
+</article>
+
+<article class="card" data-i="3" id="card-up-PASW">
+  <div class="ctop"><span class="rk">4위</span><span class="tk">PASW · 의류 공급망 관리(중국·홍콩)</span></div>
+  <h2>핑안 바이오메디컬</h2>
+  <p class="what">의류 브랜드에 원단 조달·생산·품질·물류를 대주는 공급망 관리 회사예요(캐시미어·의류, 직원 7명).</p>
+  <div class="prow"><span class="price">$1.21</span><span class="pct u">+61.31%</span></div>
+  <span class="badge bg-r">🔴 초고위험·수급 급등</span> <span class="badge bg-mc">⚠️ 초소형주</span>
+  <div class="pos3"><div><span>본사 국가</span><b>🇭🇰 홍콩</b></div><div><span>12/10 종가</span><b>$0.7500</b></div><div><span>시총</span><b>약 50억 원($3.8M)</b></div></div>
+  <div class="barwrap">
+    <div class="bar"><span class="fill" style="width:67%"></span></div>
+    <p class="posnote">오늘 최저 $0.8230 ─ 현재 <b>67%</b> 위치 ─ 오늘 최고 $1.40</p>
+  </div>
+  <p class="posnote">마감 $1.21 (+61.31%) · 거래량 2,532만 주 · 52주 $0.50 ~ $28.56 · 시총 약 50억 원($3.8M)</p>
+  <div class="why"><h3>왜 움직였나요?</h3><p>오늘 공시는 없어요. 3월에 기존 주주 물량 1,361만 주 매도 등록서류와 자본 재편 주총 승인만 남아 있는 상태에서, 시총 50억 원짜리에 <b>2,532만 주</b>가 몰린 순수 수급이에요.</p></div>
+  <div class="ai"><h3>🤖 AI 한마디</h3><p>52주 $28.56에서 $1.21 — 1년에 -96% 빠진 종목이에요. 하루에 주식이 8번 손바뀜했고, 이유가 없으니 다음 날도 이유 없이 빠질 수 있어요.</p></div>
+  <div class="rt">
+    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/PASW" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
+    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/PASW" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
+  </div>
+  <p class="asof">위 가격·등락률은 <b>미국 12/11(금) 정규장 마감</b>(한국 12/12 07:07) 기준이고, 등락률은 <b>12/10(목) 정규장 종가</b>와 비교한 값이에요.</p>
+  <details class="more">
+    <summary>자세히 보기 (숫자·출처)</summary>
+    <div class="facts"><div><span>마감가</span><b>$1.21 (+61.31%) · 약 1,606원</b></div><div><span>12/10 종가</span><b>$0.7500 (등락률 기준)</b></div><div><span>애프터마켓</span><b>$1.16 (-4.13%)</b></div><div><span>거래량</span><b>2,532만 주</b></div><div><span>시가총액</span><b>약 50억 원($3.8M)</b></div><div><span>52주 범위</span><b>$0.50 ~ $28.56</b></div><div><span>오늘 장중 범위</span><b>$0.8230 ~ $1.40 (현재 67% 위치)</b></div><div><span>본사 국가</span><b>🇭🇰 홍콩</b></div><div><span>재료</span><b>무공시 수급 (주주 물량 등록·자본 재편 뒤)</b></div><div><span>위험</span><b>중국·홍콩 초소형(시총 $3.8M) · 무공시 · 매도 물량 등록</b></div></div>
+    <p class="src">StockAnalysis(S&P Global 종가) · Yahoo Finance · 뉴스 교차 확인 · 환율 1,327원 · 조회 2026-12-11 정규장 마감 (한국 12/12 07:07 기준)</p>
+  </details>
+</article>
+
+<article class="card" data-i="4" id="card-up-TANH">
+  <div class="ctop"><span class="rk">5위</span><span class="tk">TANH · 대나무 숯 생활용품</span></div>
+  <h2>탄테크 홀딩스</h2>
+  <p class="what">대나무 숯으로 공기청정기·탈취제·매트리스를 만드는 중국 회사예요(2015년 나스닥 상장).</p>
+  <div class="prow"><span class="price">$45.30</span><span class="pct u">+60.47%</span></div>
+  <span class="badge bg-r">🔴 초고위험·수급 급등</span> <span class="badge bg-mc">⚠️ 초소형주</span> <span class="badge bg-b">유통 29만 주</span>
+  <div class="pos3"><div><span>본사 국가</span><b>🇨🇳 중국(저장성 리수이)</b></div><div><span>12/10 종가</span><b>$28.23</b></div><div><span>시총</span><b>약 174억 원($13.1M)</b></div></div>
+  <div class="barwrap">
+    <div class="bar"><span class="fill" style="width:89%"></span></div>
+    <p class="posnote">오늘 최저 $31.05 ─ 현재 <b>89%</b> 위치 ─ 오늘 최고 $47.00</p>
+  </div>
+  <p class="posnote">마감 $45.30 (+60.47%) · 거래량 4만 279 주 · 52주 $8.01 ~ $56.50 · 시총 약 174억 원($13.1M)</p>
+  <div class="why"><h3>왜 움직였나요?</h3><p>오늘 공시는 없어요. 9월 역분할로 <b>유통주식이 28.97만 주</b>만 남은 '품절주'라, 하루 <b>4만 주</b> 거래에 +60%가 났어요. 장중 $31.05에서 $47.00까지 밀어 올렸어요.</p></div>
+  <div class="ai"><h3>🤖 AI 한마디</h3><p>하루 4만 주, 시총 174억 원이에요. 이런 종목은 '가격'이 아니라 '호가'예요. 사고 싶어도 팔 사람이 없어 못 나올 수 있어요.</p></div>
+  <div class="rt">
+    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/TANH" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
+    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/TANH" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
+  </div>
+  <p class="asof">위 가격·등락률은 <b>미국 12/11(금) 정규장 마감</b>(한국 12/12 07:07) 기준이고, 등락률은 <b>12/10(목) 정규장 종가</b>와 비교한 값이에요.</p>
+  <details class="more">
+    <summary>자세히 보기 (숫자·출처)</summary>
+    <div class="facts"><div><span>마감가</span><b>$45.30 (+60.47%) · 약 60,113원</b></div><div><span>12/10 종가</span><b>$28.23 (등락률 기준)</b></div><div><span>애프터마켓</span><b>$45.30 (0.00%)</b></div><div><span>거래량</span><b>4만 279 주</b></div><div><span>시가총액</span><b>약 174억 원($13.1M)</b></div><div><span>52주 범위</span><b>$8.01 ~ $56.50</b></div><div><span>오늘 장중 범위</span><b>$31.05 ~ $47.00 (현재 89% 위치)</b></div><div><span>본사 국가</span><b>🇨🇳 중국(저장성 리수이)</b></div><div><span>재료</span><b>초저유동성 품절주 수급 (유통 28.97만 주)</b></div><div><span>위험</span><b>유통 28.97만 주(역분할) · 무공시 · 52주 최고 근접</b></div></div>
+    <p class="src">StockAnalysis(S&P Global 종가) · Yahoo Finance · 뉴스 교차 확인 · 환율 1,327원 · 조회 2026-12-11 정규장 마감 (한국 12/12 07:07 기준)</p>
+  </details>
+</article>
+
+<article class="card" data-i="5" id="card-up-SFIX">
+  <div class="ctop"><span class="rk">6위</span><span class="tk">SFIX · AI 온라인 스타일링</span></div>
+  <h2>스티치 픽스</h2>
+  <p class="what">AI가 골라 준 옷 상자를 집으로 보내주는 미국 온라인 스타일링 서비스예요.</p>
+  <div class="prow"><span class="price">$3.45</span><span class="pct u">+55.41%</span></div>
+  <span class="badge bg-g">🟢 실적·임상·M&amp;A 기반</span> <span class="badge bg-b">실적 주도</span>
+  <div class="pos3"><div><span>본사 국가</span><b>🇺🇸 미국(샌프란시스코)</b></div><div><span>12/10 종가</span><b>$2.22</b></div><div><span>시총</span><b>약 6,117억 원($460.9M)</b></div></div>
+  <div class="barwrap">
+    <div class="bar"><span class="fill" style="width:96%"></span></div>
+    <p class="posnote">오늘 최저 $2.55 ─ 현재 <b>96%</b> 위치 ─ 오늘 최고 $3.48</p>
+  </div>
+  <p class="posnote">마감 $3.45 (+55.41%) · 거래량 2,683만 주 · 52주 $2.10 ~ $5.75 · 시총 약 6,117억 원($460.9M)</p>
+  <div class="why"><h3>왜 움직였나요?</h3><p>12/10 장 마감 뒤 나온 <b>회계 1분기(10/31 결산)</b> 실적이 좋았어요. 매출 $3억 294만(-3.7%, 예상 $3억 258만), 주당손실 $0.03(예상 -$0.08), <b>고객 1인당 매출 $588(+5.2%, 11분기 연속 증가)</b>, 2분기 매출 가이드 $3억 4,000만~3억 4,500만(예상 $3억 3,370만 상회). 유지율도 9분기 연속 개선됐어요. 52주 최저($2.10) 바로 위에서 나온 실적이라 반등이 컸어요.</p></div>
+  <div class="ai"><h3>🤖 AI 한마디</h3><p>오늘 상위 19곳 중 <b>'실적'으로 오른 대표 종목</b>이에요. 다만 매출은 아직 줄고 있고, 월가 목표가($4 정도)를 거의 채웠어요. '이익이 나기 시작하는지'가 다음 관전 포인트예요.</p></div>
+  <div class="rt">
+    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/SFIX" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
+    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/SFIX" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
+  </div>
+  <p class="asof">위 가격·등락률은 <b>미국 12/11(금) 정규장 마감</b>(한국 12/12 07:07) 기준이고, 등락률은 <b>12/10(목) 정규장 종가</b>와 비교한 값이에요.</p>
+  <details class="more">
+    <summary>자세히 보기 (숫자·출처)</summary>
+    <div class="facts"><div><span>마감가</span><b>$3.45 (+55.41%) · 약 4,578원</b></div><div><span>12/10 종가</span><b>$2.22 (등락률 기준)</b></div><div><span>애프터마켓</span><b>$3.48 (+0.87%)</b></div><div><span>거래량</span><b>2,683만 주</b></div><div><span>시가총액</span><b>약 6,117억 원($460.9M)</b></div><div><span>52주 범위</span><b>$2.10 ~ $5.75</b></div><div><span>오늘 장중 범위</span><b>$2.55 ~ $3.48 (현재 96% 위치)</b></div><div><span>본사 국가</span><b>🇺🇸 미국(샌프란시스코)</b></div><div><span>재료</span><b>1분기 실적 서프라이즈 + 2분기 가이드 상회</b></div><div><span>위험</span><b>실적 서프라이즈(주당손실 축소·가이드 상회) · 52주 최저에서 반등</b></div></div>
+    <p class="src">StockAnalysis(S&P Global 종가) · Yahoo Finance · 뉴스 교차 확인 · 환율 1,327원 · 조회 2026-12-11 정규장 마감 (한국 12/12 07:07 기준)</p>
+  </details>
+</article>
+
+<article class="card" data-i="6" id="card-up-FISN">
+  <div class="ctop"><span class="rk">7위</span><span class="tk">FISN · 지하 1마일 소형 원자로</span></div>
+  <h2>딥 피션</h2>
+  <p class="what">1마일(1.6km) 땅속에 소형 원자로를 넣어 전기를 만드는 '심부(deep borehole)' 원자력 스타트업이에요(2026년 6월 상장).</p>
+  <div class="prow"><span class="price">$5.10</span><span class="pct u">+51.79%</span></div>
+  <span class="badge bg-y">🟡 이벤트·수급 주시</span> <span class="badge bg-b">LULD 정지·애프터 -25%</span>
+  <div class="pos3"><div><span>본사 국가</span><b>🇺🇸 미국(캘리포니아)</b></div><div><span>12/10 종가</span><b>$3.36</b></div><div><span>시총</span><b>약 3,987억 원($300.4M)</b></div></div>
   <div class="barwrap">
     <div class="bar"><span class="fill" style="width:100%"></span></div>
-    <p class="posnote">본장 최저 $0.7600 ─ 현재 <b>100%</b> 위치 ─ 본장 최고 $0.8500</p>
+    <p class="posnote">오늘 최저 $3.31 ─ 현재 <b>100%</b> 위치 ─ 오늘 최고 $5.10</p>
   </div>
-  <p class="posnote">본장 $0.8500 (+21.43%) · 거래량 831만 주 · 52주 $0.59 ~ $6.46 · 시총 약 44억 원 ($3.3M)</p>
-  <div class="why"><h3>왜 움직였나요?</h3><p>오늘 아침 <b>말레이시아 확장 — 인수 2건 + 100만 달러 매출 보장(RedPlus)</b>을 발표했어요. <b>830만 주</b>(평소 80만 주)가 거래되며 +21%예요.</p></div>
-  <div class="ai"><h3>🤖 AI 한마디</h3><p>시총 44억 원짜리예요. ‘매출 보장’은 계약 조건이 붙어 있어 실제 현금이 들어오는지 확인해야 해요.</p></div>
+  <p class="posnote">마감 $5.10 (+51.79%) · 거래량 562만 주 · 52주 $1.44 ~ $19.00 · 시총 약 3,987억 원($300.4M)</p>
+  <div class="why"><h3>왜 움직였나요?</h3><p>오늘 새 공시는 없어요. 12/3 <b>NRC(미 원자력규제위) 소송 합의</b>로 60일 안에 서류 심사 결정을 받기로 한 게 호재로 남아 있는 가운데, 장 막판 3:55에 <b>급등락 일시정지(LULD)</b>까지 걸리며 장중 고가 $5.10에 마감했어요. 애프터에서는 <b>-24.5%</b>로 꺾였어요.</p></div>
+  <div class="ai"><h3>🤖 AI 한마디</h3><p>원자로는 아직 매출 $0, 3분기 손실 $2,090만이에요. 'AI 전력' 테마가 붙으면 하루 50%가 나오고, 반대로 애프터 -24%처럼 되돌림도 커요. <b>12/15 보호예수(락업) 해제</b>도 남아 있어요.</p></div>
+  <div class="rt">
+    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/FISN" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
+    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/FISN" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
+  </div>
+  <p class="asof">위 가격·등락률은 <b>미국 12/11(금) 정규장 마감</b>(한국 12/12 07:07) 기준이고, 등락률은 <b>12/10(목) 정규장 종가</b>와 비교한 값이에요.</p>
+  <details class="more">
+    <summary>자세히 보기 (숫자·출처)</summary>
+    <div class="facts"><div><span>마감가</span><b>$5.10 (+51.79%) · 약 6,768원</b></div><div><span>12/10 종가</span><b>$3.36 (등락률 기준)</b></div><div><span>애프터마켓</span><b>$3.85 (-24.51%)</b></div><div><span>거래량</span><b>562만 주</b></div><div><span>시가총액</span><b>약 3,987억 원($300.4M)</b></div><div><span>52주 범위</span><b>$1.44 ~ $19.00</b></div><div><span>오늘 장중 범위</span><b>$3.31 ~ $5.10 (현재 100% 위치)</b></div><div><span>본사 국가</span><b>🇺🇸 미국(캘리포니아)</b></div><div><span>재료</span><b>NRC 소송 합의(12/3) + 원자력 테마 수급</b></div><div><span>위험</span><b>매출 0 · LULD 정지 · 애프터 -24.5% · 12/15 락업 해제</b></div></div>
+    <p class="src">StockAnalysis(S&P Global 종가) · Yahoo Finance · 뉴스 교차 확인 · 환율 1,327원 · 조회 2026-12-11 정규장 마감 (한국 12/12 07:07 기준)</p>
+  </details>
+</article>
+
+<article class="card" data-i="7" id="card-up-GVH">
+  <div class="ctop"><span class="rk">8위</span><span class="tk">GVH · 크로스보더 물류</span></div>
+  <h2>글로버벤드</h2>
+  <p class="what">홍콩·호주·뉴질랜드에서 전자상거래 물량을 모아 항공운송·통관·배송까지 하는 물류회사예요(직원 9명).</p>
+  <div class="prow"><span class="price">$1.06</span><span class="pct u">+51.45%</span></div>
+  <span class="badge bg-r">🔴 초고위험·수급 급등</span> <span class="badge bg-mc">⚠️ 초소형주</span> <span class="badge bg-b">애프터 +13.2%</span>
+  <div class="pos3"><div><span>본사 국가</span><b>🇦🇺 호주(퍼스)</b></div><div><span>12/10 종가</span><b>$0.7000</b></div><div><span>시총</span><b>약 60억 원($4.6M)</b></div></div>
+  <div class="barwrap">
+    <div class="bar"><span class="fill" style="width:61%"></span></div>
+    <p class="posnote">오늘 최저 $0.7600 ─ 현재 <b>61%</b> 위치 ─ 오늘 최고 $1.25</p>
+  </div>
+  <p class="posnote">마감 $1.06 (+51.45%) · 거래량 3,713만 주 · 52주 $0.59 ~ $6.46 · 시총 약 60억 원($4.6M)</p>
+  <div class="why"><h3>왜 움직였나요?</h3><p>오늘 공시는 없어요. 유통주식 430만 주에 <b>3,713만 주</b>가 몰려(8.6배 회전) 장중 급등락 정지가 여러 번 걸렸어요. 오후에도 재개 공시가 나왔고, 애프터에서 +13.2% 더 올랐어요.</p></div>
+  <div class="ai"><h3>🤖 AI 한마디</h3><p>작년 매출 $2,356만·순익 $68만으로 실적은 있지만, 시총 60억 원에 직원 9명인 얇은 종목이에요. 오늘 51%는 수급이에요.</p></div>
   <div class="rt">
     <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/GVH" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
     <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/GVH" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
   </div>
-  <p class="asof">위 가격은 <b>미국 12/11(금) 본장</b>(한국 12/12 00:05) 현재가이고, 등락률은 <b>12/10(목) 정규장 종가</b>와 비교한 값이에요. 본장 초반 30분이라 몇 분 만에 확 바뀌어요.</p>
+  <p class="asof">위 가격·등락률은 <b>미국 12/11(금) 정규장 마감</b>(한국 12/12 07:07) 기준이고, 등락률은 <b>12/10(목) 정규장 종가</b>와 비교한 값이에요.</p>
   <details class="more">
     <summary>자세히 보기 (숫자·출처)</summary>
-    <div class="facts"><div><span>본장 현재가</span><b>$0.8500 (+21.43%) · 약 1,128원</b></div><div><span>12/10 정규장 종가</span><b>$0.7000 (등락률 기준)</b></div><div><span>본장 거래량</span><b>831만 주</b></div><div><span>시가총액</span><b>약 44억 원 ($3.3M)</b></div><div><span>52주 범위</span><b>$0.59 ~ $6.46</b></div><div><span>오늘 본장 범위</span><b>$0.7600 ~ $0.8500 (현재 100% 위치)</b></div><div><span>프리장 흐름</span><b>프리장 +15.6%</b></div><div><span>본사 국가</span><b>🇦🇺 호주</b></div></div>
-    <p class="src">Yahoo Finance 본장 · TradingView · 토스증권 · 뉴스 교차 확인 · 환율 1,326.9원 · 조회 미국 12/11(금) 10:05 ET = 한국 12/12(토) 00:05 기준</p>
+    <div class="facts"><div><span>마감가</span><b>$1.06 (+51.45%) · 약 1,407원</b></div><div><span>12/10 종가</span><b>$0.7000 (등락률 기준)</b></div><div><span>애프터마켓</span><b>$1.20 (+13.21%)</b></div><div><span>거래량</span><b>3,713만 주</b></div><div><span>시가총액</span><b>약 60억 원($4.6M)</b></div><div><span>52주 범위</span><b>$0.59 ~ $6.46</b></div><div><span>오늘 장중 범위</span><b>$0.7600 ~ $1.25 (현재 61% 위치)</b></div><div><span>본사 국가</span><b>🇦🇺 호주(퍼스)</b></div><div><span>재료</span><b>무공시 수급 (유통 430만 주)</b></div><div><span>위험</span><b>초소형(시총 $4.6M) · 8.6배 회전 · LULD 반복</b></div></div>
+    <p class="src">StockAnalysis(S&P Global 종가) · Yahoo Finance · 뉴스 교차 확인 · 환율 1,327원 · 조회 2026-12-11 정규장 마감 (한국 12/12 07:07 기준)</p>
   </details>
 </article>
 
-<article class="card" data-i="10" id="card-up-NXAT">
-  <div class="ctop"><span class="rk">11위</span><span class="tk">NXAT · 케이맨 껍데기 회사</span></div>
-  <h2>넥서스 어드밴스드 테크놀로지스</h2>
-  <p class="what">케이맨제도에 세워진 나스닥 상장 초소형 회사로, 뚜렷한 사업 실적이 없어요.</p>
-  <div class="prow"><span class="price">$0.3360 · 446원</span><span class="pct u">+19.15%</span></div>
-  <span class="badge bg-r">🔴 초고위험·수급 급등</span> <span class="badge bg-mc">⚠️ 초소형주</span> <span class="badge bg-b">⚠️ 상장폐지 결정</span>
-  <div class="pos3"><div><span>본사 국가</span><b>🇰🇾 케이맨제도</b></div><div><span>12/10 종가</span><b>$0.2820</b></div><div><span>시총</span><b>13억 원</b></div></div>
+<article class="card" data-i="8" id="card-up-PMEC">
+  <div class="ctop"><span class="rk">9위</span><span class="tk">PMEC · 시설관리·청소로봇</span></div>
+  <h2>프라임크 홀딩스</h2>
+  <p class="what">싱가포르·홍콩에서 공항·학교·호텔 청소와 시설관리를 하면서, 청소로봇 'HYTRON'을 만드는 회사예요(직원 3,117명).</p>
+  <div class="prow"><span class="price">$0.4999</span><span class="pct u">+51.26%</span></div>
+  <span class="badge bg-r">🔴 초고위험·수급 급등</span> <span class="badge bg-mc">⚠️ 초소형주</span> <span class="badge bg-b">애프터 +5.0%</span>
+  <div class="pos3"><div><span>본사 국가</span><b>🇸🇬 싱가포르</b></div><div><span>12/10 종가</span><b>$0.3305</b></div><div><span>시총</span><b>약 255억 원($19.2M)</b></div></div>
   <div class="barwrap">
-    <div class="bar"><span class="fill" style="width:21%"></span></div>
-    <p class="posnote">본장 최저 $0.3160 ─ 현재 <b>21%</b> 위치 ─ 본장 최고 $0.4110</p>
+    <div class="bar"><span class="fill" style="width:79%"></span></div>
+    <p class="posnote">오늘 최저 $0.3077 ─ 현재 <b>79%</b> 위치 ─ 오늘 최고 $0.5499</p>
   </div>
-  <p class="posnote">본장 $0.3360 (+19.15%) · 거래량 4,995만 주 · 52주 $0.22 ~ $27.00 · 시총 약 13억 원 ($1.0M)</p>
-  <div class="why"><h3>왜 움직였나요?</h3><p>11/17 <b>나스닥 상장폐지 결정</b>을 받았고, 10/6 <b>5억 달러 역합병 협의</b> 소식만 있어요. 오늘 <b>5,000만 주</b>가 거래되며 +19%예요.</p></div>
-  <div class="ai"><h3>🤖 AI 한마디</h3><p>상장폐지 통보를 받은 회사예요. 여기서 오르는 건 회사 가치가 아니라 테마예요. 사면 0원이 될 수 있어요.</p></div>
+  <p class="posnote">마감 $0.4999 (+51.26%) · 거래량 2,116만 주 · 52주 $0.25 ~ $1.16 · 시총 약 255억 원($19.2M)</p>
+  <div class="why"><h3>왜 움직였나요?</h3><p>오늘 확인된 공시는 없어요. 최근 HYTRON의 미국 진출(SelectUSA 선정)과 싱가포르 학교 로봇 배치 소식이 이어졌고, 시총 255억 원에 <b>2,116만 주</b>가 몰렸어요. 장중 고가($0.5499) 근처에서 마감했어요.</p></div>
+  <div class="ai"><h3>🤖 AI 한마디</h3><p>'로봇+시설관리'로 이름값이 붙는 종목이에요. 매출 $7,801만인데 적자(-$244만), 52주 최고 $1.16에서 -57%. 수급으로 50% 오른 날이에요.</p></div>
   <div class="rt">
-    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/NXAT" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
-    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/NXAT" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
+    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/PMEC" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
+    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/PMEC" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
   </div>
-  <p class="asof">위 가격은 <b>미국 12/11(금) 본장</b>(한국 12/12 00:05) 현재가이고, 등락률은 <b>12/10(목) 정규장 종가</b>와 비교한 값이에요. 본장 초반 30분이라 몇 분 만에 확 바뀌어요.</p>
+  <p class="asof">위 가격·등락률은 <b>미국 12/11(금) 정규장 마감</b>(한국 12/12 07:07) 기준이고, 등락률은 <b>12/10(목) 정규장 종가</b>와 비교한 값이에요.</p>
   <details class="more">
     <summary>자세히 보기 (숫자·출처)</summary>
-    <div class="facts"><div><span>본장 현재가</span><b>$0.3360 (+19.15%) · 약 446원</b></div><div><span>12/10 정규장 종가</span><b>$0.2820 (등락률 기준)</b></div><div><span>본장 거래량</span><b>4,995만 주</b></div><div><span>시가총액</span><b>약 13억 원 ($1.0M)</b></div><div><span>52주 범위</span><b>$0.22 ~ $27.00</b></div><div><span>오늘 본장 범위</span><b>$0.3160 ~ $0.4110 (현재 21% 위치)</b></div><div><span>프리장 흐름</span><b>프리장 +18.8%</b></div><div><span>본사 국가</span><b>🇰🇾 케이맨제도</b></div></div>
-    <p class="src">Yahoo Finance 본장 · TradingView · 토스증권 · 뉴스 교차 확인 · 환율 1,326.9원 · 조회 미국 12/11(금) 10:05 ET = 한국 12/12(토) 00:05 기준</p>
+    <div class="facts"><div><span>마감가</span><b>$0.4999 (+51.26%) · 약 663.4원</b></div><div><span>12/10 종가</span><b>$0.3305 (등락률 기준)</b></div><div><span>애프터마켓</span><b>$0.525 (+5.02%)</b></div><div><span>거래량</span><b>2,116만 주</b></div><div><span>시가총액</span><b>약 255억 원($19.2M)</b></div><div><span>52주 범위</span><b>$0.25 ~ $1.16</b></div><div><span>오늘 장중 범위</span><b>$0.3077 ~ $0.5499 (현재 79% 위치)</b></div><div><span>본사 국가</span><b>🇸🇬 싱가포르</b></div><div><span>재료</span><b>로봇(HYTRON) 테마 수급 (오늘 공시 확인 안 됨)</b></div><div><span>위험</span><b>초소형(시총 $19M) · 적자 · 로봇 테마 수급</b></div></div>
+    <p class="src">StockAnalysis(S&P Global 종가) · Yahoo Finance · 뉴스 교차 확인 · 환율 1,327원 · 조회 2026-12-11 정규장 마감 (한국 12/12 07:07 기준)</p>
   </details>
 </article>
 
-<article class="card" data-i="11" id="card-up-SPWR">
-  <div class="ctop"><span class="rk">12위</span><span class="tk">SPWR · 미국 태양광</span></div>
-  <h2>선파워</h2>
-  <p class="what">가정용 태양광 패널과 저장장치를 파는 미국 회사예요(옛 컴플리트 솔라리아).</p>
-  <div class="prow"><span class="price">$8.64 · 11,471원</span><span class="pct u">+18.91%</span></div>
-  <span class="badge bg-r">🔴 초고위험·수급 급등</span> <span class="badge bg-mc">⚠️ 초소형주</span> <span class="badge bg-b">숏스퀴즈·유통 520만 주</span>
-  <div class="pos3"><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>12/10 종가</span><b>$7.27</b></div><div><span>시총</span><b>995억 원</b></div></div>
+<article class="card" data-i="9" id="card-up-RMSG">
+  <div class="ctop"><span class="rk">10위</span><span class="tk">RMSG · 부동산 채팅 플랫폼</span></div>
+  <h2>리얼 메신저</h2>
+  <p class="what">부동산 중개인·매수자·매도자를 채팅으로 연결하는 부동산 플랫폼 회사예요(35개국).</p>
+  <div class="prow"><span class="price">$0.2590</span><span class="pct u">+48.94%</span></div>
+  <span class="badge bg-r">🔴 초고위험·수급 급등</span> <span class="badge bg-mc">⚠️ 초소형주</span>
+  <div class="pos3"><div><span>본사 국가</span><b>🇺🇸 미국(캘리포니아 코스타메사)</b></div><div><span>12/10 종가</span><b>$0.1739</b></div><div><span>시총</span><b>약 38억 원($2.9M)</b></div></div>
   <div class="barwrap">
-    <div class="bar"><span class="fill" style="width:86%"></span></div>
-    <p class="posnote">본장 최저 $6.91 ─ 현재 <b>86%</b> 위치 ─ 본장 최고 $8.92</p>
+    <div class="bar"><span class="fill" style="width:54%"></span></div>
+    <p class="posnote">오늘 최저 $0.1655 ─ 현재 <b>54%</b> 위치 ─ 오늘 최고 $0.3380</p>
   </div>
-  <p class="posnote">본장 $8.64 (+18.91%) · 거래량 28.9만 주 · 52주 $1.60 ~ $71.75 · 시총 약 995억 원 ($75.0M)</p>
-  <div class="why"><h3>왜 움직였나요?</h3><p>오늘 재료는 <b>회계책임자(CAO) 선임</b> 하나뿐이에요. 그런데 11/30 저점($1.6)에서 오늘 $8.6까지 <b>+440%</b> 올랐어요. 유통주식이 520만 주로 적고 공매도 잔량이 많은 데서 오는 ‘숏 스퀴즈’예요.</p></div>
-  <div class="ai"><h3>🤖 AI 한마디</h3><p>재료 없이 5배 오른 주식이에요. 유통주식이 적어 조금만 팔아도 -20%가 나요. 3분기 보고서를 늦게 내 나스닥 경고를 받은 상태이기도 해요.</p></div>
+  <p class="posnote">마감 $0.2590 (+48.94%) · 거래량 9,693만 주 · 52주 $0.12 ~ $3.90 · 시총 약 38억 원($2.9M)</p>
+  <div class="why"><h3>왜 움직였나요?</h3><p>오늘 공시는 없어요. 매출이 연 $2.9만뿐인 회사에 <b>9,693만 주</b>가 몰렸어요(발행주식 1,109만 주의 8.7배). 나스닥 최저주가 미달 통보를 받은 이력도 있어요.</p></div>
+  <div class="ai"><h3>🤖 AI 한마디</h3><p>시총 38억 원에 9,700만 주 — 하루에 주식이 9번 손바뀜했어요. 상장폐지 경고를 받은 회사라 '가격'보다 '호가'로 보세요.</p></div>
   <div class="rt">
-    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/SPWR" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
-    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/SPWR" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
+    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/RMSG" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
+    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/RMSG" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
   </div>
-  <p class="asof">위 가격은 <b>미국 12/11(금) 본장</b>(한국 12/12 00:05) 현재가이고, 등락률은 <b>12/10(목) 정규장 종가</b>와 비교한 값이에요. 본장 초반 30분이라 몇 분 만에 확 바뀌어요.</p>
+  <p class="asof">위 가격·등락률은 <b>미국 12/11(금) 정규장 마감</b>(한국 12/12 07:07) 기준이고, 등락률은 <b>12/10(목) 정규장 종가</b>와 비교한 값이에요.</p>
   <details class="more">
     <summary>자세히 보기 (숫자·출처)</summary>
-    <div class="facts"><div><span>본장 현재가</span><b>$8.64 (+18.91%) · 약 11,471원</b></div><div><span>12/10 정규장 종가</span><b>$7.27 (등락률 기준)</b></div><div><span>본장 거래량</span><b>28.9만 주</b></div><div><span>시가총액</span><b>약 995억 원 ($75.0M)</b></div><div><span>52주 범위</span><b>$1.60 ~ $71.75</b></div><div><span>오늘 본장 범위</span><b>$6.91 ~ $8.92 (현재 86% 위치)</b></div><div><span>프리장 흐름</span><b>프리장 -5.1%</b></div><div><span>본사 국가</span><b>🇺🇸 미국(캘리포니아)</b></div></div>
-    <p class="src">Yahoo Finance 본장 · TradingView · 토스증권 · 뉴스 교차 확인 · 환율 1,326.9원 · 조회 미국 12/11(금) 10:05 ET = 한국 12/12(토) 00:05 기준</p>
+    <div class="facts"><div><span>마감가</span><b>$0.2590 (+48.94%) · 약 343.7원</b></div><div><span>12/10 종가</span><b>$0.1739 (등락률 기준)</b></div><div><span>애프터마켓</span><b>$0.2525 (-2.51%)</b></div><div><span>거래량</span><b>9,693만 주</b></div><div><span>시가총액</span><b>약 38억 원($2.9M)</b></div><div><span>52주 범위</span><b>$0.12 ~ $3.90</b></div><div><span>오늘 장중 범위</span><b>$0.1655 ~ $0.3380 (현재 54% 위치)</b></div><div><span>본사 국가</span><b>🇺🇸 미국(캘리포니아 코스타메사)</b></div><div><span>재료</span><b>무공시 수급 (매출 연 $2.9만)</b></div><div><span>위험</span><b>초소형(시총 $2.9M) · 나스닥 최저주가 미달 이력 · 무공시</b></div></div>
+    <p class="src">StockAnalysis(S&P Global 종가) · Yahoo Finance · 뉴스 교차 확인 · 환율 1,327원 · 조회 2026-12-11 정규장 마감 (한국 12/12 07:07 기준)</p>
   </details>
 </article>
 
-<article class="card" data-i="12" id="card-up-MEI">
-  <div class="ctop"><span class="rk">13위</span><span class="tk">MEI · 자동차·데이터센터 커넥터</span></div>
-  <h2>메소드 일렉트로닉스</h2>
-  <p class="what">자동차·데이터센터·산업기계에 들어가는 커넥터와 전자부품을 만드는 회사예요.</p>
-  <div class="prow"><span class="price">$5.09 · 6,754원</span><span class="pct u">+17.55%</span></div>
-  <span class="badge bg-y">🟡 이벤트·수급 주시</span> <span class="badge bg-mc">⚠️ 초소형주</span> <span class="badge bg-b">낙폭 되돌림</span>
-  <div class="pos3"><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>12/10 종가</span><b>$4.33</b></div><div><span>시총</span><b>2,424억 원</b></div></div>
+<article class="card" data-i="10" id="card-up-AIIO">
+  <div class="ctop"><span class="rk">11위</span><span class="tk">AIIO · AI·로보틱스(두바이)</span></div>
+  <h2>로보AI</h2>
+  <p class="what">두바이에 본사를 둔 AI·로보틱스·스마트모빌리티 그룹이에요(옛 NWTN). 자회사 뉴로비아AI가 영상데이터 압축 기술 '뉴로스트림'을 만들어요.</p>
+  <div class="prow"><span class="price">$10.63</span><span class="pct u">+46.82%</span></div>
+  <span class="badge bg-y">🟡 이벤트·수급 주시</span> <span class="badge bg-mc">⚠️ 초소형주</span> <span class="badge bg-b">MOU 단계</span>
+  <div class="pos3"><div><span>본사 국가</span><b>🇦🇪 아랍에미리트(두바이)</b></div><div><span>12/10 종가</span><b>$7.24</b></div><div><span>시총</span><b>약 672억 원($50.6M)</b></div></div>
   <div class="barwrap">
-    <div class="bar"><span class="fill" style="width:67%"></span></div>
-    <p class="posnote">본장 최저 $4.45 ─ 현재 <b>67%</b> 위치 ─ 본장 최고 $5.40</p>
+    <div class="bar"><span class="fill" style="width:51%"></span></div>
+    <p class="posnote">오늘 최저 $7.22 ─ 현재 <b>51%</b> 위치 ─ 오늘 최고 $13.85</p>
   </div>
-  <p class="posnote">본장 $5.09 (+17.55%) · 거래량 184만 주 · 52주 $4.01 ~ $20.38 · 시총 약 2,424억 원 ($182.7M)</p>
-  <div class="why"><h3>왜 움직였나요?</h3><p>12/9 밤 2분기 실적에서 <b>매출이 예상치를 웃돌고</b> 데이터센터·전력 부문 성장이 확인됐는데, 다음 날 주가가 <b>-28%</b> 폭락했어요. 오늘은 그 낙폭을 되돌리는 반등(+18%)이에요.</p></div>
-  <div class="ai"><h3>🤖 AI 한마디</h3><p>실적은 좋았는데 가이던스가 나빠서 빠진 종목이에요. 오늘 반등이 ‘되돌림’인지 ‘추세 전환’인지는 종가가 알려 줘요.</p></div>
+  <p class="posnote">마감 $10.63 (+46.82%) · 거래량 254만 주 · 52주 $4.23 ~ $305.00 · 시총 약 672억 원($50.6M)</p>
+  <div class="why"><h3>왜 움직였나요?</h3><p>12/11 두바이 교통국(RTA)과 GITEX 2026에서 <b>영상데이터 관리 협력 MOU</b>를 맺었고, 12/10에는 크로스포인트와 <b>12개월 $9,000만 규모 '사업 기회'</b> 파트너십을 발표했어요. 장중 $13.85까지 올랐다가 $10.63에 마감했어요.</p></div>
+  <div class="ai"><h3>🤖 AI 한마디</h3><p>재료가 <b>MOU(양해각서)</b> 단계예요. 회사 스스로 "매출 예측도, 구속력 있는 계약도 아니다"라고 밝혔어요. 10월 1:25 역분할로 주식 수가 476만 주로 얇아 변동이 커요. 애프터에서 -7.7%로 밀렸어요.</p></div>
   <div class="rt">
-    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/MEI" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
-    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/MEI" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
+    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/AIIO" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
+    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/AIIO" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
   </div>
-  <p class="asof">위 가격은 <b>미국 12/11(금) 본장</b>(한국 12/12 00:05) 현재가이고, 등락률은 <b>12/10(목) 정규장 종가</b>와 비교한 값이에요. 본장 초반 30분이라 몇 분 만에 확 바뀌어요.</p>
+  <p class="asof">위 가격·등락률은 <b>미국 12/11(금) 정규장 마감</b>(한국 12/12 07:07) 기준이고, 등락률은 <b>12/10(목) 정규장 종가</b>와 비교한 값이에요.</p>
   <details class="more">
     <summary>자세히 보기 (숫자·출처)</summary>
-    <div class="facts"><div><span>본장 현재가</span><b>$5.09 (+17.55%) · 약 6,754원</b></div><div><span>12/10 정규장 종가</span><b>$4.33 (등락률 기준)</b></div><div><span>본장 거래량</span><b>184만 주</b></div><div><span>시가총액</span><b>약 2,424억 원 ($182.7M)</b></div><div><span>52주 범위</span><b>$4.01 ~ $20.38</b></div><div><span>오늘 본장 범위</span><b>$4.45 ~ $5.40 (현재 67% 위치)</b></div><div><span>프리장 흐름</span><b>프리장 +6.0%</b></div><div><span>본사 국가</span><b>🇺🇸 미국(시카고)</b></div></div>
-    <p class="src">Yahoo Finance 본장 · TradingView · 토스증권 · 뉴스 교차 확인 · 환율 1,326.9원 · 조회 미국 12/11(금) 10:05 ET = 한국 12/12(토) 00:05 기준</p>
+    <div class="facts"><div><span>마감가</span><b>$10.63 (+46.82%) · 약 14,106원</b></div><div><span>12/10 종가</span><b>$7.24 (등락률 기준)</b></div><div><span>애프터마켓</span><b>$12,945원 상당 (-7.71%, 토스 07:07 기준)</b></div><div><span>거래량</span><b>254만 주</b></div><div><span>시가총액</span><b>약 672억 원($50.6M)</b></div><div><span>52주 범위</span><b>$4.23 ~ $305.00</b></div><div><span>오늘 장중 범위</span><b>$7.22 ~ $13.85 (현재 51% 위치)</b></div><div><span>본사 국가</span><b>🇦🇪 아랍에미리트(두바이)</b></div><div><span>재료</span><b>두바이 RTA MOU + 크로스포인트 $9,000만 기회(비구속)</b></div><div><span>위험</span><b>MOU 단계 재료 · 시총 $51M · 역분할 후 얇은 주식 수</b></div></div>
+    <p class="src">StockAnalysis(S&P Global 종가) · Yahoo Finance · 뉴스 교차 확인 · 환율 1,327원 · 조회 2026-12-11 정규장 마감 (한국 12/12 07:07 기준)</p>
   </details>
 </article>
 
-<article class="card" data-i="13" id="card-up-ARTV">
-  <div class="ctop"><span class="rk">14위</span><span class="tk">ARTV · NK세포 항암 치료제</span></div>
-  <h2>아티바 바이오테라퓨틱스</h2>
-  <p class="what">기증자 세포로 만든 NK세포 항암 치료제를 개발하던 미국 바이오 회사예요.</p>
-  <div class="prow"><span class="price">$4.62 · 6,124원</span><span class="pct u">+17.43%</span></div>
-  <span class="badge bg-y">🟡 이벤트·수급 주시</span> <span class="badge bg-mc">⚠️ 초소형주</span> <span class="badge bg-b">합병 계약</span>
-  <div class="pos3"><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>12/10 종가</span><b>$3.93</b></div><div><span>시총</span><b>3,064억 원</b></div></div>
+<article class="card" data-i="11" id="card-up-AUC">
+  <div class="ctop"><span class="rk">12위</span><span class="tk">AUC · 상장자문·금 토큰화</span></div>
+  <h2>ATIF 홀딩스</h2>
+  <p class="what">중소기업 상장 자문(미국·홍콩·싱가포르)을 하다가, 금 1g을 토큰으로 만드는 '골드코인랩스'를 9월에 인수한 회사예요.</p>
+  <div class="prow"><span class="price">$5.88</span><span class="pct u">+37.38%</span></div>
+  <span class="badge bg-y">🟡 이벤트·수급 주시</span> <span class="badge bg-b">애프터 -15%</span>
+  <div class="pos3"><div><span>본사 국가</span><b>🇺🇸 미국(캘리포니아 어바인)</b></div><div><span>12/10 종가</span><b>$4.28</b></div><div><span>시총</span><b>약 1,727억 원($130.1M)</b></div></div>
   <div class="barwrap">
-    <div class="bar"><span class="fill" style="width:0%"></span></div>
-    <p class="posnote">본장 최저 $4.62 ─ 현재 <b>0%</b> 위치 ─ 본장 최고 $4.74</p>
+    <div class="bar"><span class="fill" style="width:93%"></span></div>
+    <p class="posnote">오늘 최저 $4.34 ─ 현재 <b>93%</b> 위치 ─ 오늘 최고 $6.00</p>
   </div>
-  <p class="posnote">본장 $4.62 (+17.43%) · 거래량 579만 주 · 52주 $3.08 ~ $14.53 · 시총 약 3,064억 원 ($230.9M)</p>
-  <div class="why"><h3>왜 움직였나요?</h3><p>오늘 <b>Pinnacle Medicines와 합병 계약</b>을 발표했어요 — 경구용 만성질환 신약 파이프라인을 얻습니다. <b>580만 주</b>가 거래되며 +17%, 프리장(+18.8%) 상승분을 본장에서도 지켰어요.</p></div>
-  <div class="ai"><h3>🤖 AI 한마디</h3><p>10월에 주력 파이프라인(AlloNK) 개발을 접은 회사예요. 합병으로 판을 바꾸는 중이라 변동성이 커요.</p></div>
+  <p class="posnote">마감 $5.88 (+37.38%) · 거래량 247만 주 · 52주 $3.22 ~ $9.50 · 시총 약 1,727억 원($130.1M)</p>
+  <div class="why"><h3>왜 움직였나요?</h3><p>오늘 새 공시는 없어요. 금값·실물자산 토큰화(RWA) 테마와 골드코인의 <b>두바이 VARA 라이선스 추진</b> 소식이 재료로 남아 있는 가운데 장중 $6.00까지 올랐어요. 다만 애프터에서 <b>-15%</b>로 밀렸어요.</p></div>
+  <div class="ai"><h3>🤖 AI 한마디</h3><p>시총 1억 3,000만 달러인데 매출은 $370만, 회계법인 '계속기업(존속) 의문'까지 받은 회사예요. 오늘 37%는 테마 수급으로 보세요.</p></div>
   <div class="rt">
-    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/ARTV" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
-    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/ARTV" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
+    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/AUC" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
+    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/AUC" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
   </div>
-  <p class="asof">위 가격은 <b>미국 12/11(금) 본장</b>(한국 12/12 00:05) 현재가이고, 등락률은 <b>12/10(목) 정규장 종가</b>와 비교한 값이에요. 본장 초반 30분이라 몇 분 만에 확 바뀌어요.</p>
+  <p class="asof">위 가격·등락률은 <b>미국 12/11(금) 정규장 마감</b>(한국 12/12 07:07) 기준이고, 등락률은 <b>12/10(목) 정규장 종가</b>와 비교한 값이에요.</p>
   <details class="more">
     <summary>자세히 보기 (숫자·출처)</summary>
-    <div class="facts"><div><span>본장 현재가</span><b>$4.62 (+17.43%) · 약 6,124원</b></div><div><span>12/10 정규장 종가</span><b>$3.93 (등락률 기준)</b></div><div><span>본장 거래량</span><b>579만 주</b></div><div><span>시가총액</span><b>약 3,064억 원 ($230.9M)</b></div><div><span>52주 범위</span><b>$3.08 ~ $14.53</b></div><div><span>오늘 본장 범위</span><b>$4.62 ~ $4.74 (현재 0% 위치)</b></div><div><span>프리장 흐름</span><b>프리장 +18.8%</b></div><div><span>본사 국가</span><b>🇺🇸 미국(샌디에이고)</b></div></div>
-    <p class="src">Yahoo Finance 본장 · TradingView · 토스증권 · 뉴스 교차 확인 · 환율 1,326.9원 · 조회 미국 12/11(금) 10:05 ET = 한국 12/12(토) 00:05 기준</p>
+    <div class="facts"><div><span>마감가</span><b>$5.88 (+37.38%) · 약 7,803원</b></div><div><span>12/10 종가</span><b>$4.28 (등락률 기준)</b></div><div><span>애프터마켓</span><b>$5.00 (-14.97%)</b></div><div><span>거래량</span><b>247만 주</b></div><div><span>시가총액</span><b>약 1,727억 원($130.1M)</b></div><div><span>52주 범위</span><b>$3.22 ~ $9.50</b></div><div><span>오늘 장중 범위</span><b>$4.34 ~ $6.00 (현재 93% 위치)</b></div><div><span>본사 국가</span><b>🇺🇸 미국(캘리포니아 어바인)</b></div><div><span>재료</span><b>금 토큰화(RWA) 테마 (오늘 공시 없음)</b></div><div><span>위험</span><b>시총 $130M · 매출 $3.7M · 계속기업 의문 · 애프터 -15%</b></div></div>
+    <p class="src">StockAnalysis(S&P Global 종가) · Yahoo Finance · 뉴스 교차 확인 · 환율 1,327원 · 조회 2026-12-11 정규장 마감 (한국 12/12 07:07 기준)</p>
   </details>
 </article>
 
-<article class="card" data-i="14" id="card-up-WNW">
-  <div class="ctop"><span class="rk">15위</span><span class="tk">WNW · 중국 생활가전·온라인 유통</span></div>
-  <h2>메이우 테크놀로지</h2>
-  <p class="what">중국에서 세탁·생활가전과 온라인 유통을 하는 초소형 회사예요.</p>
-  <div class="prow"><span class="price">$1.70 · 2,249원</span><span class="pct u">+17.30%</span></div>
-  <span class="badge bg-r">🔴 초고위험·수급 급등</span> <span class="badge bg-mc">⚠️ 초소형주</span> <span class="badge bg-b">프리장 -0.3% → 본장 +17%</span>
-  <div class="pos3"><div><span>본사 국가</span><b>🇨🇳 중국</b></div><div><span>12/10 종가</span><b>$1.45</b></div><div><span>시총</span><b>544억 원</b></div></div>
+<article class="card" data-i="12" id="card-up-BLIV">
+  <div class="ctop"><span class="rk">13위</span><span class="tk">BLIV · 라이브커머스 SaaS</span></div>
+  <h2>비라이브</h2>
+  <p class="what">동남아·오세아니아·유럽에서 라이브커머스·숏폼 판매 솔루션(SaaS)을 파는 싱가포르 회사예요.</p>
+  <div class="prow"><span class="price">$3.58</span><span class="pct u">+37.16%</span></div>
+  <span class="badge bg-r">🔴 초고위험·수급 급등</span> <span class="badge bg-mc">⚠️ 초소형주</span> <span class="badge bg-b">거래 2만 주</span>
+  <div class="pos3"><div><span>본사 국가</span><b>🇸🇬 싱가포르</b></div><div><span>12/10 종가</span><b>$2.61</b></div><div><span>시총</span><b>약 516억 원($38.9M)</b></div></div>
   <div class="barwrap">
-    <div class="bar"><span class="fill" style="width:98%"></span></div>
-    <p class="posnote">본장 최저 $1.44 ─ 현재 <b>98%</b> 위치 ─ 본장 최고 $1.70</p>
+    <div class="bar"><span class="fill" style="width:100%"></span></div>
+    <p class="posnote">오늘 최저 $2.52 ─ 현재 <b>100%</b> 위치 ─ 오늘 최고 $3.58</p>
   </div>
-  <p class="posnote">본장 $1.70 (+17.30%) · 거래량 289만 주 · 52주 $1.30 ~ $1,352.00 · 시총 약 544억 원 ($41.0M)</p>
-  <div class="why"><h3>왜 움직였나요?</h3><p>새 공시는 없어요. 프리장은 -0.3%였는데 본장에서 <b>290만 주</b>가 몰리며 +17%로 뒤집혔어요.</p></div>
-  <div class="ai"><h3>🤖 AI 한마디</h3><p>재료 없는 중국 초소형주예요. 52주 최고가가 $1,352(액면병합 전 값)라는 것만 봐도 얼마나 흔들렸는지 알 수 있어요.</p></div>
+  <p class="posnote">마감 $3.58 (+37.16%) · 거래량 2만 708 주 · 52주 $1.91 ~ $4.33 · 시총 약 516억 원($38.9M)</p>
+  <div class="why"><h3>왜 움직였나요?</h3><p>공시는 확인되지 않았어요. 하루 거래가 <b>2만 708주</b>뿐인 초박형 종목이라 +37%가 났고, 장중 고가(3.58)에 그대로 마감했어요.</p></div>
+  <div class="ai"><h3>🤖 AI 한마디</h3><p>거래량 2만 주짜리예요. 다음 날 팔고 싶어도 못 팔 수 있어요. 52주 최고 $4.33이 바로 위에 있어요.</p></div>
   <div class="rt">
-    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/WNW" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
-    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/WNW" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
+    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/BLIV" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
+    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/BLIV" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
   </div>
-  <p class="asof">위 가격은 <b>미국 12/11(금) 본장</b>(한국 12/12 00:05) 현재가이고, 등락률은 <b>12/10(목) 정규장 종가</b>와 비교한 값이에요. 본장 초반 30분이라 몇 분 만에 확 바뀌어요.</p>
+  <p class="asof">위 가격·등락률은 <b>미국 12/11(금) 정규장 마감</b>(한국 12/12 07:07) 기준이고, 등락률은 <b>12/10(목) 정규장 종가</b>와 비교한 값이에요.</p>
   <details class="more">
     <summary>자세히 보기 (숫자·출처)</summary>
-    <div class="facts"><div><span>본장 현재가</span><b>$1.70 (+17.30%) · 약 2,249원</b></div><div><span>12/10 정규장 종가</span><b>$1.45 (등락률 기준)</b></div><div><span>본장 거래량</span><b>289만 주</b></div><div><span>시가총액</span><b>약 544억 원 ($41.0M)</b></div><div><span>52주 범위</span><b>$1.30 ~ $1,352.00</b></div><div><span>오늘 본장 범위</span><b>$1.44 ~ $1.70 (현재 98% 위치)</b></div><div><span>프리장 흐름</span><b>프리장 -0.3%</b></div><div><span>본사 국가</span><b>🇨🇳 중국</b></div></div>
-    <p class="src">Yahoo Finance 본장 · TradingView · 토스증권 · 뉴스 교차 확인 · 환율 1,326.9원 · 조회 미국 12/11(금) 10:05 ET = 한국 12/12(토) 00:05 기준</p>
+    <div class="facts"><div><span>마감가</span><b>$3.58 (+37.16%) · 약 4,751원</b></div><div><span>12/10 종가</span><b>$2.61 (등락률 기준)</b></div><div><span>애프터마켓</span><b>$3.58 (0.00%)</b></div><div><span>거래량</span><b>2만 708 주</b></div><div><span>시가총액</span><b>약 516억 원($38.9M)</b></div><div><span>52주 범위</span><b>$1.91 ~ $4.33</b></div><div><span>오늘 장중 범위</span><b>$2.52 ~ $3.58 (현재 100% 위치)</b></div><div><span>본사 국가</span><b>🇸🇬 싱가포르</b></div><div><span>재료</span><b>초저유동성 수급 (하루 2만 주)</b></div><div><span>위험</span><b>초소형(시총 $39M) · 하루 2만 주 · 52주 고점 근접</b></div></div>
+    <p class="src">StockAnalysis(S&P Global 종가) · Yahoo Finance · 뉴스 교차 확인 · 환율 1,327원 · 조회 2026-12-11 정규장 마감 (한국 12/12 07:07 기준)</p>
   </details>
 </article>
 
-<article class="card" data-i="15" id="card-up-MATH">
-  <div class="ctop"><span class="rk">16위</span><span class="tk">MATH · 홍콩 디지털자산 금융</span></div>
-  <h2>메탈파 테크놀로지</h2>
-  <p class="what">홍콩에서 가상자산 파생상품·자산관리 서비스를 하는 회사예요.</p>
-  <div class="prow"><span class="price">$0.9920 · 1,316원</span><span class="pct u">+11.46%</span></div>
-  <span class="badge bg-r">🔴 초고위험·수급 급등</span> <span class="badge bg-mc">⚠️ 초소형주</span> <span class="badge bg-b">거래량 10배</span>
-  <div class="pos3"><div><span>본사 국가</span><b>🇭🇰 홍콩</b></div><div><span>12/10 종가</span><b>$0.8900</b></div><div><span>시총</span><b>610억 원</b></div></div>
+<article class="card" data-i="13" id="card-up-PSIG">
+  <div class="ctop"><span class="rk">14위</span><span class="tk">PSIG · 항공·해상 화물운송</span></div>
+  <h2>PS 인터내셔널</h2>
+  <p class="what">홍콩에서 항공·해상 화물 포워딩을 하는 물류회사예요(직원 28명).</p>
+  <div class="prow"><span class="price">$0.3923</span><span class="pct u">+35.37%</span></div>
+  <span class="badge bg-r">🔴 초고위험·수급 급등</span> <span class="badge bg-mc">⚠️ 초소형주</span>
+  <div class="pos3"><div><span>본사 국가</span><b>🇭🇰 홍콩(구룡베이)</b></div><div><span>12/10 종가</span><b>$0.2898</b></div><div><span>시총</span><b>약 80억 원($6.0M)</b></div></div>
   <div class="barwrap">
-    <div class="bar"><span class="fill" style="width:74%"></span></div>
-    <p class="posnote">본장 최저 $0.9420 ─ 현재 <b>74%</b> 위치 ─ 본장 최고 $1.01</p>
+    <div class="bar"><span class="fill" style="width:60%"></span></div>
+    <p class="posnote">오늘 최저 $0.2800 ─ 현재 <b>60%</b> 위치 ─ 오늘 최고 $0.4657</p>
   </div>
-  <p class="posnote">본장 $0.9920 (+11.46%) · 거래량 195만 주 · 52주 $0.73 ~ $2.86 · 시총 약 610억 원 ($46.0M)</p>
-  <div class="why"><h3>왜 움직였나요?</h3><p>오늘 공시는 없어요. 비트코인이 -2.3% 빠진 날인데도 <b>195만 주</b>(평소 19만 주)가 몰리며 +11%예요.</p></div>
-  <div class="ai"><h3>🤖 AI 한마디</h3><p>재료 없이 거래량만 10배로 늘었어요. 이런 날은 다음 날 -10%도 흔해요.</p></div>
+  <p class="posnote">마감 $0.3923 (+35.37%) · 거래량 1,012만 주 · 52주 $0.19 ~ $12.00 · 시총 약 80억 원($6.0M)</p>
+  <div class="why"><h3>왜 움직였나요?</h3><p>공시는 없어요. 시총 80억 원에 <b>1,012만 주</b>가 몰렸고 장중 $0.4657까지 올랐다가 $0.39로 마감했어요.</p></div>
+  <div class="ai"><h3>🤖 AI 한마디</h3><p>52주 $12에서 $0.39 (-97%), 작년 순손실 $1,521만이에요. 반등이 아니라 '계속 내려온 종목'이에요.</p></div>
   <div class="rt">
-    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/MATH" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
-    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/MATH" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
+    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/PSIG" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
+    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/PSIG" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
   </div>
-  <p class="asof">위 가격은 <b>미국 12/11(금) 본장</b>(한국 12/12 00:05) 현재가이고, 등락률은 <b>12/10(목) 정규장 종가</b>와 비교한 값이에요. 본장 초반 30분이라 몇 분 만에 확 바뀌어요.</p>
+  <p class="asof">위 가격·등락률은 <b>미국 12/11(금) 정규장 마감</b>(한국 12/12 07:07) 기준이고, 등락률은 <b>12/10(목) 정규장 종가</b>와 비교한 값이에요.</p>
   <details class="more">
     <summary>자세히 보기 (숫자·출처)</summary>
-    <div class="facts"><div><span>본장 현재가</span><b>$0.9920 (+11.46%) · 약 1,316원</b></div><div><span>12/10 정규장 종가</span><b>$0.8900 (등락률 기준)</b></div><div><span>본장 거래량</span><b>195만 주</b></div><div><span>시가총액</span><b>약 610억 원 ($46.0M)</b></div><div><span>52주 범위</span><b>$0.73 ~ $2.86</b></div><div><span>오늘 본장 범위</span><b>$0.9420 ~ $1.01 (현재 74% 위치)</b></div><div><span>프리장 흐름</span><b>프리장 +7.9%</b></div><div><span>본사 국가</span><b>🇭🇰 홍콩</b></div></div>
-    <p class="src">Yahoo Finance 본장 · TradingView · 토스증권 · 뉴스 교차 확인 · 환율 1,326.9원 · 조회 미국 12/11(금) 10:05 ET = 한국 12/12(토) 00:05 기준</p>
+    <div class="facts"><div><span>마감가</span><b>$0.3923 (+35.37%) · 약 520.6원</b></div><div><span>12/10 종가</span><b>$0.2898 (등락률 기준)</b></div><div><span>애프터마켓</span><b>$0.3901 (-0.56%)</b></div><div><span>거래량</span><b>1,012만 주</b></div><div><span>시가총액</span><b>약 80억 원($6.0M)</b></div><div><span>52주 범위</span><b>$0.19 ~ $12.00</b></div><div><span>오늘 장중 범위</span><b>$0.2800 ~ $0.4657 (현재 60% 위치)</b></div><div><span>본사 국가</span><b>🇭🇰 홍콩(구룡베이)</b></div><div><span>재료</span><b>무공시 수급 (52주 고점 대비 -97%)</b></div><div><span>위험</span><b>시총 $6M · 순손실 $15M · 무공시</b></div></div>
+    <p class="src">StockAnalysis(S&P Global 종가) · Yahoo Finance · 뉴스 교차 확인 · 환율 1,327원 · 조회 2026-12-11 정규장 마감 (한국 12/12 07:07 기준)</p>
   </details>
 </article>
 
-<article class="card" data-i="16" id="card-up-ALK">
-  <div class="ctop"><span class="rk">17위</span><span class="tk">ALK · 미국 항공사</span></div>
-  <h2>알래스카 항공</h2>
-  <p class="what">미국 서부·알래스카를 중심으로 운항하는 미국 항공사예요.</p>
-  <div class="prow"><span class="price">$38.74 · 51,404원</span><span class="pct u">+10.50%</span></div>
-  <span class="badge bg-y">🟡 이벤트·수급 주시</span> <span class="badge bg-b">항공주 상승 1위</span>
-  <div class="pos3"><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>12/10 종가</span><b>$35.06</b></div><div><span>시총</span><b>5.7조 원</b></div></div>
+<article class="card" data-i="14" id="card-up-VEEA">
+  <div class="ctop"><span class="rk">15위</span><span class="tk">VEEA · 엣지컴퓨팅·보안연결</span></div>
+  <h2>비아</h2>
+  <p class="what">매장·공장에서 AI를 돌리는 엣지컴퓨팅 장비(VeeaHub)와 보안 연결 플랫폼을 만드는 회사예요.</p>
+  <div class="prow"><span class="price">$3.26</span><span class="pct u">+34.16%</span></div>
+  <span class="badge bg-r">🔴 초고위험·수급 급등</span> <span class="badge bg-mc">⚠️ 초소형주</span>
+  <div class="pos3"><div><span>본사 국가</span><b>🇺🇸 미국(뉴욕)</b></div><div><span>12/10 종가</span><b>$2.43</b></div><div><span>시총</span><b>약 176억 원($13.3M)</b></div></div>
   <div class="barwrap">
-    <div class="bar"><span class="fill" style="width:96%"></span></div>
-    <p class="posnote">본장 최저 $36.88 ─ 현재 <b>96%</b> 위치 ─ 본장 최고 $38.83</p>
+    <div class="bar"><span class="fill" style="width:90%"></span></div>
+    <p class="posnote">오늘 최저 $2.46 ─ 현재 <b>90%</b> 위치 ─ 오늘 최고 $3.35</p>
   </div>
-  <p class="posnote">본장 $38.74 (+10.50%) · 거래량 75.5만 주 · 52주 $32.33 ~ $60.63 · 시총 약 5.7조 원 ($4.3B)</p>
-  <div class="why"><h3>왜 움직였나요?</h3><p>유가가 <b>-6.7%</b> 빠지며 항공유 비용이 내려가 항공주가 통째로 올랐어요. 알래스카항공은 오늘 <b>+10.5%</b>로 항공주 중 상승폭이 가장 컸어요(장중 $38.8까지).</p></div>
-  <div class="ai"><h3>🤖 AI 한마디</h3><p>유가가 다시 오르면 오늘 상승분이 그대로 빠져요. 오늘 항공주는 ‘실적’이 아니라 ‘비용’ 때문에 오른 거예요.</p></div>
+  <p class="posnote">마감 $3.26 (+34.16%) · 거래량 148만 주 · 52주 $1.34 ~ $16.44 · 시총 약 176억 원($13.3M)</p>
+  <div class="why"><h3>왜 움직였나요?</h3><p>오늘 확인된 공시는 없어요. 1:20 역분할로 유통주식이 407만 주로 줄어든 상태에서 <b>148만 주</b> 거래에 +34% 올랐고, 장중 고가($3.35) 근처에서 마감했어요.</p></div>
+  <div class="ai"><h3>🤖 AI 한마디</h3><p>엣지AI 테마로 묶여 오르는 초소형주예요. 매출은 $41만, 적자는 $1,728만. 테마가 식으면 바로 빠져요.</p></div>
   <div class="rt">
-    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/ALK" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
-    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/ALK" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
+    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/VEEA" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
+    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/VEEA" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
   </div>
-  <p class="asof">위 가격은 <b>미국 12/11(금) 본장</b>(한국 12/12 00:05) 현재가이고, 등락률은 <b>12/10(목) 정규장 종가</b>와 비교한 값이에요. 본장 초반 30분이라 몇 분 만에 확 바뀌어요.</p>
+  <p class="asof">위 가격·등락률은 <b>미국 12/11(금) 정규장 마감</b>(한국 12/12 07:07) 기준이고, 등락률은 <b>12/10(목) 정규장 종가</b>와 비교한 값이에요.</p>
   <details class="more">
     <summary>자세히 보기 (숫자·출처)</summary>
-    <div class="facts"><div><span>본장 현재가</span><b>$38.74 (+10.50%) · 약 51,404원</b></div><div><span>12/10 정규장 종가</span><b>$35.06 (등락률 기준)</b></div><div><span>본장 거래량</span><b>75.5만 주</b></div><div><span>시가총액</span><b>약 5.7조 원 ($4.3B)</b></div><div><span>52주 범위</span><b>$32.33 ~ $60.63</b></div><div><span>오늘 본장 범위</span><b>$36.88 ~ $38.83 (현재 96% 위치)</b></div><div><span>프리장 흐름</span><b>프리장 +5.2%</b></div><div><span>본사 국가</span><b>🇺🇸 미국(시애틀)</b></div></div>
-    <p class="src">Yahoo Finance 본장 · TradingView · 토스증권 · 뉴스 교차 확인 · 환율 1,326.9원 · 조회 미국 12/11(금) 10:05 ET = 한국 12/12(토) 00:05 기준</p>
+    <div class="facts"><div><span>마감가</span><b>$3.26 (+34.16%) · 약 4,326원</b></div><div><span>12/10 종가</span><b>$2.43 (등락률 기준)</b></div><div><span>애프터마켓</span><b>$3.152 (-3.33%)</b></div><div><span>거래량</span><b>148만 주</b></div><div><span>시가총액</span><b>약 176억 원($13.3M)</b></div><div><span>52주 범위</span><b>$1.34 ~ $16.44</b></div><div><span>오늘 장중 범위</span><b>$2.46 ~ $3.35 (현재 90% 위치)</b></div><div><span>본사 국가</span><b>🇺🇸 미국(뉴욕)</b></div><div><span>재료</span><b>엣지AI 테마 수급 (오늘 공시 확인 안 됨)</b></div><div><span>위험</span><b>초소형(시총 $13M) · 역분할 · 매출 $41만</b></div></div>
+    <p class="src">StockAnalysis(S&P Global 종가) · Yahoo Finance · 뉴스 교차 확인 · 환율 1,327원 · 조회 2026-12-11 정규장 마감 (한국 12/12 07:07 기준)</p>
   </details>
 </article>
 
-<article class="card" data-i="17" id="card-up-ULCC">
-  <div class="ctop"><span class="rk">18위</span><span class="tk">ULCC · 미국 저가항공(프런티어)</span></div>
-  <h2>프런티어 그룹</h2>
-  <p class="what">미국에서 초저가 항공편을 파는 프런티어 항공의 지주회사예요.</p>
-  <div class="prow"><span class="price">$8.83 · 11,711원</span><span class="pct u">+9.64%</span></div>
-  <span class="badge bg-y">🟡 이벤트·수급 주시</span> <span class="badge bg-b">52주 최고가 근접</span>
-  <div class="pos3"><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>12/10 종가</span><b>$8.05</b></div><div><span>시총</span><b>2.7조 원</b></div></div>
+<article class="card" data-i="15" id="card-up-ELPW">
+  <div class="ctop"><span class="rk">16위</span><span class="tk">ELPW · 고출력 리튬이온 배터리</span></div>
+  <h2>이롱 파워</h2>
+  <p class="what">전기차·건설기계용 고출력 리튬이온 배터리팩과 에너지저장장치(ESS)를 만드는 중국 회사예요.</p>
+  <div class="prow"><span class="price">$1.04</span><span class="pct u">+33.33%</span></div>
+  <span class="badge bg-r">🔴 초고위험·수급 급등</span> <span class="badge bg-mc">⚠️ 초소형주</span> <span class="badge bg-b">애프터 +12.5%</span>
+  <div class="pos3"><div><span>본사 국가</span><b>🇨🇳 중국(장시성 난창)</b></div><div><span>12/10 종가</span><b>$0.7800</b></div><div><span>시총</span><b>약 12.9억 원($969K)</b></div></div>
   <div class="barwrap">
-    <div class="bar"><span class="fill" style="width:65%"></span></div>
-    <p class="posnote">본장 최저 $8.58 ─ 현재 <b>65%</b> 위치 ─ 본장 최고 $8.96</p>
+    <div class="bar"><span class="fill" style="width:40%"></span></div>
+    <p class="posnote">오늘 최저 $0.7400 ─ 현재 <b>40%</b> 위치 ─ 오늘 최고 $1.49</p>
   </div>
-  <p class="posnote">본장 $8.83 (+9.64%) · 거래량 42.1만 주 · 52주 $3.02 ~ $8.96 · 시총 약 2.7조 원 ($2.0B)</p>
-  <div class="why"><h3>왜 움직였나요?</h3><p>같은 유가 급락 수혜예요. $8.8로 <b>52주 최고가($8.96)에 붙었어요</b>. 프리장 +7.2%에서 본장 +9.6%로 확대됐어요.</p></div>
-  <div class="ai"><h3>🤖 AI 한마디</h3><p>저가항공은 유가에 가장 민감해요. 대신 적자 구조라 유가가 다시 오르면 낙폭도 가장 커요.</p></div>
+  <p class="posnote">마감 $1.04 (+33.33%) · 거래량 3,428만 주 · 52주 $0.61 ~ $54,972(병합 조정) · 시총 약 12.9억 원($969K)</p>
+  <div class="why"><h3>왜 움직였나요?</h3><p>공시는 없어요. 1:45 주식병합으로 유통주식이 <b>93만 주</b>만 남은 상태에서 <b>3,428만 주</b>가 회전하며 +33% 올랐고, 애프터에서 +12.5% 더 갔어요.</p></div>
+  <div class="ai"><h3>🤖 AI 한마디</h3><p>시총 12.9억 원 — 오늘 상위 19곳 중 가장 작아요. 병합으로 주식 수를 줄여 '가격'만 올린 케이스라 위험해요.</p></div>
   <div class="rt">
-    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/ULCC" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
-    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/ULCC" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
+    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/ELPW" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
+    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/ELPW" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
   </div>
-  <p class="asof">위 가격은 <b>미국 12/11(금) 본장</b>(한국 12/12 00:05) 현재가이고, 등락률은 <b>12/10(목) 정규장 종가</b>와 비교한 값이에요. 본장 초반 30분이라 몇 분 만에 확 바뀌어요.</p>
+  <p class="asof">위 가격·등락률은 <b>미국 12/11(금) 정규장 마감</b>(한국 12/12 07:07) 기준이고, 등락률은 <b>12/10(목) 정규장 종가</b>와 비교한 값이에요.</p>
   <details class="more">
     <summary>자세히 보기 (숫자·출처)</summary>
-    <div class="facts"><div><span>본장 현재가</span><b>$8.83 (+9.64%) · 약 11,711원</b></div><div><span>12/10 정규장 종가</span><b>$8.05 (등락률 기준)</b></div><div><span>본장 거래량</span><b>42.1만 주</b></div><div><span>시가총액</span><b>약 2.7조 원 ($2.0B)</b></div><div><span>52주 범위</span><b>$3.02 ~ $8.96</b></div><div><span>오늘 본장 범위</span><b>$8.58 ~ $8.96 (현재 65% 위치)</b></div><div><span>프리장 흐름</span><b>프리장 +7.2%</b></div><div><span>본사 국가</span><b>🇺🇸 미국(덴버)</b></div></div>
-    <p class="src">Yahoo Finance 본장 · TradingView · 토스증권 · 뉴스 교차 확인 · 환율 1,326.9원 · 조회 미국 12/11(금) 10:05 ET = 한국 12/12(토) 00:05 기준</p>
+    <div class="facts"><div><span>마감가</span><b>$1.04 (+33.33%) · 약 1,380원</b></div><div><span>12/10 종가</span><b>$0.7800 (등락률 기준)</b></div><div><span>애프터마켓</span><b>$1.17 (+12.50%)</b></div><div><span>거래량</span><b>3,428만 주</b></div><div><span>시가총액</span><b>약 12.9억 원($969K)</b></div><div><span>52주 범위</span><b>$0.61 ~ $54,972(병합 조정)</b></div><div><span>오늘 장중 범위</span><b>$0.7400 ~ $1.49 (현재 40% 위치)</b></div><div><span>본사 국가</span><b>🇨🇳 중국(장시성 난창)</b></div><div><span>재료</span><b>초저유동성 수급 (1:45 병합 뒤 유통 93만 주)</b></div><div><span>위험</span><b>시총 $0.97M(최소) · 1:45 병합 · 3,400만 주 회전</b></div></div>
+    <p class="src">StockAnalysis(S&P Global 종가) · Yahoo Finance · 뉴스 교차 확인 · 환율 1,327원 · 조회 2026-12-11 정규장 마감 (한국 12/12 07:07 기준)</p>
   </details>
 </article>
 
-<article class="card" data-i="18" id="card-up-FNKO">
-  <div class="ctop"><span class="rk">19위</span><span class="tk">FNKO · 피규어·캐릭터 굿즈</span></div>
-  <h2>펀코</h2>
-  <p class="what">영화·게임 캐릭터 피규어(팝!)를 만드는 미국 회사예요.</p>
-  <div class="prow"><span class="price">$6.55 · 8,691원</span><span class="pct u">+9.53%</span></div>
-  <span class="badge bg-y">🟡 이벤트·수급 주시</span> <span class="badge bg-b">한 달 두 배</span>
-  <div class="pos3"><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>12/10 종가</span><b>$5.98</b></div><div><span>시총</span><b>4,860억 원</b></div></div>
+<article class="card" data-i="16" id="card-up-LZMH">
+  <div class="ctop"><span class="rk">17위</span><span class="tk">LZMH · 중국 스마트 커뮤니티·광고</span></div>
+  <h2>LZ 테크놀로지</h2>
+  <p class="what">중국 아파트 단지의 출입·안전관리 시스템과 옥외광고를 하는 IT회사예요.</p>
+  <div class="prow"><span class="price">$1.02</span><span class="pct u">+30.56%</span></div>
+  <span class="badge bg-r">🔴 초고위험·수급 급등</span> <span class="badge bg-mc">⚠️ 초소형주</span>
+  <div class="pos3"><div><span>본사 국가</span><b>🇨🇳 중국</b></div><div><span>12/10 종가</span><b>$0.7810</b></div><div><span>시총</span><b>약 123억 원($9.3M)</b></div></div>
   <div class="barwrap">
-    <div class="bar"><span class="fill" style="width:78%"></span></div>
-    <p class="posnote">본장 최저 $6.04 ─ 현재 <b>78%</b> 위치 ─ 본장 최고 $6.69</p>
+    <div class="bar"><span class="fill" style="width:94%"></span></div>
+    <p class="posnote">오늘 최저 $0.6800 ─ 현재 <b>94%</b> 위치 ─ 오늘 최고 $1.04</p>
   </div>
-  <p class="posnote">본장 $6.55 (+9.53%) · 거래량 27.0만 주 · 52주 $2.90 ~ $7.47 · 시총 약 4,860억 원 ($366.3M)</p>
-  <div class="why"><h3>왜 움직였나요?</h3><p>한 달 새 주가가 두 배 넘게 올랐어요(11월 초 $2.9 → 오늘 $6.6). 오늘은 새 공시 없이 27만 주 거래로 +9.5%, <b>52주 최고가($7.47)에 근접</b>했어요.</p></div>
-  <div class="ai"><h3>🤖 AI 한마디</h3><p>실적이 아니라 테마 랠리예요. 52주 최고가 바로 아래라 여기서 매물이 나오면 빠르게 밀려요.</p></div>
+  <p class="posnote">마감 $1.02 (+30.56%) · 거래량 12만 8,478 주 · 52주 $0.57 ~ $36.56 · 시총 약 123억 원($9.3M)</p>
+  <div class="why"><h3>왜 움직였나요?</h3><p>공시는 없어요. 하루 <b>12.8만 주</b> 거래에 +30.6%가 났고 장중 고가(1.04)에 마감했어요. 애프터에서는 -5%로 돌아섰어요.</p></div>
+  <div class="ai"><h3>🤖 AI 한마디</h3><p>거래량 13만 주, 시총 123억 원이에요. 52주 $36.56에서 $1.02 — 오른 게 아니라 '호가가 비어서' 오른 거예요.</p></div>
   <div class="rt">
-    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/FNKO" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
-    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/FNKO" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
+    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/LZMH" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
+    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/LZMH" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
   </div>
-  <p class="asof">위 가격은 <b>미국 12/11(금) 본장</b>(한국 12/12 00:05) 현재가이고, 등락률은 <b>12/10(목) 정규장 종가</b>와 비교한 값이에요. 본장 초반 30분이라 몇 분 만에 확 바뀌어요.</p>
+  <p class="asof">위 가격·등락률은 <b>미국 12/11(금) 정규장 마감</b>(한국 12/12 07:07) 기준이고, 등락률은 <b>12/10(목) 정규장 종가</b>와 비교한 값이에요.</p>
   <details class="more">
     <summary>자세히 보기 (숫자·출처)</summary>
-    <div class="facts"><div><span>본장 현재가</span><b>$6.55 (+9.53%) · 약 8,691원</b></div><div><span>12/10 정규장 종가</span><b>$5.98 (등락률 기준)</b></div><div><span>본장 거래량</span><b>27.0만 주</b></div><div><span>시가총액</span><b>약 4,860억 원 ($366.3M)</b></div><div><span>52주 범위</span><b>$2.90 ~ $7.47</b></div><div><span>오늘 본장 범위</span><b>$6.04 ~ $6.69 (현재 78% 위치)</b></div><div><span>프리장 흐름</span><b>프리장 +2.8%</b></div><div><span>본사 국가</span><b>🇺🇸 미국(워싱턴)</b></div></div>
-    <p class="src">Yahoo Finance 본장 · TradingView · 토스증권 · 뉴스 교차 확인 · 환율 1,326.9원 · 조회 미국 12/11(금) 10:05 ET = 한국 12/12(토) 00:05 기준</p>
+    <div class="facts"><div><span>마감가</span><b>$1.02 (+30.56%) · 약 1,354원</b></div><div><span>12/10 종가</span><b>$0.7810 (등락률 기준)</b></div><div><span>애프터마켓</span><b>$0.969 (-5.00%)</b></div><div><span>거래량</span><b>12만 8,478 주</b></div><div><span>시가총액</span><b>약 123억 원($9.3M)</b></div><div><span>52주 범위</span><b>$0.57 ~ $36.56</b></div><div><span>오늘 장중 범위</span><b>$0.6800 ~ $1.04 (현재 94% 위치)</b></div><div><span>본사 국가</span><b>🇨🇳 중국</b></div><div><span>재료</span><b>초저유동성 수급 (하루 12.8만 주)</b></div><div><span>위험</span><b>초소형(시총 $9M) · 하루 13만 주 · 52주 -97%</b></div></div>
+    <p class="src">StockAnalysis(S&P Global 종가) · Yahoo Finance · 뉴스 교차 확인 · 환율 1,327원 · 조회 2026-12-11 정규장 마감 (한국 12/12 07:07 기준)</p>
   </details>
 </article>
 
-<article class="card" data-i="19" id="card-up-CAL">
-  <div class="ctop"><span class="rk">20위</span><span class="tk">CAL · 신발(Famous Footwear)</span></div>
-  <h2>캘러리스</h2>
-  <p class="what">신발 브랜드와 ‘페이머스 풋웨어’ 매장을 운영하는 미국 신발 회사예요.</p>
-  <div class="prow"><span class="price">$9.19 · 12,194원</span><span class="pct u">+8.37%</span></div>
-  <span class="badge bg-y">🟡 이벤트·수급 주시</span> <span class="badge bg-b">CEO 자사주 매입</span>
-  <div class="pos3"><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>12/10 종가</span><b>$8.48</b></div><div><span>시총</span><b>4,218억 원</b></div></div>
+<article class="card" data-i="17" id="card-up-PED">
+  <div class="ctop"><span class="rk">18위</span><span class="tk">PED · 미국 원유·가스 개발</span></div>
+  <h2>PEDEVCO</h2>
+  <p class="what">로키산맥 지역에서 원유·가스를 캐는 미국 에너지 회사예요(작년 합병으로 덩치를 키웠어요).</p>
+  <div class="prow"><span class="price">$12.44</span><span class="pct u">+29.99%</span></div>
+  <span class="badge bg-y">🟡 이벤트·수급 주시</span> <span class="badge bg-b">유가 역행</span>
+  <div class="pos3"><div><span>본사 국가</span><b>🇺🇸 미국(텍사스 휴스턴)</b></div><div><span>12/10 종가</span><b>$9.57</b></div><div><span>시총</span><b>약 2,193억 원($165.2M)</b></div></div>
   <div class="barwrap">
-    <div class="bar"><span class="fill" style="width:6%"></span></div>
-    <p class="posnote">본장 최저 $9.16 ─ 현재 <b>6%</b> 위치 ─ 본장 최고 $9.56</p>
+    <div class="bar"><span class="fill" style="width:87%"></span></div>
+    <p class="posnote">오늘 최저 $9.14 ─ 현재 <b>87%</b> 위치 ─ 오늘 최고 $12.93</p>
   </div>
-  <p class="posnote">본장 $9.19 (+8.37%) · 거래량 21.4만 주 · 52주 $8.38 ~ $15.04 · 시총 약 4,218억 원 ($317.9M)</p>
-  <div class="why"><h3>왜 움직였나요?</h3><p>12/8~9 <b>CEO가 자기 회사 주식 2만 주(17만 6,000달러)를 장내에서 샀다</b>는 공시가 나왔어요. 52주 최저($8.38) 근처에서 오늘 +8.4% 반등이에요. 3분기 실적은 예상치를 밑돌았고, 매장 50곳을 올해 안에 닫아요.</p></div>
-  <div class="ai"><h3>🤖 AI 한마디</h3><p>CEO 매수는 ‘바닥 신호’로 읽히지만 실적은 아직 나빠요. 4분기 매출이 줄어든다고 회사가 직접 말했어요.</p></div>
+  <p class="posnote">마감 $12.44 (+29.99%) · 거래량 9만 3,545 주 · 52주 $8.67 ~ $18.89 · 시총 약 2,193억 원($165.2M)</p>
+  <div class="why"><h3>왜 움직였나요?</h3><p>오늘 회사 공시는 없어요. 12/2·12/3 임시 CEO(사내 인사)가 자기 돈으로 <b>4,000주(약 $3.8만)</b>를 사들인 공시가 있고, 평소 하루 1만 1,000주 거래되던 종목에 <b>9만 3,545 주</b>가 몰렸어요. 오늘 유가가 -6% 빠진 날이라 업종 재료는 아니에요.</p></div>
+  <div class="ai"><h3>🤖 AI 한마디</h3><p>오늘 기름값이 6% 빠졌는데 이 주식이 30% 올랐다는 건 '유가' 때문이 아니라는 뜻이에요. 시총 2,193억 원인데 거래가 얇아 호가로 움직였어요.</p></div>
   <div class="rt">
-    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/CAL" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
-    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/CAL" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
+    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/PED" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
+    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/PED" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
   </div>
-  <p class="asof">위 가격은 <b>미국 12/11(금) 본장</b>(한국 12/12 00:05) 현재가이고, 등락률은 <b>12/10(목) 정규장 종가</b>와 비교한 값이에요. 본장 초반 30분이라 몇 분 만에 확 바뀌어요.</p>
+  <p class="asof">위 가격·등락률은 <b>미국 12/11(금) 정규장 마감</b>(한국 12/12 07:07) 기준이고, 등락률은 <b>12/10(목) 정규장 종가</b>와 비교한 값이에요.</p>
   <details class="more">
     <summary>자세히 보기 (숫자·출처)</summary>
-    <div class="facts"><div><span>본장 현재가</span><b>$9.19 (+8.37%) · 약 12,194원</b></div><div><span>12/10 정규장 종가</span><b>$8.48 (등락률 기준)</b></div><div><span>본장 거래량</span><b>21.4만 주</b></div><div><span>시가총액</span><b>약 4,218억 원 ($317.9M)</b></div><div><span>52주 범위</span><b>$8.38 ~ $15.04</b></div><div><span>오늘 본장 범위</span><b>$9.16 ~ $9.56 (현재 6% 위치)</b></div><div><span>프리장 흐름</span><b>프리장 +10.6%</b></div><div><span>본사 국가</span><b>🇺🇸 미국(세인트루이스)</b></div></div>
-    <p class="src">Yahoo Finance 본장 · TradingView · 토스증권 · 뉴스 교차 확인 · 환율 1,326.9원 · 조회 미국 12/11(금) 10:05 ET = 한국 12/12(토) 00:05 기준</p>
+    <div class="facts"><div><span>마감가</span><b>$12.44 (+29.99%) · 약 16,508원</b></div><div><span>12/10 종가</span><b>$9.57 (등락률 기준)</b></div><div><span>애프터마켓</span><b>$12.44 (0.00%)</b></div><div><span>거래량</span><b>9만 3,545 주</b></div><div><span>시가총액</span><b>약 2,193억 원($165.2M)</b></div><div><span>52주 범위</span><b>$8.67 ~ $18.89</b></div><div><span>오늘 장중 범위</span><b>$9.14 ~ $12.93 (현재 87% 위치)</b></div><div><span>본사 국가</span><b>🇺🇸 미국(텍사스 휴스턴)</b></div><div><span>재료</span><b>무공시 수급 + 임원 매수(4,000주) 공시</b></div><div><span>위험</span><b>유가 -6%인 날 +30% (업종 재료 아님) · 거래 얇음</b></div></div>
+    <p class="src">StockAnalysis(S&P Global 종가) · Yahoo Finance · 뉴스 교차 확인 · 환율 1,327원 · 조회 2026-12-11 정규장 마감 (한국 12/12 07:07 기준)</p>
+  </details>
+</article>
+
+<article class="card" data-i="18" id="card-up-RPGL">
+  <div class="ctop"><span class="rk">19위</span><span class="tk">RPGL · 싱가포르 ERP·RWA</span></div>
+  <h2>리퍼블릭 파워</h2>
+  <p class="what">싱가포르·말레이시아 기업과 정부기관에 ERP(전사자원관리) 소프트웨어를 파는 회사예요(직원 8명).</p>
+  <div class="prow"><span class="price">$20.81</span><span class="pct u">+29.98%</span></div>
+  <span class="badge bg-r">🔴 초고위험·수급 급등</span> <span class="badge bg-mc">⚠️ 초소형주</span>
+  <div class="pos3"><div><span>본사 국가</span><b>🇸🇬 싱가포르</b></div><div><span>12/10 종가</span><b>$16.01</b></div><div><span>시총</span><b>약 278억 원($21.0M)</b></div></div>
+  <div class="barwrap">
+    <div class="bar"><span class="fill" style="width:83%"></span></div>
+    <p class="posnote">오늘 최저 $16.29 ─ 현재 <b>83%</b> 위치 ─ 오늘 최고 $21.73</p>
+  </div>
+  <p class="posnote">마감 $20.81 (+29.98%) · 거래량 2만 6,121 주 · 52주 $6.00 ~ $23,680(병합 조정) · 시총 약 278억 원($21.0M)</p>
+  <div class="why"><h3>왜 움직였나요?</h3><p>공시는 없어요. 10월 실물자산 토큰화(RWA)·블록체인 진출을 위한 전략 투자 계약이 재료로 남아 있는데, 오늘은 <b>2.6만 주</b> 거래로 +30%가 났어요.</p></div>
+  <div class="ai"><h3>🤖 AI 한마디</h3><p>직원 8명, 하루 2.6만 주예요. 1:40 병합까지 한 이력이 있어 차트가 왜곡돼 보여요. 숫자보다 거래량을 보세요.</p></div>
+  <div class="rt">
+    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/RPGL" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
+    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/RPGL" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
+  </div>
+  <p class="asof">위 가격·등락률은 <b>미국 12/11(금) 정규장 마감</b>(한국 12/12 07:07) 기준이고, 등락률은 <b>12/10(목) 정규장 종가</b>와 비교한 값이에요.</p>
+  <details class="more">
+    <summary>자세히 보기 (숫자·출처)</summary>
+    <div class="facts"><div><span>마감가</span><b>$20.81 (+29.98%) · 약 27,615원</b></div><div><span>12/10 종가</span><b>$16.01 (등락률 기준)</b></div><div><span>애프터마켓</span><b>$20.81 (0.00%)</b></div><div><span>거래량</span><b>2만 6,121 주</b></div><div><span>시가총액</span><b>약 278억 원($21.0M)</b></div><div><span>52주 범위</span><b>$6.00 ~ $23,680(병합 조정)</b></div><div><span>오늘 장중 범위</span><b>$16.29 ~ $21.73 (현재 83% 위치)</b></div><div><span>본사 국가</span><b>🇸🇬 싱가포르</b></div><div><span>재료</span><b>RWA 토큰화 테마 수급 (오늘 공시 없음)</b></div><div><span>위험</span><b>초소형(시총 $21M) · 하루 2.6만 주 · 병합 이력</b></div></div>
+    <p class="src">StockAnalysis(S&P Global 종가) · Yahoo Finance · 뉴스 교차 확인 · 환율 1,327원 · 조회 2026-12-11 정규장 마감 (한국 12/12 07:07 기준)</p>
   </details>
 </article>
 
@@ -891,462 +850,374 @@
 <article class="card" data-k="0" id="card-kr-SOXL">
   <div class="ctop"><span class="rk">토스 1위</span><span class="tk">SOXL · 반도체 3배 레버리지 ETF</span></div>
   <h2>SOXL (반도체 3배)</h2>
-  <p class="what">미국 반도체 30개 기업 지수의 하루 등락을 3배로 따라가는 ETF예요.</p>
-  <div class="prow"><span class="price">41,738원 · $31.46</span><span class="pct u">+3.50%</span></div>
-  <span class="badge bg-r">🔴 초고위험·수급 급등</span> <span class="badge bg-b">거래대금 1위</span>
-  <div class="pos3"><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>12/10 종가</span><b>$30.56</b></div><div><span>시총</span><b>16.4조 원</b></div></div>
-  <p class="posnote">토스 표시 41,738원 (+3.50%) · 1주 $31.46 · 거래대금 165억 원</p>
-  <div class="why"><h3>지금 왜 이러나요?</h3><p>어제 필라델피아 반도체가 -4.7% 빠지며 크게 밀렸는데, 오늘 <b>+1.4%</b> 반등하며 3배 상품이 살아났어요. 토스 거래대금 <b>1위(165억 원)</b>예요.</p></div>
-  <div class="ai"><h3>🤖 AI 한마디</h3><p>3배 상품은 하루 -15%도 나와요. 오늘 반등이 이어질지, 반짝일지는 밤사이 반도체 뉴스가 정해요.</p></div>
+  <p class="what">미국 반도체 30개 기업 지수의 하루 등락을 3배로 따라가는 레버리지 ETF예요.</p>
+  <div class="prow"><span class="price">45,117원</span><span class="pct u">+10.37%</span></div>
+  <span class="badge bg-y">🟡 이벤트·수급 주시</span>
+  <p class="posnote">12/11 정규장 마감 +10.37% · 애프터마켓 +1.36% (한국 12/12 07:07)</p>
+  <div class="pos3"><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>정규장 종가</span><b>$33.73</b></div><div><span>토스 순위</span><b>1위</b></div></div>
+  <div class="why"><h3>오늘 왜 이러나요?</h3><p>정규장에서 <b>+10.4%</b> 올랐어요. 브로드컴이 4분기 매출 $354억(+97%)·AI 반도체 매출 $223억(+245%)을 내고 내년 AI 매출 전망을 $1,250억으로 올린 덕에 반도체 지수가 <b>+4.24%</b> 반등했어요. 애프터에서도 +1.4%예요.</p></div>
+  <div class="ai"><h3>🤖 AI 한마디</h3><p>3배 상품이라 지수가 4% 오르는 날 10%가 넘게 올라요. 반대로 반도체가 빠지는 날엔 하루 10%가 사라져요.</p></div>
   <div class="rt">
     <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/SOXL" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
     <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/SOXL" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
   </div>
-  <p class="asof">가격·등락률은 <b>토스증권 23:57 표시값</b>이고, 12/10 종가·거래량·52주 범위는 야후 파이낸스 기준이에요. 본장 초반이라 몇 분 만에 바뀌어요.</p>
+  <p class="asof">큰 글씨 가격은 <b>토스증권 애프터마켓</b>(한국 12/12 07:07) 현재가이고, 등락률은 <b>12/11 정규장 종가</b>와 비교한 값이에요. 애프터마켓 등락은 그 아래 줄에 따로 적었어요.</p>
   <details class="more">
     <summary>자세히 보기 (숫자·출처)</summary>
-    <div class="facts"><div><span>토스 표시 현재가</span><b>41,738원 (+3.50%) · $31.46 거래대금 165억 원</b></div><div><span>12/10 정규장 종가</span><b>$30.56</b></div><div><span>본장 거래량</span><b>11,197만 주</b></div><div><span>시가총액</span><b>16.4조 원</b></div><div><span>52주 범위</span><b>$24.61 ~ $302.00</b></div><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>토스 순위</span><b>1위</b></div></div>
-    <p class="src">토스증권 해외 실시간 차트·순위 (한국 12/11 23:57) · Yahoo Finance · 환율 1,326.9원</p>
+    <div class="facts"><div><span>애프터마켓 가격 (07:07)</span><b>45,117원 · 약 $34.00</b></div><div><span>12/11 정규장 등락</span><b>+10.37% · 종가 $33.73</b></div><div><span>애프터마켓 등락</span><b>+1.36%</b></div><div><span>토스 거래대금·순위</span><b>19억원 · 1위</b></div><div><span>시가총액</span><b>16.4조원</b></div><div><span>52주 범위</span><b>$24.61 ~ $302.00</b></div><div><span>산업</span><b>반도체</b></div><div><span>본사 국가</span><b>🇺🇸 미국</b></div></div>
+    <p class="src">토스증권 해외 실시간 차트(12/12 07:07) · Yahoo Finance 종가 · 환율 1,327원</p>
   </details>
 </article>
 
 <article class="card" data-k="1" id="card-kr-SOXS">
-  <div class="ctop"><span class="rk">토스 2위</span><span class="tk">SOXS · 반도체 3배 인버스 ETF</span></div>
-  <h2>SOXS (반도체 3배 인버스)</h2>
-  <p class="what">반도체 지수가 내릴 때 3배로 오르는 인버스 ETF예요.</p>
-  <div class="prow"><span class="price">70,149원 · $52.87</span><span class="pct d">-3.01%</span></div>
-  <span class="badge bg-r">🔴 초고위험·수급 급등</span> <span class="badge bg-b">거래대금 2위</span>
-  <div class="pos3"><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>12/10 종가</span><b>$54.81</b></div><div><span>시총</span><b>1.8조 원</b></div></div>
-  <p class="posnote">토스 표시 70,149원 (-3.01%) · 1주 $52.87 · 거래대금 160억 원</p>
-  <div class="why"><h3>지금 왜 이러나요?</h3><p>어제 -15% 빠진 뒤 오늘 반도체가 반등하면서 -3% 안팎이에요. 그래도 거래대금 2위(160억 원) — 반도체 방향에 걸린 돈이 이만큼 많다는 뜻이에요.</p></div>
-  <div class="ai"><h3>🤖 AI 한마디</h3><p>SOXL과 SOXS를 같이 담으면 수수료만 내는 구조예요. 방향을 정했을 때 한쪽만 보세요.</p></div>
+  <div class="ctop"><span class="rk">토스 2위</span><span class="tk">SOXS · 반도체 하락 3배 ETF</span></div>
+  <h2>SOXS (반도체 인버스 3배)</h2>
+  <p class="what">반도체 지수가 내릴 때 거꾸로 3배 오르는 인버스 ETF예요.</p>
+  <div class="prow"><span class="price">64,066원</span><span class="pct d">-11.29%</span></div>
+  <span class="badge bg-r">🔴 초고위험·수급 급등</span>
+  <p class="posnote">12/11 정규장 마감 -11.29% · 애프터마켓 -0.14% (한국 12/12 07:07)</p>
+  <div class="pos3"><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>정규장 종가</span><b>$48.62</b></div><div><span>토스 순위</span><b>2위</b></div></div>
+  <div class="why"><h3>오늘 왜 이러나요?</h3><p>반도체가 4.24% 반등한 날이라 정규장에서 <b>-11.3%</b> 빠졌어요. 애프터에서는 -0.1%로 보합이에요.</p></div>
+  <div class="ai"><h3>🤖 AI 한마디</h3><p>어제(12/10) +15% 올랐던 상품이 오늘 -11%가 됐어요. 3배 인버스는 '하루짜리'라 오래 들고 있으면 녹아요.</p></div>
   <div class="rt">
     <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/SOXS" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
     <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/SOXS" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
   </div>
-  <p class="asof">가격·등락률은 <b>토스증권 23:57 표시값</b>이고, 12/10 종가·거래량·52주 범위는 야후 파이낸스 기준이에요. 본장 초반이라 몇 분 만에 바뀌어요.</p>
+  <p class="asof">큰 글씨 가격은 <b>토스증권 애프터마켓</b>(한국 12/12 07:07) 현재가이고, 등락률은 <b>12/11 정규장 종가</b>와 비교한 값이에요. 애프터마켓 등락은 그 아래 줄에 따로 적었어요.</p>
   <details class="more">
     <summary>자세히 보기 (숫자·출처)</summary>
-    <div class="facts"><div><span>토스 표시 현재가</span><b>70,149원 (-3.01%) · $52.87 거래대금 160억 원</b></div><div><span>12/10 정규장 종가</span><b>$54.81</b></div><div><span>본장 거래량</span><b>4,499만 주</b></div><div><span>시가총액</span><b>1.8조 원</b></div><div><span>52주 범위</span><b>$28.46 ~ $760.00</b></div><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>토스 순위</span><b>2위</b></div></div>
-    <p class="src">토스증권 해외 실시간 차트·순위 (한국 12/11 23:57) · Yahoo Finance · 환율 1,326.9원</p>
+    <div class="facts"><div><span>애프터마켓 가격 (07:07)</span><b>64,066원 · 약 $48.28</b></div><div><span>12/11 정규장 등락</span><b>-11.29% · 종가 $48.62</b></div><div><span>애프터마켓 등락</span><b>-0.14%</b></div><div><span>토스 거래대금·순위</span><b>14억원 · 2위</b></div><div><span>시가총액</span><b>1.8조원</b></div><div><span>52주 범위</span><b>$28.46 ~ $760.00</b></div><div><span>산업</span><b>반도체</b></div><div><span>본사 국가</span><b>🇺🇸 미국</b></div></div>
+    <p class="src">토스증권 해외 실시간 차트(12/12 07:07) · Yahoo Finance 종가 · 환율 1,327원</p>
   </details>
 </article>
 
-<article class="card" data-k="2" id="card-kr-NVDA">
-  <div class="ctop"><span class="rk">토스 3위</span><span class="tk">NVDA · AI 반도체 1위</span></div>
-  <h2>엔비디아</h2>
-  <p class="what">AI 서버용 GPU를 만드는 세계 1위 반도체 회사예요.</p>
-  <div class="prow"><span class="price">165,042원 · $124.38</span><span class="pct d">-0.39%</span></div>
-  <span class="badge bg-r">🔴 초고위험·수급 급등</span>
-  <div class="pos3"><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>12/10 종가</span><b>$125.57</b></div><div><span>시총</span><b>3,978.1조 원</b></div></div>
-  <p class="posnote">토스 표시 165,042원 (-0.39%) · 1주 $124.38 · 거래대금 18억 원</p>
-  <div class="why"><h3>지금 왜 이러나요?</h3><p>어제 -5%대 빠지며 52주 최저($123.88)에 붙었고, 오늘도 그 근처(-1%)예요. Nscale 자금난·텍사스 전력망 보류 같은 ‘AI 자금줄’ 우려가 아직 풀리지 않았어요.</p></div>
-  <div class="ai"><h3>🤖 AI 한마디</h3><p>1주 16만 5,000원이라 5만 원 한도로는 소수점 주문이 필요해요. 52주 최저 바로 위라는 점을 기억하세요.</p></div>
-  <div class="rt">
-    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/NVDA" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
-    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/NVDA" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
-  </div>
-  <p class="asof">가격·등락률은 <b>토스증권 23:57 표시값</b>이고, 12/10 종가·거래량·52주 범위는 야후 파이낸스 기준이에요. 본장 초반이라 몇 분 만에 바뀌어요.</p>
-  <details class="more">
-    <summary>자세히 보기 (숫자·출처)</summary>
-    <div class="facts"><div><span>토스 표시 현재가</span><b>165,042원 (-0.39%) · $124.38 거래대금 18억 원</b></div><div><span>12/10 정규장 종가</span><b>$125.57</b></div><div><span>본장 거래량</span><b>5,686만 주</b></div><div><span>시가총액</span><b>3,978.1조 원</b></div><div><span>52주 범위</span><b>$123.88 ~ $243.37</b></div><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>토스 순위</span><b>3위</b></div></div>
-    <p class="src">토스증권 해외 실시간 차트·순위 (한국 12/11 23:57) · Yahoo Finance · 환율 1,326.9원</p>
-  </details>
-</article>
-
-<article class="card" data-k="3" id="card-kr-GOOGL">
-  <div class="ctop"><span class="rk">토스 4위</span><span class="tk">GOOGL · 구글·AI</span></div>
-  <h2>알파벳 A</h2>
-  <p class="what">구글 검색·유튜브·클라우드를 가진 미국 회사예요.</p>
-  <div class="prow"><span class="price">348,823원 · $262.89</span><span class="pct d">-2.80%</span></div>
-  <span class="badge bg-r">🔴 초고위험·수급 급등</span>
-  <div class="pos3"><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>12/10 종가</span><b>$271.98</b></div><div><span>시총</span><b>2,410.8조 원</b></div></div>
-  <p class="posnote">토스 표시 348,823원 (-2.80%) · 1주 $262.89 · 거래대금 14억 원</p>
-  <div class="why"><h3>지금 왜 이러나요?</h3><p>‘AI 자금 조달 불안’으로 오늘 -3.6%예요. AI 설비투자에 돈이 얼마나 더 들어갈지가 걱정으로 바뀐 하루예요.</p></div>
-  <div class="ai"><h3>🤖 AI 한마디</h3><p>1주 34만 8,000원이에요. AI 인프라 우려가 나올 때마다 같이 빠지는 종목이에요.</p></div>
-  <div class="rt">
-    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/GOOGL" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
-    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/GOOGL" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
-  </div>
-  <p class="asof">가격·등락률은 <b>토스증권 23:57 표시값</b>이고, 12/10 종가·거래량·52주 범위는 야후 파이낸스 기준이에요. 본장 초반이라 몇 분 만에 바뀌어요.</p>
-  <details class="more">
-    <summary>자세히 보기 (숫자·출처)</summary>
-    <div class="facts"><div><span>토스 표시 현재가</span><b>348,823원 (-2.80%) · $262.89 거래대금 14억 원</b></div><div><span>12/10 정규장 종가</span><b>$271.98</b></div><div><span>본장 거래량</span><b>970만 주</b></div><div><span>시가총액</span><b>2,410.8조 원</b></div><div><span>52주 범위</span><b>$262.08 ~ $408.61</b></div><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>토스 순위</span><b>4위</b></div></div>
-    <p class="src">토스증권 해외 실시간 차트·순위 (한국 12/11 23:57) · Yahoo Finance · 환율 1,326.9원</p>
-  </details>
-</article>
-
-<article class="card" data-k="4" id="card-kr-QQQM">
-  <div class="ctop"><span class="rk">토스 6위</span><span class="tk">QQQM · 나스닥100 ETF</span></div>
-  <h2>QQQM (나스닥100)</h2>
-  <p class="what">나스닥100 지수를 그대로 따라가는 저렴한 ETF예요.</p>
-  <div class="prow"><span class="price">344,811원 · $259.86</span><span class="pct u">+0.30%</span></div>
-  <span class="badge bg-y">🟡 이벤트·수급 주시</span>
-  <div class="pos3"><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>12/10 종가</span><b>$260.51</b></div><div><span>시총</span><b>138.3조 원</b></div></div>
-  <p class="posnote">토스 표시 344,811원 (+0.30%) · 1주 $259.86 · 거래대금 10억 원</p>
-  <div class="why"><h3>지금 왜 이러나요?</h3><p>오늘 나스닥100이 +0.4%로 보합권이에요. ‘시장 전체를 한 번에’ 보는 용도로 서학개미가 많이 담아요.</p></div>
-  <div class="ai"><h3>🤖 AI 한마디</h3><p>레버리지가 없어서 3배 상품보다 덜 흔들려요. 지수가 방향을 못 잡은 오늘 같은 날 무난한 선택이에요.</p></div>
-  <div class="rt">
-    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/QQQM" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
-    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/QQQM" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
-  </div>
-  <p class="asof">가격·등락률은 <b>토스증권 23:57 표시값</b>이고, 12/10 종가·거래량·52주 범위는 야후 파이낸스 기준이에요. 본장 초반이라 몇 분 만에 바뀌어요.</p>
-  <details class="more">
-    <summary>자세히 보기 (숫자·출처)</summary>
-    <div class="facts"><div><span>토스 표시 현재가</span><b>344,811원 (+0.30%) · $259.86 거래대금 10억 원</b></div><div><span>12/10 정규장 종가</span><b>$260.51</b></div><div><span>본장 거래량</span><b>115만 주</b></div><div><span>시가총액</span><b>138.3조 원</b></div><div><span>52주 범위</span><b>$228.75 ~ $314.12</b></div><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>토스 순위</span><b>6위</b></div></div>
-    <p class="src">토스증권 해외 실시간 차트·순위 (한국 12/11 23:57) · Yahoo Finance · 환율 1,326.9원</p>
-  </details>
-</article>
-
-<article class="card" data-k="5" id="card-kr-MU">
-  <div class="ctop"><span class="rk">토스 9위</span><span class="tk">MU · HBM·메모리 반도체</span></div>
-  <h2>마이크론 테크놀로지</h2>
-  <p class="what">D램·낸드를 만드는 미국 메모리 반도체 회사예요. AI 서버용 HBM이 핵심이에요.</p>
-  <div class="prow"><span class="price">964,046원 · $726.54</span><span class="pct u">+2.92%</span></div>
-  <span class="badge bg-y">🟡 이벤트·수급 주시</span>
-  <div class="pos3"><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>12/10 종가</span><b>$709.77</b></div><div><span>시총</span><b>1,200.1조 원</b></div></div>
-  <p class="posnote">토스 표시 964,046원 (+2.92%) · 1주 $726.54 · 거래대금 7.3억 원</p>
-  <div class="why"><h3>지금 왜 이러나요?</h3><p>오늘 <b>차량용 메모리 적격 샘플 출하</b> 소식에 +1.5%예요. 어제 -4% 빠진 걸 일부 되돌렸어요.</p></div>
-  <div class="ai"><h3>🤖 AI 한마디</h3><p>1주 95만 원이라 소수점 주문만 가능해요. 메모리 가격이 꺾이면 가장 먼저 빠지는 종목이에요.</p></div>
-  <div class="rt">
-    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/MU" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
-    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/MU" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
-  </div>
-  <p class="asof">가격·등락률은 <b>토스증권 23:57 표시값</b>이고, 12/10 종가·거래량·52주 범위는 야후 파이낸스 기준이에요. 본장 초반이라 몇 분 만에 바뀌어요.</p>
-  <details class="more">
-    <summary>자세히 보기 (숫자·출처)</summary>
-    <div class="facts"><div><span>토스 표시 현재가</span><b>964,046원 (+2.92%) · $726.54 거래대금 7.3억 원</b></div><div><span>12/10 정규장 종가</span><b>$709.77</b></div><div><span>본장 거래량</span><b>1,047만 주</b></div><div><span>시가총액</span><b>1,200.1조 원</b></div><div><span>52주 범위</span><b>$221.69 ~ $1,255.00</b></div><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>토스 순위</span><b>9위</b></div></div>
-    <p class="src">토스증권 해외 실시간 차트·순위 (한국 12/11 23:57) · Yahoo Finance · 환율 1,326.9원</p>
-  </details>
-</article>
-
-<article class="card" data-k="6" id="card-kr-IREN">
-  <div class="ctop"><span class="rk">토스 10위</span><span class="tk">IREN · 비트코인 채굴·AI 데이터센터</span></div>
-  <h2>아이렌</h2>
-  <p class="what">비트코인 채굴 시설을 AI 데이터센터로 바꾸는 호주 회사예요.</p>
-  <div class="prow"><span class="price">16,692원 · $12.58</span><span class="pct d">-7.93%</span></div>
-  <span class="badge bg-r">🔴 초고위험·수급 급등</span>
-  <div class="pos3"><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>12/10 종가</span><b>$13.74</b></div><div><span>시총</span><b>7.7조 원</b></div></div>
-  <p class="posnote">토스 표시 16,692원 (-7.93%) · 1주 $12.58 · 거래대금 5.8억 원</p>
-  <div class="why"><h3>지금 왜 이러나요?</h3><p>‘AI 인프라 자금난’ 우려로 <b>-9.4%</b>예요. 52주 최고 $70에서 지금 $12.4로, 테마가 꺾이면 이렇게 빠진다는 걸 보여 줘요.</p></div>
-  <div class="ai"><h3>🤖 AI 한마디</h3><p>비트코인과 AI 두 테마에 동시에 걸려 있어 어느 쪽이 흔들려도 같이 빠져요.</p></div>
-  <div class="rt">
-    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/IREN" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
-    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/IREN" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
-  </div>
-  <p class="asof">가격·등락률은 <b>토스증권 23:57 표시값</b>이고, 12/10 종가·거래량·52주 범위는 야후 파이낸스 기준이에요. 본장 초반이라 몇 분 만에 바뀌어요.</p>
-  <details class="more">
-    <summary>자세히 보기 (숫자·출처)</summary>
-    <div class="facts"><div><span>토스 표시 현재가</span><b>16,692원 (-7.93%) · $12.58 거래대금 5.8억 원</b></div><div><span>12/10 정규장 종가</span><b>$13.74</b></div><div><span>본장 거래량</span><b>1,818만 주</b></div><div><span>시가총액</span><b>7.7조 원</b></div><div><span>52주 범위</span><b>$11.34 ~ $70.71</b></div><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>토스 순위</span><b>10위</b></div></div>
-    <p class="src">토스증권 해외 실시간 차트·순위 (한국 12/11 23:57) · Yahoo Finance · 환율 1,326.9원</p>
-  </details>
-</article>
-
-<article class="card" data-k="7" id="card-kr-TSLA">
-  <div class="ctop"><span class="rk">토스 11위</span><span class="tk">TSLA · 전기차</span></div>
-  <h2>테슬라</h2>
-  <p class="what">전기차·에너지저장장치를 만드는 미국 회사예요.</p>
-  <div class="prow"><span class="price">457,215원 · $344.57</span><span class="pct d">-0.39%</span></div>
-  <span class="badge bg-y">🟡 이벤트·수급 주시</span>
-  <div class="pos3"><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>12/10 종가</span><b>$347.87</b></div><div><span>시총</span><b>1,815.1조 원</b></div></div>
-  <p class="posnote">토스 표시 457,215원 (-0.39%) · 1주 $344.57 · 거래대금 5.7억 원</p>
-  <div class="why"><h3>지금 왜 이러나요?</h3><p>오늘 -0.5%로 조용해요. 시장이 AI·금리에 집중한 하루라 테슬라는 거래대금 11위로 밀렸어요.</p></div>
-  <div class="ai"><h3>🤖 AI 한마디</h3><p>1주 45만 9,000원이에요. 소액 단타로는 수량이 안 나와요.</p></div>
-  <div class="rt">
-    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/TSLA" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
-    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/TSLA" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
-  </div>
-  <p class="asof">가격·등락률은 <b>토스증권 23:57 표시값</b>이고, 12/10 종가·거래량·52주 범위는 야후 파이낸스 기준이에요. 본장 초반이라 몇 분 만에 바뀌어요.</p>
-  <details class="more">
-    <summary>자세히 보기 (숫자·출처)</summary>
-    <div class="facts"><div><span>토스 표시 현재가</span><b>457,215원 (-0.39%) · $344.57 거래대금 5.7억 원</b></div><div><span>12/10 정규장 종가</span><b>$347.87</b></div><div><span>본장 거래량</span><b>507만 주</b></div><div><span>시가총액</span><b>1,815.1조 원</b></div><div><span>52주 범위</span><b>$297.38 ~ $498.83</b></div><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>토스 순위</span><b>11위</b></div></div>
-    <p class="src">토스증권 해외 실시간 차트·순위 (한국 12/11 23:57) · Yahoo Finance · 환율 1,326.9원</p>
-  </details>
-</article>
-
-<article class="card" data-k="8" id="card-kr-AVGO">
-  <div class="ctop"><span class="rk">토스 12위</span><span class="tk">AVGO · AI 반도체·네트워크</span></div>
-  <h2>브로드컴</h2>
-  <p class="what">AI 맞춤형 반도체(ASIC)와 네트워크 칩을 만드는 미국 회사예요.</p>
-  <div class="prow"><span class="price">443,438원 · $334.19</span><span class="pct u">+4.14%</span></div>
-  <span class="badge bg-g">🟢 실적·재료 확인</span> <span class="badge bg-b">실적 발표</span>
-  <div class="pos3"><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>12/10 종가</span><b>$322.66</b></div><div><span>시총</span><b>2,033.1조 원</b></div></div>
-  <p class="posnote">토스 표시 443,438원 (+4.14%) · 1주 $334.19 · 거래대금 4.9억 원</p>
-  <div class="why"><h3>지금 왜 이러나요?</h3><p>12/10 장 마감 후 <b>4분기 매출 $354억(+97%), AI 반도체 매출 $223억(+245%)</b>, 내년 AI 매출 전망 <b>$1,250억</b>으로 상향, <b>$200억 자사주 매입</b>까지 발표했어요. 오늘 +3.0%예요.</p></div>
-  <div class="ai"><h3>🤖 AI 한마디</h3><p>오늘 반도체 반등의 이유가 바로 이 실적이에요. 1주 44만 원이라 소수점 주문이 필요해요.</p></div>
-  <div class="rt">
-    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/AVGO" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
-    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/AVGO" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
-  </div>
-  <p class="asof">가격·등락률은 <b>토스증권 23:57 표시값</b>이고, 12/10 종가·거래량·52주 범위는 야후 파이낸스 기준이에요. 본장 초반이라 몇 분 만에 바뀌어요.</p>
-  <details class="more">
-    <summary>자세히 보기 (숫자·출처)</summary>
-    <div class="facts"><div><span>토스 표시 현재가</span><b>443,438원 (+4.14%) · $334.19 거래대금 4.9억 원</b></div><div><span>12/10 정규장 종가</span><b>$322.66</b></div><div><span>본장 거래량</span><b>815만 주</b></div><div><span>시가총액</span><b>2,033.1조 원</b></div><div><span>52주 범위</span><b>$278.00 ~ $495.00</b></div><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>토스 순위</span><b>12위</b></div></div>
-    <p class="src">토스증권 해외 실시간 차트·순위 (한국 12/11 23:57) · Yahoo Finance · 환율 1,326.9원</p>
-  </details>
-</article>
-
-<article class="card" data-k="9" id="card-kr-SNDK">
-  <div class="ctop"><span class="rk">토스 14위</span><span class="tk">SNDK · 낸드·SSD</span></div>
-  <h2>샌디스크</h2>
-  <p class="what">낸드 플래시와 SSD를 만드는 미국 저장장치 회사예요.</p>
-  <div class="prow"><span class="price">111,374원 · $83.94</span><span class="pct d">-1.20%</span></div>
-  <span class="badge bg-r">🔴 초고위험·수급 급등</span>
-  <div class="pos3"><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>12/10 종가</span><b>$85.43</b></div><div><span>시총</span><b>132.1조 원</b></div></div>
-  <p class="posnote">토스 표시 111,374원 (-1.20%) · 1주 $83.94 · 거래대금 4.7억 원</p>
-  <div class="why"><h3>지금 왜 이러나요?</h3><p>오늘 -3%예요. 브로드컴 실적 호조가 메모리로 번지지 못했어요. 52주 최고 $294에서 지금 $83이에요.</p></div>
-  <div class="ai"><h3>🤖 AI 한마디</h3><p>낸드 가격이 약하다는 이야기가 계속 나오는 종목이에요. 반등은 가격 뉴스가 나와야 해요.</p></div>
-  <div class="rt">
-    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/SNDK" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
-    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/SNDK" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
-  </div>
-  <p class="asof">가격·등락률은 <b>토스증권 23:57 표시값</b>이고, 12/10 종가·거래량·52주 범위는 야후 파이낸스 기준이에요. 본장 초반이라 몇 분 만에 바뀌어요.</p>
-  <details class="more">
-    <summary>자세히 보기 (숫자·출처)</summary>
-    <div class="facts"><div><span>토스 표시 현재가</span><b>111,374원 (-1.20%) · $83.94 거래대금 4.7억 원</b></div><div><span>12/10 정규장 종가</span><b>$85.43</b></div><div><span>본장 거래량</span><b>2,366만 주</b></div><div><span>시가총액</span><b>132.1조 원</b></div><div><span>52주 범위</span><b>$24.94 ~ $294.30</b></div><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>토스 순위</span><b>14위</b></div></div>
-    <p class="src">토스증권 해외 실시간 차트·순위 (한국 12/11 23:57) · Yahoo Finance · 환율 1,326.9원</p>
-  </details>
-</article>
-
-<article class="card" data-k="10" id="card-kr-MSTR">
-  <div class="ctop"><span class="rk">토스 15위</span><span class="tk">MSTR · 비트코인 보유 회사</span></div>
-  <h2>스트래티지</h2>
-  <p class="what">회사 돈으로 비트코인을 사 모으는 미국 소프트웨어 회사예요.</p>
-  <div class="prow"><span class="price">80,574원 · $60.72</span><span class="pct d">-5.08%</span></div>
-  <span class="badge bg-r">🔴 초고위험·수급 급등</span>
-  <div class="pos3"><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>12/10 종가</span><b>$64.33</b></div><div><span>시총</span><b>35.9조 원</b></div></div>
-  <p class="posnote">토스 표시 80,574원 (-5.08%) · 1주 $60.72 · 거래대금 4.6억 원</p>
-  <div class="why"><h3>지금 왜 이러나요?</h3><p>비트코인이 -2.3% 빠지고 ‘양자컴퓨터가 비트코인 보안을 뚫을 수 있다’는 우려까지 겹쳐 <b>-5.7%</b>예요. 52주 최저($60.5) 부근이에요.</p></div>
-  <div class="ai"><h3>🤖 AI 한마디</h3><p>비트코인 가격의 2배로 움직이는 종목이에요. 비트코인이 흔들리면 가장 먼저 무너져요.</p></div>
-  <div class="rt">
-    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/MSTR" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
-    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/MSTR" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
-  </div>
-  <p class="asof">가격·등락률은 <b>토스증권 23:57 표시값</b>이고, 12/10 종가·거래량·52주 범위는 야후 파이낸스 기준이에요. 본장 초반이라 몇 분 만에 바뀌어요.</p>
-  <details class="more">
-    <summary>자세히 보기 (숫자·출처)</summary>
-    <div class="facts"><div><span>토스 표시 현재가</span><b>80,574원 (-5.08%) · $60.72 거래대금 4.6억 원</b></div><div><span>12/10 정규장 종가</span><b>$64.33</b></div><div><span>본장 거래량</span><b>620만 주</b></div><div><span>시가총액</span><b>35.9조 원</b></div><div><span>52주 범위</span><b>$60.58 ~ $197.00</b></div><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>토스 순위</span><b>15위</b></div></div>
-    <p class="src">토스증권 해외 실시간 차트·순위 (한국 12/11 23:57) · Yahoo Finance · 환율 1,326.9원</p>
-  </details>
-</article>
-
-<article class="card" data-k="11" id="card-kr-IONQ">
-  <div class="ctop"><span class="rk">토스 16위</span><span class="tk">IONQ · 양자컴퓨터</span></div>
-  <h2>아이온큐</h2>
-  <p class="what">이온 트랩 방식 양자컴퓨터를 만드는 미국 회사예요.</p>
-  <div class="prow"><span class="price">37,476원 · $28.24</span><span class="pct d">-5.39%</span></div>
-  <span class="badge bg-r">🔴 초고위험·수급 급등</span>
-  <div class="pos3"><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>12/10 종가</span><b>$30.02</b></div><div><span>시총</span><b>18.3조 원</b></div></div>
-  <p class="posnote">토스 표시 37,476원 (-5.39%) · 1주 $28.24 · 거래대금 4.3억 원</p>
-  <div class="why"><h3>지금 왜 이러나요?</h3><p>오늘 <b>-6.9%</b>예요. ‘보유’ 의견이 나왔는데도 차익 매물이 나왔어요. 위 MSTR이 빠진 것과 같은 ‘양자 보안 우려’가 겹쳤어요.</p></div>
-  <div class="ai"><h3>🤖 AI 한마디</h3><p>양자컴퓨터 테마는 뉴스 한 줄에 20%씩 움직여요. 1주 3만 7,000원이에요.</p></div>
-  <div class="rt">
-    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/IONQ" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
-    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/IONQ" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
-  </div>
-  <p class="asof">가격·등락률은 <b>토스증권 23:57 표시값</b>이고, 12/10 종가·거래량·52주 범위는 야후 파이낸스 기준이에요. 본장 초반이라 몇 분 만에 바뀌어요.</p>
-  <details class="more">
-    <summary>자세히 보기 (숫자·출처)</summary>
-    <div class="facts"><div><span>토스 표시 현재가</span><b>37,476원 (-5.39%) · $28.24 거래대금 4.3억 원</b></div><div><span>12/10 정규장 종가</span><b>$30.02</b></div><div><span>본장 거래량</span><b>677만 주</b></div><div><span>시가총액</span><b>18.3조 원</b></div><div><span>52주 범위</span><b>$20.28 ~ $73.65</b></div><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>토스 순위</span><b>16위</b></div></div>
-    <p class="src">토스증권 해외 실시간 차트·순위 (한국 12/11 23:57) · Yahoo Finance · 환율 1,326.9원</p>
-  </details>
-</article>
-
-<article class="card" data-k="12" id="card-kr-KORU">
-  <div class="ctop"><span class="rk">토스 17위</span><span class="tk">KORU · 코스피 3배 레버리지 ETF</span></div>
-  <h2>KORU (코스피 3배)</h2>
-  <p class="what">한국 코스피 지수를 3배로 따라가는 미국 상장 ETF예요.</p>
-  <div class="prow"><span class="price">8,577원 · $6.46</span><span class="pct d">-3.84%</span></div>
-  <span class="badge bg-r">🔴 초고위험·수급 급등</span>
-  <div class="pos3"><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>12/10 종가</span><b>$6.76</b></div><div><span>시총</span><b>9,922억 원</b></div></div>
-  <p class="posnote">토스 표시 8,577원 (-3.84%) · 1주 $6.46 · 거래대금 4.2억 원</p>
-  <div class="why"><h3>지금 왜 이러나요?</h3><p>오늘 코스피가 <b>-5.35%(5,064)</b>로 폭락하며 3배 상품이 -5.2%예요.</p></div>
-  <div class="ai"><h3>🤖 AI 한마디</h3><p>국내장 폭락이 3배로 반영돼요. 내일 국내장이 반등하면 되돌려지지만, 하루 -15%도 나오는 상품이에요.</p></div>
-  <div class="rt">
-    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/KORU" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
-    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/KORU" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
-  </div>
-  <p class="asof">가격·등락률은 <b>토스증권 23:57 표시값</b>이고, 12/10 종가·거래량·52주 범위는 야후 파이낸스 기준이에요. 본장 초반이라 몇 분 만에 바뀌어요.</p>
-  <details class="more">
-    <summary>자세히 보기 (숫자·출처)</summary>
-    <div class="facts"><div><span>토스 표시 현재가</span><b>8,577원 (-3.84%) · $6.46 거래대금 4.2억 원</b></div><div><span>12/10 정규장 종가</span><b>$6.76</b></div><div><span>본장 거래량</span><b>1,939만 주</b></div><div><span>시가총액</span><b>9,922억 원</b></div><div><span>52주 범위</span><b>$4.40 ~ $63.98</b></div><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>토스 순위</span><b>17위</b></div></div>
-    <p class="src">토스증권 해외 실시간 차트·순위 (한국 12/11 23:57) · Yahoo Finance · 환율 1,326.9원</p>
-  </details>
-</article>
-
-<article class="card" data-k="13" id="card-kr-NBIS">
-  <div class="ctop"><span class="rk">토스 20위</span><span class="tk">NBIS · AI 클라우드</span></div>
-  <h2>네비우스 그룹</h2>
-  <p class="what">AI 학습용 GPU 클라우드를 빌려 주는 회사예요.</p>
-  <div class="prow"><span class="price">110,846원 · $83.54</span><span class="pct d">-6.90%</span></div>
-  <span class="badge bg-r">🔴 초고위험·수급 급등</span>
-  <div class="pos3"><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>12/10 종가</span><b>$90.23</b></div><div><span>시총</span><b>34.9조 원</b></div></div>
-  <p class="posnote">토스 표시 110,846원 (-6.90%) · 1주 $83.54 · 거래대금 3.2억 원</p>
-  <div class="why"><h3>지금 왜 이러나요?</h3><p>‘AI 인프라 투자 부담’ 우려로 <b>-8.0%</b>예요. 52주 최고 $299에서 지금 $83이에요.</p></div>
-  <div class="ai"><h3>🤖 AI 한마디</h3><p>AI 설비투자 이야기가 나올 때마다 가장 크게 빠지는 쪽이에요.</p></div>
-  <div class="rt">
-    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/NBIS" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
-    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/NBIS" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
-  </div>
-  <p class="asof">가격·등락률은 <b>토스증권 23:57 표시값</b>이고, 12/10 종가·거래량·52주 범위는 야후 파이낸스 기준이에요. 본장 초반이라 몇 분 만에 바뀌어요.</p>
-  <details class="more">
-    <summary>자세히 보기 (숫자·출처)</summary>
-    <div class="facts"><div><span>토스 표시 현재가</span><b>110,846원 (-6.90%) · $83.54 거래대금 3.2억 원</b></div><div><span>12/10 정규장 종가</span><b>$90.23</b></div><div><span>본장 거래량</span><b>677만 주</b></div><div><span>시가총액</span><b>34.9조 원</b></div><div><span>52주 범위</span><b>$73.52 ~ $299.86</b></div><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>토스 순위</span><b>20위</b></div></div>
-    <p class="src">토스증권 해외 실시간 차트·순위 (한국 12/11 23:57) · Yahoo Finance · 환율 1,326.9원</p>
-  </details>
-</article>
-
-<article class="card" data-k="14" id="card-kr-SFIX">
-  <div class="ctop"><span class="rk">토스 급상승 1위</span><span class="tk">SFIX · AI 스타일링 의류 구독</span></div>
-  <h2>스티치 픽스</h2>
-  <p class="what">AI가 골라 준 옷을 집에서 입어 보고 사는 의류 구독 회사예요.</p>
-  <div class="prow"><span class="price">4,117원 · $3.10</span><span class="pct u">+40.54%</span></div>
-  <span class="badge bg-g">🟢 실적·재료 확인</span> <span class="badge bg-b">급상승 1위</span>
-  <div class="pos3"><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>12/10 종가</span><b>$2.22</b></div><div><span>시총</span><b>3,705억 원</b></div></div>
-  <p class="posnote">토스 표시 4,117원 (+40.54%) · 1주 $3.10 · 급상승 1위</p>
-  <div class="why"><h3>지금 왜 이러나요?</h3><p>1분기 적자 축소·유지율 7년 최고로 오늘 <b>급상승 1위(+38%)</b>예요. 급등주 탭 2위와 같은 종목이에요.</p></div>
-  <div class="ai"><h3>🤖 AI 한마디</h3><p>매출은 줄었어요. 적자 축소로 오른 주식이라는 점을 기억하세요.</p></div>
-  <div class="rt">
-    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/SFIX" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
-    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/SFIX" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
-  </div>
-  <p class="asof">가격·등락률은 <b>토스증권 23:57 표시값</b>이고, 12/10 종가·거래량·52주 범위는 야후 파이낸스 기준이에요. 본장 초반이라 몇 분 만에 바뀌어요.</p>
-  <details class="more">
-    <summary>자세히 보기 (숫자·출처)</summary>
-    <div class="facts"><div><span>토스 표시 현재가</span><b>4,117원 (+40.54%) · $3.10 급상승 1위</b></div><div><span>12/10 정규장 종가</span><b>$2.22</b></div><div><span>본장 거래량</span><b>888만 주</b></div><div><span>시가총액</span><b>3,705억 원</b></div><div><span>52주 범위</span><b>$2.10 ~ $5.75</b></div><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>토스 순위</span><b>급상승 1위</b></div></div>
-    <p class="src">토스증권 해외 실시간 차트·순위 (한국 12/11 23:57) · Yahoo Finance · 환율 1,326.9원</p>
-  </details>
-</article>
-
-<article class="card" data-k="15" id="card-kr-YSXT">
-  <div class="ctop"><span class="rk">토스 급상승 2위</span><span class="tk">YSXT · 중국 보험·금융 IT</span></div>
+<article class="card" data-k="2" id="card-kr-YSXT">
+  <div class="ctop"><span class="rk">토스 3위</span><span class="tk">YSXT · 중국 차량보험 부가서비스</span></div>
   <h2>YSX 테크</h2>
-  <p class="what">중국 보험사에 IT 시스템을 파는 회사예요.</p>
-  <div class="prow"><span class="price">5,859원 · $4.42</span><span class="pct u">+32.93%</span></div>
-  <span class="badge bg-r">🔴 초고위험·수급 급등</span> <span class="badge bg-b">급상승 2위</span>
-  <div class="pos3"><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>12/10 종가</span><b>$3.34</b></div><div><span>시총</span><b>1,405억 원</b></div></div>
-  <p class="posnote">토스 표시 5,859원 (+32.93%) · 1주 $4.42 · 급상승 2위</p>
-  <div class="why"><h3>지금 왜 이러나요?</h3><p>어제 +530%, 오늘 +33%로 <b>급상승 2위</b>예요. 공시 없이 오른 이틀째 폭등이에요.</p></div>
-  <div class="ai"><h3>🤖 AI 한마디</h3><p>재료가 없어요. 오늘 사면 내일 누가 먼저 팔지 싸움에 들어가는 거예요.</p></div>
+  <p class="what">중국 보험사·딜러에 차량 안전점검·대리운전 서비스를 대주는 회사예요.</p>
+  <div class="prow"><span class="price">3,628원</span><span class="pct d">-11.38%</span></div>
+  <span class="badge bg-r">🔴 초고위험·수급 급등</span>
+  <p class="posnote">12/11 정규장 마감 -11.38% · 애프터마켓 -8.94% (한국 12/12 07:07)</p>
+  <div class="pos3"><div><span>본사 국가</span><b>🇨🇳 중국(광저우)</b></div><div><span>정규장 종가</span><b>$2.96</b></div><div><span>토스 순위</span><b>3위</b></div></div>
+  <div class="why"><h3>오늘 왜 이러나요?</h3><p>전날(12/10) <b>+530%</b> 폭등했던 종목이에요. 오늘 장중 <b>$14.94</b>까지 갔지만 마감은 <b>$2.96(-11.4%)</b> — 고점에서 하루 만에 -80%를 반납했어요. 애프터에서도 -8.9%예요.</p></div>
+  <div class="ai"><h3>🤖 AI 한마디</h3><p>어제 브리핑에 나온 'YSX +530%'가 오늘 이렇게 끝났어요. 초소형 급등주는 이렇게 하루 만에 반납해요.</p></div>
   <div class="rt">
     <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/YSXT" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
     <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/YSXT" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
   </div>
-  <p class="asof">가격·등락률은 <b>토스증권 23:57 표시값</b>이고, 12/10 종가·거래량·52주 범위는 야후 파이낸스 기준이에요. 본장 초반이라 몇 분 만에 바뀌어요.</p>
+  <p class="asof">큰 글씨 가격은 <b>토스증권 애프터마켓</b>(한국 12/12 07:07) 현재가이고, 등락률은 <b>12/11 정규장 종가</b>와 비교한 값이에요. 애프터마켓 등락은 그 아래 줄에 따로 적었어요.</p>
   <details class="more">
     <summary>자세히 보기 (숫자·출처)</summary>
-    <div class="facts"><div><span>토스 표시 현재가</span><b>5,859원 (+32.93%) · $4.42 급상승 2위</b></div><div><span>12/10 정규장 종가</span><b>$3.34</b></div><div><span>본장 거래량</span><b>2,246만 주</b></div><div><span>시가총액</span><b>1,405억 원</b></div><div><span>52주 범위</span><b>$0.44 ~ $4.97</b></div><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>토스 순위</span><b>급상승 2위</b></div></div>
-    <p class="src">토스증권 해외 실시간 차트·순위 (한국 12/11 23:57) · Yahoo Finance · 환율 1,326.9원</p>
+    <div class="facts"><div><span>애프터마켓 가격 (07:07)</span><b>3,628원 · 약 $2.73</b></div><div><span>12/11 정규장 등락</span><b>-11.38% · 종가 $2.96</b></div><div><span>애프터마켓 등락</span><b>-8.94%</b></div><div><span>토스 거래대금·순위</span><b>4.8억원 · 3위</b></div><div><span>시가총액</span><b>1,405억원</b></div><div><span>52주 범위</span><b>$0.44 ~ $14.94</b></div><div><span>산업</span><b>자동차부품</b></div><div><span>본사 국가</span><b>🇨🇳 중국(광저우)</b></div></div>
+    <p class="src">토스증권 해외 실시간 차트(12/12 07:07) · Yahoo Finance 종가 · 환율 1,327원</p>
   </details>
 </article>
 
-<article class="card" data-k="16" id="card-kr-ARTV">
-  <div class="ctop"><span class="rk">토스 급상승 5위</span><span class="tk">ARTV · NK세포 항암 치료제</span></div>
-  <h2>아티바 바이오테라퓨틱스</h2>
-  <p class="what">NK세포 항암 치료제를 개발하던 미국 바이오 회사예요.</p>
-  <div class="prow"><span class="price">6,109원 · $4.60</span><span class="pct u">+17.81%</span></div>
-  <span class="badge bg-y">🟡 이벤트·수급 주시</span> <span class="badge bg-b">급상승 5위</span>
-  <div class="pos3"><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>12/10 종가</span><b>$3.93</b></div><div><span>시총</span><b>2,564억 원</b></div></div>
-  <p class="posnote">토스 표시 6,109원 (+17.81%) · 1주 $4.60 · 급상승 5위</p>
-  <div class="why"><h3>지금 왜 이러나요?</h3><p>Pinnacle Medicines 합병 발표로 <b>급상승 5위(+17%)</b>예요.</p></div>
-  <div class="ai"><h3>🤖 AI 한마디</h3><p>합병으로 판을 바꾸는 중이에요. 임상 결과가 나오기 전에는 변동성이 커요.</p></div>
+<article class="card" data-k="3" id="card-kr-NVDA">
+  <div class="ctop"><span class="rk">토스 4위</span><span class="tk">NVDA · AI 반도체 1위</span></div>
+  <h2>엔비디아</h2>
+  <p class="what">전 세계 AI 서버용 GPU 시장을 장악한 미국 최대 반도체 기업이에요.</p>
+  <div class="prow"><span class="price">169,080원</span><span class="pct u">+1.56%</span></div>
+  <span class="badge bg-y">🟡 이벤트·수급 주시</span>
+  <p class="posnote">12/11 정규장 마감 +1.56% · 애프터마켓 +0.63% (한국 12/12 07:07)</p>
+  <div class="pos3"><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>정규장 종가</span><b>$127.53</b></div><div><span>토스 순위</span><b>4위</b></div></div>
+  <div class="why"><h3>오늘 왜 이러나요?</h3><p>정규장에서 <b>+1.6%</b> 반등했어요. 어제 급락(-5.5%) 뒤 브로드컴 실적과 함께 반도체 업종이 살아난 덕이에요. 다만 52주 최저($123.88)에 거의 붙어 있어요.</p></div>
+  <div class="ai"><h3>🤖 AI 한마디</h3><p>반도체가 4% 오른 날 엔비디아는 1.6%만 올랐어요 — 'AI 자금 조달' 우려가 엔비디아에 더 무겁게 붙어 있다는 뜻이에요.</p></div>
   <div class="rt">
-    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/ARTV" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
-    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/ARTV" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
+    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/NVDA" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
+    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/NVDA" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
   </div>
-  <p class="asof">가격·등락률은 <b>토스증권 23:57 표시값</b>이고, 12/10 종가·거래량·52주 범위는 야후 파이낸스 기준이에요. 본장 초반이라 몇 분 만에 바뀌어요.</p>
+  <p class="asof">큰 글씨 가격은 <b>토스증권 애프터마켓</b>(한국 12/12 07:07) 현재가이고, 등락률은 <b>12/11 정규장 종가</b>와 비교한 값이에요. 애프터마켓 등락은 그 아래 줄에 따로 적었어요.</p>
   <details class="more">
     <summary>자세히 보기 (숫자·출처)</summary>
-    <div class="facts"><div><span>토스 표시 현재가</span><b>6,109원 (+17.81%) · $4.60 급상승 5위</b></div><div><span>12/10 정규장 종가</span><b>$3.93</b></div><div><span>본장 거래량</span><b>579만 주</b></div><div><span>시가총액</span><b>2,564억 원</b></div><div><span>52주 범위</span><b>$3.08 ~ $14.53</b></div><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>토스 순위</span><b>급상승 5위</b></div></div>
-    <p class="src">토스증권 해외 실시간 차트·순위 (한국 12/11 23:57) · Yahoo Finance · 환율 1,326.9원</p>
+    <div class="facts"><div><span>애프터마켓 가격 (07:07)</span><b>169,080원 · 약 $127.42</b></div><div><span>12/11 정규장 등락</span><b>+1.56% · 종가 $127.53</b></div><div><span>애프터마켓 등락</span><b>+0.63%</b></div><div><span>토스 거래대금·순위</span><b>4.1억원 · 4위</b></div><div><span>시가총액</span><b>3,978.1조원</b></div><div><span>52주 범위</span><b>$123.88 ~ $243.37</b></div><div><span>산업</span><b>반도체</b></div><div><span>본사 국가</span><b>🇺🇸 미국</b></div></div>
+    <p class="src">토스증권 해외 실시간 차트(12/12 07:07) · Yahoo Finance 종가 · 환율 1,327원</p>
   </details>
 </article>
 
-<article class="card" data-k="17" id="card-kr-ALK">
-  <div class="ctop"><span class="rk">토스 급상승 12위</span><span class="tk">ALK · 미국 항공사</span></div>
-  <h2>알래스카 항공</h2>
-  <p class="what">미국 서부 중심으로 운항하는 항공사예요.</p>
-  <div class="prow"><span class="price">51,068원 · $38.49</span><span class="pct u">+10.38%</span></div>
-  <span class="badge bg-y">🟡 이벤트·수급 주시</span> <span class="badge bg-b">급상승 12위</span>
-  <div class="pos3"><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>12/10 종가</span><b>$35.06</b></div><div><span>시총</span><b>5.2조 원</b></div></div>
-  <p class="posnote">토스 표시 51,068원 (+10.38%) · 1주 $38.49 · 급상승 12위</p>
-  <div class="why"><h3>지금 왜 이러나요?</h3><p>유가 -6.7%로 항공유 비용이 내려가 항공주 중 가장 세게 올랐어요(급상승 12위, +10.4%).</p></div>
-  <div class="ai"><h3>🤖 AI 한마디</h3><p>유가가 다시 오르면 상승분이 그대로 빠져요.</p></div>
+<article class="card" data-k="4" id="card-kr-IREN">
+  <div class="ctop"><span class="rk">토스 5위</span><span class="tk">IREN · 비트코인 채굴·AI 데이터센터</span></div>
+  <h2>아이렌</h2>
+  <p class="what">재생에너지로 비트코인을 캐다가 AI 데이터센터로 사업을 넓히는 호주 회사예요.</p>
+  <div class="prow"><span class="price">16,151원</span><span class="pct d">-12.23%</span></div>
+  <span class="badge bg-r">🔴 초고위험·수급 급등</span>
+  <p class="posnote">12/11 정규장 마감 -12.23% · 애프터마켓 +1.57% (한국 12/12 07:07)</p>
+  <div class="pos3"><div><span>본사 국가</span><b>🇦🇺 호주(시드니)</b></div><div><span>정규장 종가</span><b>$12.06</b></div><div><span>토스 순위</span><b>5위</b></div></div>
+  <div class="why"><h3>오늘 왜 이러나요?</h3><p>정규장에서 <b>-12.2%</b> 급락해 52주 최저($11.34)에 닿았어요. AI 데이터센터 자금 조달 우려가 이 종목에 집중됐어요. 애프터에서는 +1.6%로 숨 고르기예요.</p></div>
+  <div class="ai"><h3>🤖 AI 한마디</h3><p>오늘 반도체가 오른 날에도 AI 데이터센터 쪽은 팔렸어요. '전력·부지·자금' 뉴스에 민감한 종목이에요.</p></div>
   <div class="rt">
-    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/ALK" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
-    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/ALK" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
+    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/IREN" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
+    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/IREN" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
   </div>
-  <p class="asof">가격·등락률은 <b>토스증권 23:57 표시값</b>이고, 12/10 종가·거래량·52주 범위는 야후 파이낸스 기준이에요. 본장 초반이라 몇 분 만에 바뀌어요.</p>
+  <p class="asof">큰 글씨 가격은 <b>토스증권 애프터마켓</b>(한국 12/12 07:07) 현재가이고, 등락률은 <b>12/11 정규장 종가</b>와 비교한 값이에요. 애프터마켓 등락은 그 아래 줄에 따로 적었어요.</p>
   <details class="more">
     <summary>자세히 보기 (숫자·출처)</summary>
-    <div class="facts"><div><span>토스 표시 현재가</span><b>51,068원 (+10.38%) · $38.49 급상승 12위</b></div><div><span>12/10 정규장 종가</span><b>$35.06</b></div><div><span>본장 거래량</span><b>75.5만 주</b></div><div><span>시가총액</span><b>5.2조 원</b></div><div><span>52주 범위</span><b>$32.33 ~ $60.63</b></div><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>토스 순위</span><b>급상승 12위</b></div></div>
-    <p class="src">토스증권 해외 실시간 차트·순위 (한국 12/11 23:57) · Yahoo Finance · 환율 1,326.9원</p>
+    <div class="facts"><div><span>애프터마켓 가격 (07:07)</span><b>16,151원 · 약 $12.17</b></div><div><span>12/11 정규장 등락</span><b>-12.23% · 종가 $12.06</b></div><div><span>애프터마켓 등락</span><b>+1.57%</b></div><div><span>토스 거래대금·순위</span><b>2.9억원 · 5위</b></div><div><span>시가총액</span><b>7.7조원</b></div><div><span>52주 범위</span><b>$11.34 ~ $70.71</b></div><div><span>산업</span><b>암호화폐</b></div><div><span>본사 국가</span><b>🇦🇺 호주(시드니)</b></div></div>
+    <p class="src">토스증권 해외 실시간 차트(12/12 07:07) · Yahoo Finance 종가 · 환율 1,327원</p>
   </details>
 </article>
 
-<article class="card" data-k="18" id="card-kr-JBLU">
-  <div class="ctop"><span class="rk">토스 급상승 29위</span><span class="tk">JBLU · 미국 저가항공</span></div>
-  <h2>제트블루 항공</h2>
-  <p class="what">미국 동부 중심의 저가 항공사예요.</p>
-  <div class="prow"><span class="price">4,579원 · $3.45</span><span class="pct u">+8.43%</span></div>
-  <span class="badge bg-y">🟡 이벤트·수급 주시</span> <span class="badge bg-b">급상승 29위</span>
-  <div class="pos3"><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>12/10 종가</span><b>$3.20</b></div><div><span>시총</span><b>1.6조 원</b></div></div>
-  <p class="posnote">토스 표시 4,579원 (+8.43%) · 1주 $3.45 · 급상승 29위</p>
-  <div class="why"><h3>지금 왜 이러나요?</h3><p>같은 유가 급락 수혜로 <b>+8.3%</b>예요(급상승 29위).</p></div>
-  <div class="ai"><h3>🤖 AI 한마디</h3><p>적자 구조라 유가가 오르면 낙폭이 커요.</p></div>
+<article class="card" data-k="5" id="card-kr-SPCX">
+  <div class="ctop"><span class="rk">토스 6위</span><span class="tk">SPCX · 우주발사·스타링크</span></div>
+  <h2>스페이스X</h2>
+  <p class="what">팰컨 로켓과 스타링크 위성을 운영하는 미국 우주기업이에요.</p>
+  <div class="prow"><span class="price">189,679원</span><span class="pct u">+3.98%</span></div>
+  <span class="badge bg-y">🟡 이벤트·수급 주시</span>
+  <p class="posnote">12/11 정규장 마감 +3.98% · 애프터마켓 -0.78% (한국 12/12 07:07)</p>
+  <div class="pos3"><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>정규장 종가</span><b>$144.76</b></div><div><span>토스 순위</span><b>6위</b></div></div>
+  <div class="why"><h3>오늘 왜 이러나요?</h3><p>정규장에서 <b>+4.0%</b> 올랐어요. 애프터에서는 -0.8%로 쉬는 중이에요. 보호예수(락업) 만료 물량이 부담으로 남아 있어요.</p></div>
+  <div class="ai"><h3>🤖 AI 한마디</h3><p>위험자산이 살아난 날 같이 오른 종목이에요. 다만 락업 만료 물량이 나오는 기간이라 위쪽이 무거워요.</p></div>
   <div class="rt">
-    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/JBLU" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
-    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/JBLU" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
+    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/SPCX" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
+    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/SPCX" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
   </div>
-  <p class="asof">가격·등락률은 <b>토스증권 23:57 표시값</b>이고, 12/10 종가·거래량·52주 범위는 야후 파이낸스 기준이에요. 본장 초반이라 몇 분 만에 바뀌어요.</p>
+  <p class="asof">큰 글씨 가격은 <b>토스증권 애프터마켓</b>(한국 12/12 07:07) 현재가이고, 등락률은 <b>12/11 정규장 종가</b>와 비교한 값이에요. 애프터마켓 등락은 그 아래 줄에 따로 적었어요.</p>
   <details class="more">
     <summary>자세히 보기 (숫자·출처)</summary>
-    <div class="facts"><div><span>토스 표시 현재가</span><b>4,579원 (+8.43%) · $3.45 급상승 29위</b></div><div><span>12/10 정규장 종가</span><b>$3.20</b></div><div><span>본장 거래량</span><b>374만 주</b></div><div><span>시가총액</span><b>1.6조 원</b></div><div><span>52주 범위</span><b>$2.16 ~ $6.62</b></div><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>토스 순위</span><b>급상승 29위</b></div></div>
-    <p class="src">토스증권 해외 실시간 차트·순위 (한국 12/11 23:57) · Yahoo Finance · 환율 1,326.9원</p>
+    <div class="facts"><div><span>애프터마켓 가격 (07:07)</span><b>189,679원 · 약 $142.94</b></div><div><span>12/11 정규장 등락</span><b>+3.98% · 종가 $144.76</b></div><div><span>애프터마켓 등락</span><b>-0.78%</b></div><div><span>토스 거래대금·순위</span><b>2.8억원 · 6위</b></div><div><span>시가총액</span><b>2,495.8조원</b></div><div><span>52주 범위</span><b>$104.83 ~ $225.64</b></div><div><span>산업</span><b>우주항공</b></div><div><span>본사 국가</span><b>🇺🇸 미국</b></div></div>
+    <p class="src">토스증권 해외 실시간 차트(12/12 07:07) · Yahoo Finance 종가 · 환율 1,327원</p>
   </details>
 </article>
 
-<article class="card" data-k="19" id="card-kr-UAL">
-  <div class="ctop"><span class="rk">토스 급상승 35위</span><span class="tk">UAL · 미국 대형 항공사</span></div>
-  <h2>유나이티드 항공</h2>
-  <p class="what">미국 3대 항공사 중 하나예요.</p>
-  <div class="prow"><span class="price">145,406원 · $109.58</span><span class="pct u">+7.87%</span></div>
-  <span class="badge bg-y">🟡 이벤트·수급 주시</span> <span class="badge bg-b">급상승 35위</span>
-  <div class="pos3"><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>12/10 종가</span><b>$102.15</b></div><div><span>시총</span><b>43.8조 원</b></div></div>
-  <p class="posnote">토스 표시 145,406원 (+7.87%) · 1주 $109.58 · 급상승 35위</p>
-  <div class="why"><h3>지금 왜 이러나요?</h3><p>유가 급락에 <b>+7.5%</b>. 웰스파고가 오늘 ‘매수’ 의견을 새로 냈어요(급상승 35위).</p></div>
-  <div class="ai"><h3>🤖 AI 한마디</h3><p>1주 14만 5,000원이에요. 항공주는 유가와 실적이 같이 받쳐 줘야 오래 가요.</p></div>
+<article class="card" data-k="6" id="card-kr-KORU">
+  <div class="ctop"><span class="rk">토스 7위</span><span class="tk">KORU · 한국 주식 3배 ETF</span></div>
+  <h2>KORU (한국 3배)</h2>
+  <p class="what">한국 주식(MSCI Korea)의 하루 등락을 3배로 따라가는 미국 상장 ETF예요.</p>
+  <div class="prow"><span class="price">8,841원</span><span class="pct d">-1.77%</span></div>
+  <span class="badge bg-r">🔴 초고위험·수급 급등</span>
+  <p class="posnote">12/11 정규장 마감 -1.77% · 애프터마켓 +0.90% (한국 12/12 07:07)</p>
+  <div class="pos3"><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>정규장 종가</span><b>$6.64</b></div><div><span>토스 순위</span><b>7위</b></div></div>
+  <div class="why"><h3>오늘 왜 이러나요?</h3><p>정규장에서 <b>-1.8%</b> 내렸어요. 오늘 한국장이 <b>-5.36%</b>(코스피 5,064.32) 급락했는데 이 ETF는 그만큼 빠지지 않았어요 — 시차·추적오차로 다음 장에 반영될 수 있어요.</p></div>
+  <div class="ai"><h3>🤖 AI 한마디</h3><p>한국장 급락이 이 상품에 아직 다 반영되지 않았어요. 다음 장(12/14)에서 확인하세요. 3배 상품이라 방향이 맞으면 크게, 틀리면 똑같이 크게 움직여요.</p></div>
   <div class="rt">
-    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/UAL" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
-    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/UAL" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
+    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/KORU" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
+    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/KORU" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
   </div>
-  <p class="asof">가격·등락률은 <b>토스증권 23:57 표시값</b>이고, 12/10 종가·거래량·52주 범위는 야후 파이낸스 기준이에요. 본장 초반이라 몇 분 만에 바뀌어요.</p>
+  <p class="asof">큰 글씨 가격은 <b>토스증권 애프터마켓</b>(한국 12/12 07:07) 현재가이고, 등락률은 <b>12/11 정규장 종가</b>와 비교한 값이에요. 애프터마켓 등락은 그 아래 줄에 따로 적었어요.</p>
   <details class="more">
     <summary>자세히 보기 (숫자·출처)</summary>
-    <div class="facts"><div><span>토스 표시 현재가</span><b>145,406원 (+7.87%) · $109.58 급상승 35위</b></div><div><span>12/10 정규장 종가</span><b>$102.15</b></div><div><span>본장 거래량</span><b>103만 주</b></div><div><span>시가총액</span><b>43.8조 원</b></div><div><span>52주 범위</span><b>$84.64 ~ $138.77</b></div><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>토스 순위</span><b>급상승 35위</b></div></div>
-    <p class="src">토스증권 해외 실시간 차트·순위 (한국 12/11 23:57) · Yahoo Finance · 환율 1,326.9원</p>
+    <div class="facts"><div><span>애프터마켓 가격 (07:07)</span><b>8,841원 · 약 $6.66</b></div><div><span>12/11 정규장 등락</span><b>-1.77% · 종가 $6.64</b></div><div><span>애프터마켓 등락</span><b>+0.90%</b></div><div><span>토스 거래대금·순위</span><b>2.0억원 · 7위</b></div><div><span>시가총액</span><b>9,922억원</b></div><div><span>52주 범위</span><b>$4.40 ~ $63.99</b></div><div><span>산업</span><b>ETF</b></div><div><span>본사 국가</span><b>🇺🇸 미국</b></div></div>
+    <p class="src">토스증권 해외 실시간 차트(12/12 07:07) · Yahoo Finance 종가 · 환율 1,327원</p>
   </details>
 </article>
 
-<article class="card" data-k="20" id="card-kr-DUOL">
-  <div class="ctop"><span class="rk">토스 급상승 62위</span><span class="tk">DUOL · 언어학습 앱</span></div>
-  <h2>듀오링고</h2>
-  <p class="what">게임처럼 언어를 배우는 앱을 만드는 미국 회사예요.</p>
-  <div class="prow"><span class="price">220,333원 · $166.05</span><span class="pct u">+5.95%</span></div>
-  <span class="badge bg-y">🟡 이벤트·수급 주시</span> <span class="badge bg-b">급상승 62위</span>
-  <div class="pos3"><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>12/10 종가</span><b>$157.59</b></div><div><span>시총</span><b>9.8조 원</b></div></div>
-  <p class="posnote">토스 표시 220,333원 (+5.95%) · 1주 $166.05 · 급상승 62위</p>
-  <div class="why"><h3>지금 왜 이러나요?</h3><p>오늘 <b>JP모건이 ‘중립 → 비중확대’로 올리고 목표가 $200</b>을 제시했어요(+7.1%, 급상승 62위).</p></div>
-  <div class="ai"><h3>🤖 AI 한마디</h3><p>1주 22만 원이에요. 소미 님이 일본어 공부에 쓰는 앱과 같은 분야예요.</p></div>
+<article class="card" data-k="7" id="card-kr-TSLA">
+  <div class="ctop"><span class="rk">토스 8위</span><span class="tk">TSLA · 전기차·자율주행</span></div>
+  <h2>테슬라</h2>
+  <p class="what">전기차와 자율주행, 에너지 저장장치를 만드는 미국 기업이에요.</p>
+  <div class="prow"><span class="price">461,728원</span><span class="pct u">+0.37%</span></div>
+  <span class="badge bg-y">🟡 이벤트·수급 주시</span>
+  <p class="posnote">12/11 정규장 마감 +0.37% · 애프터마켓 +0.24% (한국 12/12 07:07)</p>
+  <div class="pos3"><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>정규장 종가</span><b>$349.17</b></div><div><span>토스 순위</span><b>8위</b></div></div>
+  <div class="why"><h3>오늘 왜 이러나요?</h3><p>정규장에서 <b>+0.4%</b>로 거의 움직이지 않았어요. 로보택시 확대 기대가 재료로 남아 있어요.</p></div>
+  <div class="ai"><h3>🤖 AI 한마디</h3><p>1주 46만 원이라 소액 단타로는 못 사요. 오늘처럼 지수가 갈리는 날은 '덜 움직이는' 종목이에요.</p></div>
   <div class="rt">
-    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/DUOL" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
-    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/DUOL" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
+    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/TSLA" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
+    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/TSLA" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
   </div>
-  <p class="asof">가격·등락률은 <b>토스증권 23:57 표시값</b>이고, 12/10 종가·거래량·52주 범위는 야후 파이낸스 기준이에요. 본장 초반이라 몇 분 만에 바뀌어요.</p>
+  <p class="asof">큰 글씨 가격은 <b>토스증권 애프터마켓</b>(한국 12/12 07:07) 현재가이고, 등락률은 <b>12/11 정규장 종가</b>와 비교한 값이에요. 애프터마켓 등락은 그 아래 줄에 따로 적었어요.</p>
   <details class="more">
     <summary>자세히 보기 (숫자·출처)</summary>
-    <div class="facts"><div><span>토스 표시 현재가</span><b>220,333원 (+5.95%) · $166.05 급상승 62위</b></div><div><span>12/10 정규장 종가</span><b>$157.59</b></div><div><span>본장 거래량</span><b>16.7만 주</b></div><div><span>시가총액</span><b>9.8조 원</b></div><div><span>52주 범위</span><b>$87.89 ~ $208.85</b></div><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>토스 순위</span><b>급상승 62위</b></div></div>
-    <p class="src">토스증권 해외 실시간 차트·순위 (한국 12/11 23:57) · Yahoo Finance · 환율 1,326.9원</p>
+    <div class="facts"><div><span>애프터마켓 가격 (07:07)</span><b>461,728원 · 약 $347.95</b></div><div><span>12/11 정규장 등락</span><b>+0.37% · 종가 $349.17</b></div><div><span>애프터마켓 등락</span><b>+0.24%</b></div><div><span>토스 거래대금·순위</span><b>1.5억원 · 8위</b></div><div><span>시가총액</span><b>1,815.1조원</b></div><div><span>52주 범위</span><b>$297.38 ~ $498.83</b></div><div><span>산업</span><b>전기차</b></div><div><span>본사 국가</span><b>🇺🇸 미국</b></div></div>
+    <p class="src">토스증권 해외 실시간 차트(12/12 07:07) · Yahoo Finance 종가 · 환율 1,327원</p>
+  </details>
+</article>
+
+<article class="card" data-k="8" id="card-kr-IONQ">
+  <div class="ctop"><span class="rk">토스 9위</span><span class="tk">IONQ · 양자컴퓨터</span></div>
+  <h2>아이온큐</h2>
+  <p class="what">이온 트랩 방식 양자컴퓨터를 만드는 미국 기업이에요.</p>
+  <div class="prow"><span class="price">38,334원</span><span class="pct d">-3.40%</span></div>
+  <span class="badge bg-r">🔴 초고위험·수급 급등</span>
+  <p class="posnote">12/11 정규장 마감 -3.40% · 애프터마켓 +0.17% (한국 12/12 07:07)</p>
+  <div class="pos3"><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>정규장 종가</span><b>$29.00</b></div><div><span>토스 순위</span><b>9위</b></div></div>
+  <div class="why"><h3>오늘 왜 이러나요?</h3><p>정규장에서 <b>-3.4%</b> 내렸어요. 애프터에서는 +0.2%로 보합이에요.</p></div>
+  <div class="ai"><h3>🤖 AI 한마디</h3><p>양자 테마는 금리·위험선호에 민감해요. 오늘 반도체가 오른 것과 반대로 움직였어요.</p></div>
+  <div class="rt">
+    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/IONQ" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
+    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/IONQ" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
+  </div>
+  <p class="asof">큰 글씨 가격은 <b>토스증권 애프터마켓</b>(한국 12/12 07:07) 현재가이고, 등락률은 <b>12/11 정규장 종가</b>와 비교한 값이에요. 애프터마켓 등락은 그 아래 줄에 따로 적었어요.</p>
+  <details class="more">
+    <summary>자세히 보기 (숫자·출처)</summary>
+    <div class="facts"><div><span>애프터마켓 가격 (07:07)</span><b>38,334원 · 약 $28.89</b></div><div><span>12/11 정규장 등락</span><b>-3.40% · 종가 $29.00</b></div><div><span>애프터마켓 등락</span><b>+0.17%</b></div><div><span>토스 거래대금·순위</span><b>1.4억원 · 9위</b></div><div><span>시가총액</span><b>18.3조원</b></div><div><span>52주 범위</span><b>$20.28 ~ $73.65</b></div><div><span>산업</span><b>양자컴퓨터</b></div><div><span>본사 국가</span><b>🇺🇸 미국</b></div></div>
+    <p class="src">토스증권 해외 실시간 차트(12/12 07:07) · Yahoo Finance 종가 · 환율 1,327원</p>
+  </details>
+</article>
+
+<article class="card" data-k="9" id="card-kr-LAES">
+  <div class="ctop"><span class="rk">토스 10위</span><span class="tk">LAES · 양자내성 보안칩</span></div>
+  <h2>실스큐(SEALSQ)</h2>
+  <p class="what">양자컴퓨터로도 못 뚫는 보안칩(PQC)을 만드는 스위스 회사예요.</p>
+  <div class="prow"><span class="price">4,407원</span><span class="pct d">-0.59%</span></div>
+  <span class="badge bg-y">🟡 이벤트·수급 주시</span>
+  <p class="posnote">12/11 정규장 마감 -0.59% · 애프터마켓 -0.89% (한국 12/12 07:07)</p>
+  <div class="pos3"><div><span>본사 국가</span><b>🇨🇭 스위스</b></div><div><span>정규장 종가</span><b>$3.37</b></div><div><span>토스 순위</span><b>10위</b></div></div>
+  <div class="why"><h3>오늘 왜 이러나요?</h3><p>정규장에서 <b>-0.6%</b>로 거의 움직이지 않았어요. 애프터에서 -0.9%예요.</p></div>
+  <div class="ai"><h3>🤖 AI 한마디</h3><p>1주 4,400원이라 소액으로 접근되는 종목이에요. 어제 +10.8% 올랐던 자리를 오늘은 지켰어요.</p></div>
+  <div class="rt">
+    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/LAES" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
+    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/LAES" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
+  </div>
+  <p class="asof">큰 글씨 가격은 <b>토스증권 애프터마켓</b>(한국 12/12 07:07) 현재가이고, 등락률은 <b>12/11 정규장 종가</b>와 비교한 값이에요. 애프터마켓 등락은 그 아래 줄에 따로 적었어요.</p>
+  <details class="more">
+    <summary>자세히 보기 (숫자·출처)</summary>
+    <div class="facts"><div><span>애프터마켓 가격 (07:07)</span><b>4,407원 · 약 $3.32</b></div><div><span>12/11 정규장 등락</span><b>-0.59% · 종가 $3.37</b></div><div><span>애프터마켓 등락</span><b>-0.89%</b></div><div><span>토스 거래대금·순위</span><b>1.2억원 · 10위</b></div><div><span>시가총액</span><b>1.0조원</b></div><div><span>52주 범위</span><b>$0.88 ~ $5.48</b></div><div><span>산업</span><b>보안</b></div><div><span>본사 국가</span><b>🇨🇭 스위스</b></div></div>
+    <p class="src">토스증권 해외 실시간 차트(12/12 07:07) · Yahoo Finance 종가 · 환율 1,327원</p>
+  </details>
+</article>
+
+<article class="card" data-k="10" id="card-kr-BNAI">
+  <div class="ctop"><span class="rk">토스 11위</span><span class="tk">BNAI · AI 아바타 상담</span></div>
+  <h2>브랜드 인게이지먼트 네트워크</h2>
+  <p class="what">AI 아바타로 매장·보험 상담을 처리하는 미국 회사예요.</p>
+  <div class="prow"><span class="price">22,208원</span><span class="pct d">-9.62%</span></div>
+  <span class="badge bg-r">🔴 초고위험·수급 급등</span>
+  <p class="posnote">12/11 정규장 마감 -9.62% · 애프터마켓 +5.12% (한국 12/12 07:07)</p>
+  <div class="pos3"><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>정규장 종가</span><b>$15.88</b></div><div><span>토스 순위</span><b>11위</b></div></div>
+  <div class="why"><h3>오늘 왜 이러나요?</h3><p>정규장에서 <b>-9.6%</b> 내렸어요. 애프터에서 +5.1%로 반등했어요.</p></div>
+  <div class="ai"><h3>🤖 AI 한마디</h3><p>52주 $1.18에서 $86까지 왔다 간 종목이라 변동이 아주 커요. AI 테마가 식으면 낙폭도 커요.</p></div>
+  <div class="rt">
+    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/BNAI" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
+    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/BNAI" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
+  </div>
+  <p class="asof">큰 글씨 가격은 <b>토스증권 애프터마켓</b>(한국 12/12 07:07) 현재가이고, 등락률은 <b>12/11 정규장 종가</b>와 비교한 값이에요. 애프터마켓 등락은 그 아래 줄에 따로 적었어요.</p>
+  <details class="more">
+    <summary>자세히 보기 (숫자·출처)</summary>
+    <div class="facts"><div><span>애프터마켓 가격 (07:07)</span><b>22,208원 · 약 $16.74</b></div><div><span>12/11 정규장 등락</span><b>-9.62% · 종가 $15.88</b></div><div><span>애프터마켓 등락</span><b>+5.12%</b></div><div><span>토스 거래대금·순위</span><b>1.1억원 · 11위</b></div><div><span>시가총액</span><b>1,775억원</b></div><div><span>52주 범위</span><b>$1.18 ~ $86.28</b></div><div><span>산업</span><b>인공지능</b></div><div><span>본사 국가</span><b>🇺🇸 미국</b></div></div>
+    <p class="src">토스증권 해외 실시간 차트(12/12 07:07) · Yahoo Finance 종가 · 환율 1,327원</p>
+  </details>
+</article>
+
+<article class="card" data-k="11" id="card-kr-HIMS">
+  <div class="ctop"><span class="rk">토스 12위</span><span class="tk">HIMS · 온라인 진료·다이어트약</span></div>
+  <h2>힘스 앤 허스 헬스</h2>
+  <p class="what">온라인으로 진료받고 탈모·비만약을 받는 미국 헬스케어 회사예요.</p>
+  <div class="prow"><span class="price">17,141원</span><span class="pct d">-3.08%</span></div>
+  <span class="badge bg-r">🔴 초고위험·수급 급등</span>
+  <p class="posnote">12/11 정규장 마감 -3.08% · 애프터마켓 +0.61% (한국 12/12 07:07)</p>
+  <div class="pos3"><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>정규장 종가</span><b>$12.91</b></div><div><span>토스 순위</span><b>12위</b></div></div>
+  <div class="why"><h3>오늘 왜 이러나요?</h3><p>정규장에서 <b>-3.1%</b> 내려 52주 최저($12.89)에 닿았어요. 애프터에서 +0.6%예요.</p></div>
+  <div class="ai"><h3>🤖 AI 한마디</h3><p>올해 고점($39)에서 -67% 빠진 자리예요. 규제·경쟁 뉴스에 계속 흔들리는 종목이에요.</p></div>
+  <div class="rt">
+    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/HIMS" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
+    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/HIMS" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
+  </div>
+  <p class="asof">큰 글씨 가격은 <b>토스증권 애프터마켓</b>(한국 12/12 07:07) 현재가이고, 등락률은 <b>12/11 정규장 종가</b>와 비교한 값이에요. 애프터마켓 등락은 그 아래 줄에 따로 적었어요.</p>
+  <details class="more">
+    <summary>자세히 보기 (숫자·출처)</summary>
+    <div class="facts"><div><span>애프터마켓 가격 (07:07)</span><b>17,141원 · 약 $12.92</b></div><div><span>12/11 정규장 등락</span><b>-3.08% · 종가 $12.91</b></div><div><span>애프터마켓 등락</span><b>+0.61%</b></div><div><span>토스 거래대금·순위</span><b>8,819만원 · 12위</b></div><div><span>시가총액</span><b>4.1조원</b></div><div><span>52주 범위</span><b>$12.89 ~ $39.05</b></div><div><span>산업</span><b>의료서비스</b></div><div><span>본사 국가</span><b>🇺🇸 미국</b></div></div>
+    <p class="src">토스증권 해외 실시간 차트(12/12 07:07) · Yahoo Finance 종가 · 환율 1,327원</p>
+  </details>
+</article>
+
+<article class="card" data-k="12" id="card-kr-MU">
+  <div class="ctop"><span class="rk">토스 13위</span><span class="tk">MU · D램·HBM 메모리</span></div>
+  <h2>마이크론 테크놀로지</h2>
+  <p class="what">D램과 AI용 고대역폭메모리(HBM)를 만드는 미국 메모리 반도체 기업이에요.</p>
+  <div class="prow"><span class="price">1,003,423원</span><span class="pct u">+6.62%</span></div>
+  <span class="badge bg-g">🟢 실적·임상·M&amp;A 기반</span>
+  <p class="posnote">12/11 정규장 마감 +6.62% · 애프터마켓 +0.52% (한국 12/12 07:07)</p>
+  <div class="pos3"><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>정규장 종가</span><b>$756.75</b></div><div><span>토스 순위</span><b>13위</b></div></div>
+  <div class="why"><h3>오늘 왜 이러나요?</h3><p>정규장에서 <b>+6.6%</b> 급등했어요. ① CHIPS법 지원 조건이던 <b>자사주 매입 제한이 12/9 만료</b>(최대 $1,300억 매입 가능 전망) ② 차량용 LPDDR6 메모리 첫 샘플 출하 ③ AI 데이터센터 메모리 수요가 겹쳤어요.</p></div>
+  <div class="ai"><h3>🤖 AI 한마디</h3><p>국내 삼성전자·SK하이닉스와 같은 업종이에요. 오늘 미국 메모리가 6.6% 오른 건 다음 주 국내 반도체에 좋은 신호예요.</p></div>
+  <div class="rt">
+    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/MU" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
+    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/MU" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
+  </div>
+  <p class="asof">큰 글씨 가격은 <b>토스증권 애프터마켓</b>(한국 12/12 07:07) 현재가이고, 등락률은 <b>12/11 정규장 종가</b>와 비교한 값이에요. 애프터마켓 등락은 그 아래 줄에 따로 적었어요.</p>
+  <details class="more">
+    <summary>자세히 보기 (숫자·출처)</summary>
+    <div class="facts"><div><span>애프터마켓 가격 (07:07)</span><b>1,003,423원 · 약 $756.16</b></div><div><span>12/11 정규장 등락</span><b>+6.62% · 종가 $756.75</b></div><div><span>애프터마켓 등락</span><b>+0.52%</b></div><div><span>토스 거래대금·순위</span><b>8,624만원 · 13위</b></div><div><span>시가총액</span><b>1,200.1조원</b></div><div><span>52주 범위</span><b>$221.69 ~ $1,255.00</b></div><div><span>산업</span><b>종합반도체</b></div><div><span>본사 국가</span><b>🇺🇸 미국</b></div></div>
+    <p class="src">토스증권 해외 실시간 차트(12/12 07:07) · Yahoo Finance 종가 · 환율 1,327원</p>
+  </details>
+</article>
+
+<article class="card" data-k="13" id="card-kr-GDXU">
+  <div class="ctop"><span class="rk">토스 14위</span><span class="tk">GDXU · 금광주 3배 ETF</span></div>
+  <h2>GDXU (금광 3배)</h2>
+  <p class="what">금광 기업 지수를 3배로 따라가는 미국 ETF예요.</p>
+  <div class="prow"><span class="price">76,629원</span><span class="pct u">+1.16%</span></div>
+  <span class="badge bg-y">🟡 이벤트·수급 주시</span>
+  <p class="posnote">12/11 정규장 마감 +1.16% · 애프터마켓 +1.00% (한국 12/12 07:07)</p>
+  <div class="pos3"><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>정규장 종가</span><b>$57.49</b></div><div><span>토스 순위</span><b>14위</b></div></div>
+  <div class="why"><h3>오늘 왜 이러나요?</h3><p>정규장에서 <b>+1.2%</b> 올랐어요. 달러가 약해지고 금값이 강세를 보인 날이에요.</p></div>
+  <div class="ai"><h3>🤖 AI 한마디</h3><p>금값이 오르면 금광주는 더 크게 움직여요(3배 상품이라 그 3배). 금리·달러 방향이 바뀌면 급하게 빠져요.</p></div>
+  <div class="rt">
+    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/GDXU" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
+    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/GDXU" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
+  </div>
+  <p class="asof">큰 글씨 가격은 <b>토스증권 애프터마켓</b>(한국 12/12 07:07) 현재가이고, 등락률은 <b>12/11 정규장 종가</b>와 비교한 값이에요. 애프터마켓 등락은 그 아래 줄에 따로 적었어요.</p>
+  <details class="more">
+    <summary>자세히 보기 (숫자·출처)</summary>
+    <div class="facts"><div><span>애프터마켓 가격 (07:07)</span><b>76,629원 · 약 $57.75</b></div><div><span>12/11 정규장 등락</span><b>+1.16% · 종가 $57.49</b></div><div><span>애프터마켓 등락</span><b>+1.00%</b></div><div><span>토스 거래대금·순위</span><b>8,611만원 · 14위</b></div><div><span>시가총액</span><b>1.1조원</b></div><div><span>52주 범위</span><b>$37.81 ~ $540.78</b></div><div><span>산업</span><b>광산개발</b></div><div><span>본사 국가</span><b>🇺🇸 미국</b></div></div>
+    <p class="src">토스증권 해외 실시간 차트(12/12 07:07) · Yahoo Finance 종가 · 환율 1,327원</p>
+  </details>
+</article>
+
+<article class="card" data-k="14" id="card-kr-QLD">
+  <div class="ctop"><span class="rk">토스 15위</span><span class="tk">QLD · 나스닥100 2배 ETF</span></div>
+  <h2>QLD (나스닥100 2배)</h2>
+  <p class="what">나스닥100 지수를 2배로 따라가는 레버리지 ETF예요.</p>
+  <div class="prow"><span class="price">91,448원</span><span class="pct u">+2.48%</span></div>
+  <span class="badge bg-y">🟡 이벤트·수급 주시</span>
+  <p class="posnote">12/11 정규장 마감 +2.48% · 애프터마켓 +0.27% (한국 12/12 07:07)</p>
+  <div class="pos3"><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>정규장 종가</span><b>$69.11</b></div><div><span>토스 순위</span><b>15위</b></div></div>
+  <div class="why"><h3>오늘 왜 이러나요?</h3><p>나스닥이 +1.08% 오르며 정규장에서 <b>+2.5%</b> 올랐어요. 애프터에서 +0.3%예요.</p></div>
+  <div class="ai"><h3>🤖 AI 한마디</h3><p>2배 상품이라 지수 하락의 두 배를 맞아요. 어제 -6.6% 빠졌던 자리를 오늘 절반쯤 되찾았어요.</p></div>
+  <div class="rt">
+    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/QLD" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
+    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/QLD" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
+  </div>
+  <p class="asof">큰 글씨 가격은 <b>토스증권 애프터마켓</b>(한국 12/12 07:07) 현재가이고, 등락률은 <b>12/11 정규장 종가</b>와 비교한 값이에요. 애프터마켓 등락은 그 아래 줄에 따로 적었어요.</p>
+  <details class="more">
+    <summary>자세히 보기 (숫자·출처)</summary>
+    <div class="facts"><div><span>애프터마켓 가격 (07:07)</span><b>91,448원 · 약 $68.91</b></div><div><span>12/11 정규장 등락</span><b>+2.48% · 종가 $69.11</b></div><div><span>애프터마켓 등락</span><b>+0.27%</b></div><div><span>토스 거래대금·순위</span><b>8,252만원 · 15위</b></div><div><span>시가총액</span><b>14.4조원</b></div><div><span>52주 범위</span><b>$56.60 ~ $101.62</b></div><div><span>산업</span><b>ETF</b></div><div><span>본사 국가</span><b>🇺🇸 미국</b></div></div>
+    <p class="src">토스증권 해외 실시간 차트(12/12 07:07) · Yahoo Finance 종가 · 환율 1,327원</p>
+  </details>
+</article>
+
+<article class="card" data-k="15" id="card-kr-AIIO">
+  <div class="ctop"><span class="rk">토스 48위</span><span class="tk">AIIO · AI·로보틱스(두바이)</span></div>
+  <h2>로보AI</h2>
+  <p class="what">두바이에 본사를 둔 AI·로보틱스·스마트모빌리티 그룹이에요(자회사 뉴로비아AI).</p>
+  <div class="prow"><span class="price">12,945원</span><span class="pct u">+46.82%</span></div>
+  <span class="badge bg-y">🟡 이벤트·수급 주시</span>
+  <p class="posnote">12/11 정규장 마감 +46.82% · 애프터마켓 -7.71% (한국 12/12 07:07)</p>
+  <div class="pos3"><div><span>본사 국가</span><b>🇦🇪 아랍에미리트</b></div><div><span>정규장 종가</span><b>$10.63</b></div><div><span>토스 순위</span><b>48위</b></div></div>
+  <div class="why"><h3>오늘 왜 이러나요?</h3><p>정규장에서 <b>+46.8%</b> 급등했어요(두바이 RTA MOU + 크로스포인트 $9,000만 기회). 하지만 애프터에서는 <b>-7.7%</b>로 밀렸어요.</p></div>
+  <div class="ai"><h3>🤖 AI 한마디</h3><p>재료가 MOU 단계라 실체가 확인되기 전엔 변동이 커요. 오늘 급등주 11위와 같은 종목이에요.</p></div>
+  <div class="rt">
+    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/AIIO" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
+    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/AIIO" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
+  </div>
+  <p class="asof">큰 글씨 가격은 <b>토스증권 애프터마켓</b>(한국 12/12 07:07) 현재가이고, 등락률은 <b>12/11 정규장 종가</b>와 비교한 값이에요. 애프터마켓 등락은 그 아래 줄에 따로 적었어요.</p>
+  <details class="more">
+    <summary>자세히 보기 (숫자·출처)</summary>
+    <div class="facts"><div><span>애프터마켓 가격 (07:07)</span><b>12,945원 · 약 $9.76</b></div><div><span>12/11 정규장 등락</span><b>+46.82% · 종가 $10.63</b></div><div><span>애프터마켓 등락</span><b>-7.71%</b></div><div><span>토스 거래대금·순위</span><b>1,812만원 · 48위</b></div><div><span>시가총액</span><b>902억원</b></div><div><span>52주 범위</span><b>$4.23 ~ $305.00</b></div><div><span>산업</span><b>전기차</b></div><div><span>본사 국가</span><b>🇦🇪 아랍에미리트</b></div></div>
+    <p class="src">토스증권 해외 실시간 차트(12/12 07:07) · Yahoo Finance 종가 · 환율 1,327원</p>
+  </details>
+</article>
+
+<article class="card" data-k="16" id="card-kr-SFIX">
+  <div class="ctop"><span class="rk">토스 83위</span><span class="tk">SFIX · AI 온라인 스타일링</span></div>
+  <h2>스티치 픽스</h2>
+  <p class="what">AI가 골라 준 옷 상자를 보내주는 미국 온라인 스타일링 서비스예요.</p>
+  <div class="prow"><span class="price">4,579원</span><span class="pct u">+55.41%</span></div>
+  <span class="badge bg-g">🟢 실적·임상·M&amp;A 기반</span>
+  <p class="posnote">12/11 정규장 마감 +55.41% · 애프터마켓 +0.57% (한국 12/12 07:07)</p>
+  <div class="pos3"><div><span>본사 국가</span><b>🇺🇸 미국</b></div><div><span>정규장 종가</span><b>$3.45</b></div><div><span>토스 순위</span><b>83위</b></div></div>
+  <div class="why"><h3>오늘 왜 이러나요?</h3><p>정규장에서 <b>+55.4%</b> 폭등했어요(1분기 실적 서프라이즈·2분기 가이드 상회). 애프터에서는 +0.6%로 안정됐어요.</p></div>
+  <div class="ai"><h3>🤖 AI 한마디</h3><p>오늘 급등주 6위와 같은 종목이에요. 실적이 확인된 드문 종목이지만, 하루 55% 오른 뒤라 추격은 위험해요.</p></div>
+  <div class="rt">
+    <a class="rtbtn toss" href="https://www.tossinvest.com/stocks/SFIX" target="_blank" rel="noopener">토스증권 실시간 <span class="ar">↗</span></a>
+    <a class="rtbtn yahoo" href="https://finance.yahoo.com/quote/SFIX" target="_blank" rel="noopener">야후 파이낸스 <span class="ar">↗</span></a>
+  </div>
+  <p class="asof">큰 글씨 가격은 <b>토스증권 애프터마켓</b>(한국 12/12 07:07) 현재가이고, 등락률은 <b>12/11 정규장 종가</b>와 비교한 값이에요. 애프터마켓 등락은 그 아래 줄에 따로 적었어요.</p>
+  <details class="more">
+    <summary>자세히 보기 (숫자·출처)</summary>
+    <div class="facts"><div><span>애프터마켓 가격 (07:07)</span><b>4,579원 · 약 $3.45</b></div><div><span>12/11 정규장 등락</span><b>+55.41% · 종가 $3.45</b></div><div><span>애프터마켓 등락</span><b>+0.57%</b></div><div><span>토스 거래대금·순위</span><b>604만원 · 83위</b></div><div><span>시가총액</span><b>3,705억원</b></div><div><span>52주 범위</span><b>$2.10 ~ $5.75</b></div><div><span>산업</span><b>온라인쇼핑</b></div><div><span>본사 국가</span><b>🇺🇸 미국</b></div></div>
+    <p class="src">토스증권 해외 실시간 차트(12/12 07:07) · Yahoo Finance 종가 · 환율 1,327원</p>
   </details>
 </article>
 
