@@ -110,6 +110,14 @@
   .ghead .gf{border:0;background:#fff1e6;color:#a14a00;font:inherit;font-size:11px;font-weight:800;
     padding:5px 9px;border-radius:8px;margin-top:5px;cursor:pointer}
 
+  /* ── 초소형 필터 줄 ── */
+  .mcf{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+  .mcbtn{border:1px solid var(--line);background:var(--card);color:var(--tx2);
+    font:inherit;font-size:12px;font-weight:800;padding:7px 11px;border-radius:11px;cursor:pointer;
+    white-space:nowrap;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+  .mcbtn.on{background:#fff1e6;border-color:#f6d3b3;color:#a14a00}
+  .mchint{font-size:11px;color:var(--tx3);line-height:1.45;flex:1 1 160px}
+
   .empty{margin:14px 16px 0;text-align:center;font-size:13px;color:var(--tx3);line-height:1.6}
   .empty span{display:block}
   .empty .jump{display:inline-block;margin-top:9px;border:0;background:#eef3fe;color:#1b4ed0;
@@ -280,7 +288,7 @@
       <button type="button" class="tab" data-tab="kr" role="tab" aria-selected="false">🇰🇷 서학개미 인기 <span class="cnt">16</span></button>
     </div>
     <div class="mcf">
-      <button type="button" id="mcOnly" class="mcbtn gf" aria-pressed="false">⚠️ 초소형 18곳만 보기</button>
+      <button type="button" id="mcOnly" class="mcbtn" aria-pressed="false">⚠️ 초소형 18곳만 보기</button>
       <span class="mchint">초소형(시총 3억 달러 미만)은 거래가 얇아 등락률 의미가 작아요</span>
     </div>
   </div>
@@ -316,26 +324,26 @@
 
     <ul class="list" id="listUp">
 <li class="ghead"><b>🔥 미국 프리장 급등 20곳</b> 12/14 프리마켓 · 한국 19:35 기준 · TOP 20 전원 포함 (이스라엘 1곳 제외)<span>재료 확인(GNLN·FFAI·NXL·NACB·XPON) vs 호가만 있는 곳(ATYR·MDAI·ITP·IBIO·CNTB·UFG·HVT.A)</span></li>
-<li class="row" role="button" tabindex="0" data-i="0" data-key="GNLN" data-s="그린레인 홀딩스 GNLN 베이퍼·디지털자산(Berachain) 🇺🇸 미국 초소형" aria-label="그린레인 홀딩스 +52.17% 상세 보기"><span class="num">1</span><div class="nm"><b>그린레인 홀딩스</b><span>GNLN · 🇺🇸 베이퍼·디지털자산(Berachain)</span></div><span class="pct u">+52.17%</span><span class="sig">🟡</span></li>
-<li class="row" role="button" tabindex="0" data-i="1" data-key="FFAI" data-s="패러데이 퓨처 FFAI 전기차 → 로봇(Physical AI) 🇺🇸 미국 초소형" aria-label="패러데이 퓨처 +45.89% 상세 보기"><span class="num">2</span><div class="nm"><b>패러데이 퓨처</b><span>FFAI · 🇺🇸 전기차 → 로봇(Physical AI)</span></div><span class="pct u">+45.89%</span><span class="sig">🟡</span></li>
-<li class="row" role="button" tabindex="0" data-i="2" data-key="YSXT" data-s="YSX 테크 YSXT 中 자동차보험 부가서비스·IT 🇨🇳 중국 초소형" aria-label="YSX 테크 +38.18% 상세 보기"><span class="num">3</span><div class="nm"><b>YSX 테크</b><span>YSXT · 🇨🇳 中 자동차보험 부가서비스·IT</span></div><span class="pct u">+38.18%</span><span class="sig">🔴</span></li>
-<li class="row" role="button" tabindex="0" data-i="3" data-key="AKAN" data-s="아칸다 AKAN 대마(멕시코) + 광케이블 🇨🇦 캐나다 초소형" aria-label="아칸다 +35.86% 상세 보기"><span class="num">4</span><div class="nm"><b>아칸다</b><span>AKAN · 🇨🇦 대마(멕시코) + 광케이블</span></div><span class="pct u">+35.86%</span><span class="sig">🔴</span></li>
-<li class="row" role="button" tabindex="0" data-i="4" data-key="YMAT" data-s="제이스타 홀딩스 YMAT 카본파이버·자전거·드론 부품 🇹🇼 대만 초소형" aria-label="제이스타 홀딩스 +35.85% 상세 보기"><span class="num">5</span><div class="nm"><b>제이스타 홀딩스</b><span>YMAT · 🇹🇼 카본파이버·자전거·드론 부품</span></div><span class="pct u">+35.85%</span><span class="sig">🔴</span></li>
-<li class="row" role="button" tabindex="0" data-i="5" data-key="NXL" data-s="넥살린 테크놀로지 NXL 뇌자극 불면증 치료기 🇺🇸 미국 초소형" aria-label="넥살린 테크놀로지 +33.12% 상세 보기"><span class="num">6</span><div class="nm"><b>넥살린 테크놀로지</b><span>NXL · 🇺🇸 뇌자극 불면증 치료기</span></div><span class="pct u">+33.12%</span><span class="sig">🟡</span></li>
-<li class="row" role="button" tabindex="0" data-i="6" data-key="KAPA" data-s="카이로스 파마 KAPA 전립선·폐암 면역항암제 🇺🇸 미국 초소형" aria-label="카이로스 파마 +30.53% 상세 보기"><span class="num">7</span><div class="nm"><b>카이로스 파마</b><span>KAPA · 🇺🇸 전립선·폐암 면역항암제</span></div><span class="pct u">+30.53%</span><span class="sig">🔴</span></li>
-<li class="row" role="button" tabindex="0" data-i="7" data-key="NACB" data-s="내셔널 캐피탈 뱅코프 NACB 미국 지역은행(버지니아) 🇺🇸 미국" aria-label="내셔널 캐피탈 뱅코프 +25.76% 상세 보기"><span class="num">8</span><div class="nm"><b>내셔널 캐피탈 뱅코프</b><span>NACB · 🇺🇸 미국 지역은행(버지니아)</span></div><span class="pct u">+25.76%</span><span class="sig">🟢</span></li>
-<li class="row" role="button" tabindex="0" data-i="8" data-key="ATYR" data-s="에이타이어 파마 ATYR 폐 사르코이드증 신약 🇺🇸 미국 초소형" aria-label="에이타이어 파마 +22.57% 상세 보기"><span class="num">9</span><div class="nm"><b>에이타이어 파마</b><span>ATYR · 🇺🇸 폐 사르코이드증 신약</span></div><span class="pct u">+22.57%</span><span class="sig">🔴</span></li>
-<li class="row" role="button" tabindex="0" data-i="9" data-key="IZM" data-s="아이씨줌 IZM 中 전자부품 B2B 플랫폼 🇨🇳 중국 초소형" aria-label="아이씨줌 +19.41% 상세 보기"><span class="num">10</span><div class="nm"><b>아이씨줌</b><span>IZM · 🇨🇳 中 전자부품 B2B 플랫폼</span></div><span class="pct u">+19.41%</span><span class="sig">🔴</span></li>
-<li class="row" role="button" tabindex="0" data-i="10" data-key="XPON" data-s="엑스피언 에너지 XPON 루이지애나 가스 광구 + 배터리 🇺🇸 미국 초소형" aria-label="엑스피언 에너지 +19.33% 상세 보기"><span class="num">11</span><div class="nm"><b>엑스피언 에너지</b><span>XPON · 🇺🇸 루이지애나 가스 광구 + 배터리</span></div><span class="pct u">+19.33%</span><span class="sig">🟡</span></li>
-<li class="row" role="button" tabindex="0" data-i="11" data-key="TWG" data-s="탑 웰스 그룹 TWG 캐비아·와인 유통 🇭🇰 홍콩 초소형" aria-label="탑 웰스 그룹 +18.66% 상세 보기"><span class="num">12</span><div class="nm"><b>탑 웰스 그룹</b><span>TWG · 🇭🇰 캐비아·와인 유통</span></div><span class="pct u">+18.66%</span><span class="sig">🔴</span></li>
-<li class="row" role="button" tabindex="0" data-i="12" data-key="AUID" data-s="오스아이디 AUID 얼굴인식 신원인증 🇺🇸 미국 초소형" aria-label="오스아이디 +16.76% 상세 보기"><span class="num">13</span><div class="nm"><b>오스아이디</b><span>AUID · 🇺🇸 얼굴인식 신원인증</span></div><span class="pct u">+16.76%</span><span class="sig">🔴</span></li>
-<li class="row" role="button" tabindex="0" data-i="13" data-key="HVT.A" data-s="해버티 퍼니처(A주) HVT.A 미국 가구 소매 🇺🇸 미국" aria-label="해버티 퍼니처(A주) +15.60% 상세 보기"><span class="num">14</span><div class="nm"><b>해버티 퍼니처(A주)</b><span>HVT.A · 🇺🇸 미국 가구 소매</span></div><span class="pct u">+15.60%</span><span class="sig">🔴</span></li>
-<li class="row" role="button" tabindex="0" data-i="14" data-key="MDAI" data-s="스펙트럴 AI MDAI 화상 판독 AI 의료기기 🇺🇸 미국 초소형" aria-label="스펙트럴 AI +14.93% 상세 보기"><span class="num">15</span><div class="nm"><b>스펙트럴 AI</b><span>MDAI · 🇺🇸 화상 판독 AI 의료기기</span></div><span class="pct u">+14.93%</span><span class="sig">🔴</span></li>
-<li class="row" role="button" tabindex="0" data-i="15" data-key="ATHR" data-s="에이더 홀딩스 ATHR 투자분석 플랫폼·AI 데이터센터 🇺🇸 미국 초소형" aria-label="에이더 홀딩스 +13.76% 상세 보기"><span class="num">16</span><div class="nm"><b>에이더 홀딩스</b><span>ATHR · 🇺🇸 투자분석 플랫폼·AI 데이터센터</span></div><span class="pct u">+13.76%</span><span class="sig">🔴</span></li>
-<li class="row" role="button" tabindex="0" data-i="16" data-key="ITP" data-s="아이티 테크 패키징 ITP 中 포장지·화장지 🇨🇳 중국 초소형" aria-label="아이티 테크 패키징 +13.76% 상세 보기"><span class="num">17</span><div class="nm"><b>아이티 테크 패키징</b><span>ITP · 🇨🇳 中 포장지·화장지</span></div><span class="pct u">+13.76%</span><span class="sig">🔴</span></li>
-<li class="row" role="button" tabindex="0" data-i="17" data-key="IBIO" data-s="아이바이오 IBIO AI 항체(비만·심장대사) 🇺🇸 미국 초소형" aria-label="아이바이오 +13.65% 상세 보기"><span class="num">18</span><div class="nm"><b>아이바이오</b><span>IBIO · 🇺🇸 AI 항체(비만·심장대사)</span></div><span class="pct u">+13.65%</span><span class="sig">🔴</span></li>
-<li class="row" role="button" tabindex="0" data-i="18" data-key="CNTB" data-s="커넥트 바이오파마 CNTB 천식·COPD 항체 신약 🇺🇸 미국 초소형" aria-label="커넥트 바이오파마 +13.41% 상세 보기"><span class="num">19</span><div class="nm"><b>커넥트 바이오파마</b><span>CNTB · 🇺🇸 천식·COPD 항체 신약</span></div><span class="pct u">+13.41%</span><span class="sig">🔴</span></li>
-<li class="row" role="button" tabindex="0" data-i="19" data-key="UFG" data-s="유니퓨얼스 UFG 선박용 연료 중개(싱가포르) 🇸🇬 싱가포르 초소형" aria-label="유니퓨얼스 +13.37% 상세 보기"><span class="num">20</span><div class="nm"><b>유니퓨얼스</b><span>UFG · 🇸🇬 선박용 연료 중개(싱가포르)</span></div><span class="pct u">+13.37%</span><span class="sig">🔴</span></li></ul>
+<li class="row" role="button" tabindex="0" data-i="0" data-key="GNLN" data-mc="1" data-s="그린레인 홀딩스 GNLN 베이퍼·디지털자산(Berachain) 🇺🇸 미국 초소형" aria-label="그린레인 홀딩스 +52.17% 상세 보기"><span class="num">1</span><div class="nm"><b>그린레인 홀딩스</b><span>GNLN · 🇺🇸 베이퍼·디지털자산(Berachain)</span></div><span class="pct u">+52.17%</span><span class="sig">🟡</span></li>
+<li class="row" role="button" tabindex="0" data-i="1" data-key="FFAI" data-mc="1" data-s="패러데이 퓨처 FFAI 전기차 → 로봇(Physical AI) 🇺🇸 미국 초소형" aria-label="패러데이 퓨처 +45.89% 상세 보기"><span class="num">2</span><div class="nm"><b>패러데이 퓨처</b><span>FFAI · 🇺🇸 전기차 → 로봇(Physical AI)</span></div><span class="pct u">+45.89%</span><span class="sig">🟡</span></li>
+<li class="row" role="button" tabindex="0" data-i="2" data-key="YSXT" data-mc="1" data-s="YSX 테크 YSXT 中 자동차보험 부가서비스·IT 🇨🇳 중국 초소형" aria-label="YSX 테크 +38.18% 상세 보기"><span class="num">3</span><div class="nm"><b>YSX 테크</b><span>YSXT · 🇨🇳 中 자동차보험 부가서비스·IT</span></div><span class="pct u">+38.18%</span><span class="sig">🔴</span></li>
+<li class="row" role="button" tabindex="0" data-i="3" data-key="AKAN" data-mc="1" data-s="아칸다 AKAN 대마(멕시코) + 광케이블 🇨🇦 캐나다 초소형" aria-label="아칸다 +35.86% 상세 보기"><span class="num">4</span><div class="nm"><b>아칸다</b><span>AKAN · 🇨🇦 대마(멕시코) + 광케이블</span></div><span class="pct u">+35.86%</span><span class="sig">🔴</span></li>
+<li class="row" role="button" tabindex="0" data-i="4" data-key="YMAT" data-mc="1" data-s="제이스타 홀딩스 YMAT 카본파이버·자전거·드론 부품 🇹🇼 대만 초소형" aria-label="제이스타 홀딩스 +35.85% 상세 보기"><span class="num">5</span><div class="nm"><b>제이스타 홀딩스</b><span>YMAT · 🇹🇼 카본파이버·자전거·드론 부품</span></div><span class="pct u">+35.85%</span><span class="sig">🔴</span></li>
+<li class="row" role="button" tabindex="0" data-i="5" data-key="NXL" data-mc="1" data-s="넥살린 테크놀로지 NXL 뇌자극 불면증 치료기 🇺🇸 미국 초소형" aria-label="넥살린 테크놀로지 +33.12% 상세 보기"><span class="num">6</span><div class="nm"><b>넥살린 테크놀로지</b><span>NXL · 🇺🇸 뇌자극 불면증 치료기</span></div><span class="pct u">+33.12%</span><span class="sig">🟡</span></li>
+<li class="row" role="button" tabindex="0" data-i="6" data-key="KAPA" data-mc="1" data-s="카이로스 파마 KAPA 전립선·폐암 면역항암제 🇺🇸 미국 초소형" aria-label="카이로스 파마 +30.53% 상세 보기"><span class="num">7</span><div class="nm"><b>카이로스 파마</b><span>KAPA · 🇺🇸 전립선·폐암 면역항암제</span></div><span class="pct u">+30.53%</span><span class="sig">🔴</span></li>
+<li class="row" role="button" tabindex="0" data-i="7" data-key="NACB" data-mc="0" data-s="내셔널 캐피탈 뱅코프 NACB 미국 지역은행(버지니아) 🇺🇸 미국" aria-label="내셔널 캐피탈 뱅코프 +25.76% 상세 보기"><span class="num">8</span><div class="nm"><b>내셔널 캐피탈 뱅코프</b><span>NACB · 🇺🇸 미국 지역은행(버지니아)</span></div><span class="pct u">+25.76%</span><span class="sig">🟢</span></li>
+<li class="row" role="button" tabindex="0" data-i="8" data-key="ATYR" data-mc="1" data-s="에이타이어 파마 ATYR 폐 사르코이드증 신약 🇺🇸 미국 초소형" aria-label="에이타이어 파마 +22.57% 상세 보기"><span class="num">9</span><div class="nm"><b>에이타이어 파마</b><span>ATYR · 🇺🇸 폐 사르코이드증 신약</span></div><span class="pct u">+22.57%</span><span class="sig">🔴</span></li>
+<li class="row" role="button" tabindex="0" data-i="9" data-key="IZM" data-mc="1" data-s="아이씨줌 IZM 中 전자부품 B2B 플랫폼 🇨🇳 중국 초소형" aria-label="아이씨줌 +19.41% 상세 보기"><span class="num">10</span><div class="nm"><b>아이씨줌</b><span>IZM · 🇨🇳 中 전자부품 B2B 플랫폼</span></div><span class="pct u">+19.41%</span><span class="sig">🔴</span></li>
+<li class="row" role="button" tabindex="0" data-i="10" data-key="XPON" data-mc="1" data-s="엑스피언 에너지 XPON 루이지애나 가스 광구 + 배터리 🇺🇸 미국 초소형" aria-label="엑스피언 에너지 +19.33% 상세 보기"><span class="num">11</span><div class="nm"><b>엑스피언 에너지</b><span>XPON · 🇺🇸 루이지애나 가스 광구 + 배터리</span></div><span class="pct u">+19.33%</span><span class="sig">🟡</span></li>
+<li class="row" role="button" tabindex="0" data-i="11" data-key="TWG" data-mc="1" data-s="탑 웰스 그룹 TWG 캐비아·와인 유통 🇭🇰 홍콩 초소형" aria-label="탑 웰스 그룹 +18.66% 상세 보기"><span class="num">12</span><div class="nm"><b>탑 웰스 그룹</b><span>TWG · 🇭🇰 캐비아·와인 유통</span></div><span class="pct u">+18.66%</span><span class="sig">🔴</span></li>
+<li class="row" role="button" tabindex="0" data-i="12" data-key="AUID" data-mc="1" data-s="오스아이디 AUID 얼굴인식 신원인증 🇺🇸 미국 초소형" aria-label="오스아이디 +16.76% 상세 보기"><span class="num">13</span><div class="nm"><b>오스아이디</b><span>AUID · 🇺🇸 얼굴인식 신원인증</span></div><span class="pct u">+16.76%</span><span class="sig">🔴</span></li>
+<li class="row" role="button" tabindex="0" data-i="13" data-key="HVT.A" data-mc="0" data-s="해버티 퍼니처(A주) HVT.A 미국 가구 소매 🇺🇸 미국" aria-label="해버티 퍼니처(A주) +15.60% 상세 보기"><span class="num">14</span><div class="nm"><b>해버티 퍼니처(A주)</b><span>HVT.A · 🇺🇸 미국 가구 소매</span></div><span class="pct u">+15.60%</span><span class="sig">🔴</span></li>
+<li class="row" role="button" tabindex="0" data-i="14" data-key="MDAI" data-mc="1" data-s="스펙트럴 AI MDAI 화상 판독 AI 의료기기 🇺🇸 미국 초소형" aria-label="스펙트럴 AI +14.93% 상세 보기"><span class="num">15</span><div class="nm"><b>스펙트럴 AI</b><span>MDAI · 🇺🇸 화상 판독 AI 의료기기</span></div><span class="pct u">+14.93%</span><span class="sig">🔴</span></li>
+<li class="row" role="button" tabindex="0" data-i="15" data-key="ATHR" data-mc="1" data-s="에이더 홀딩스 ATHR 투자분석 플랫폼·AI 데이터센터 🇺🇸 미국 초소형" aria-label="에이더 홀딩스 +13.76% 상세 보기"><span class="num">16</span><div class="nm"><b>에이더 홀딩스</b><span>ATHR · 🇺🇸 투자분석 플랫폼·AI 데이터센터</span></div><span class="pct u">+13.76%</span><span class="sig">🔴</span></li>
+<li class="row" role="button" tabindex="0" data-i="16" data-key="ITP" data-mc="1" data-s="아이티 테크 패키징 ITP 中 포장지·화장지 🇨🇳 중국 초소형" aria-label="아이티 테크 패키징 +13.76% 상세 보기"><span class="num">17</span><div class="nm"><b>아이티 테크 패키징</b><span>ITP · 🇨🇳 中 포장지·화장지</span></div><span class="pct u">+13.76%</span><span class="sig">🔴</span></li>
+<li class="row" role="button" tabindex="0" data-i="17" data-key="IBIO" data-mc="1" data-s="아이바이오 IBIO AI 항체(비만·심장대사) 🇺🇸 미국 초소형" aria-label="아이바이오 +13.65% 상세 보기"><span class="num">18</span><div class="nm"><b>아이바이오</b><span>IBIO · 🇺🇸 AI 항체(비만·심장대사)</span></div><span class="pct u">+13.65%</span><span class="sig">🔴</span></li>
+<li class="row" role="button" tabindex="0" data-i="18" data-key="CNTB" data-mc="1" data-s="커넥트 바이오파마 CNTB 천식·COPD 항체 신약 🇺🇸 미국 초소형" aria-label="커넥트 바이오파마 +13.41% 상세 보기"><span class="num">19</span><div class="nm"><b>커넥트 바이오파마</b><span>CNTB · 🇺🇸 천식·COPD 항체 신약</span></div><span class="pct u">+13.41%</span><span class="sig">🔴</span></li>
+<li class="row" role="button" tabindex="0" data-i="19" data-key="UFG" data-mc="1" data-s="유니퓨얼스 UFG 선박용 연료 중개(싱가포르) 🇸🇬 싱가포르 초소형" aria-label="유니퓨얼스 +13.37% 상세 보기"><span class="num">20</span><div class="nm"><b>유니퓨얼스</b><span>UFG · 🇸🇬 선박용 연료 중개(싱가포르)</span></div><span class="pct u">+13.37%</span><span class="sig">🔴</span></li></ul>
 
 <ul class="list" id="listKr" hidden>
 <li class="ghead"><b>🇰🇷 서학개미 인기·거래상위 16곳</b> 토스증권 해외 실시간 거래대금 순위(한국 12/14 19:37) 기준<span>1위 SOXL(-1.6%) · 5위 엔비디아(-0.2%) · 7위 마이크론(-0.2%) · 12위 오라클(+1.8%, 오늘 밤 실적)</span></li>
@@ -1357,7 +1365,7 @@
   var gheads = $$('#listUp .ghead');
   var cards = { up: $$('#cards .card'), kr: $$('#krcards .card') };
   var modal = $('#modal'), sheet = $('#sheet'), mbody = $('#mbody'), mpos = $('#mpos');
-  var state = { tab: 'up', q: '' };
+  var state = { tab: 'up', q: '', mc: false };
   var cur = [], ci = 0, pushed = false;
 
   function keyOf(row){
@@ -1370,6 +1378,7 @@
     var q = state.q, n = 0;
     rows[k].forEach(function(r){
       var ok = !q || matchText(r.getAttribute('data-s'), q);
+      if(ok && state.mc && k === 'up') ok = r.getAttribute('data-mc') === '1';
       r.hidden = !ok;
       if(ok) n++;
     });
@@ -1512,6 +1521,14 @@
     }
     var jump = t.closest('.jump');
     if(jump){ setTab(jump.getAttribute('data-tab')); return; }
+    if(t.closest('#mcOnly')){
+      state.mc = !state.mc;
+      var mb = document.getElementById('mcOnly');
+      mb.setAttribute('aria-pressed', state.mc ? 'true' : 'false');
+      mb.classList.toggle('on', state.mc);
+      apply();
+      return;
+    }
     if(t.closest('.gf')){ input.value = '초소형'; state.q = '초소형'; apply(); input.focus(); return; }
     var tab = t.closest('.tab');
     if(tab){ setTab(tab.getAttribute('data-tab')); return; }
