@@ -361,6 +361,12 @@
   .nrowline .nmuted{font-size:10.5px;color:var(--tx3);font-weight:700}
   .nrowline .nchg{margin-left:auto;font-size:14px;font-weight:900;white-space:nowrap}
   .warnhot{margin-top:8px;padding:7px 9px;border-radius:10px;background:#fdeceb;color:#a12a1f;font-size:11.5px;font-weight:800;line-height:1.45}
+  .vwline{margin-top:7px;padding:7px 9px;border-radius:10px;background:#eef7f1;color:#17603f;font-size:11.5px;font-weight:800;line-height:1.45}
+  .vwline.rich{background:#fff4e5;color:#8a4500}
+  .sig.vwsig{background:#eaf6ee;color:#17603f}
+  .sig.warn{background:#fdeceb;color:#a12a1f}
+  .sig.ccb{background:#eceef2;color:#5b6472;font-weight:800}
+  .flagico{font-style:normal;margin-right:3px}
   .afguide{margin:8px 14px 0;padding:8px 10px;border-radius:12px;background:#fff1dd;color:#7a4b00;font-size:11.5px;font-weight:700;line-height:1.45}
 </style>
 </head>
@@ -417,10 +423,18 @@
 
     <section id="tab-news" hidden>
       <div id="nfHead" class="nfhead"><div class="nfmeta">오늘의 호재를 불러오는 중…</div></div>
+      <div class="filters">
+        <div class="chips" id="nfChips">
+          <button class="chip on" data-nff="all">전체</button>
+          <button class="chip" data-nff="us">🇺🇸 미국만</button>
+          <button class="chip" data-nff="nocn">🇨🇳 중국 제외</button>
+          <button class="chip" data-nff="noil">🇮🇱 이스라엘 제외</button>
+        </div>
+      </div>
       <div id="nfCopy"></div>
       <div id="nfKings"></div>
       <div id="nfRest"></div>
-      <p class="foot">뉴스 제목은 CNBC·GlobeNewswire 공개 피드를 번역한 것이고, 점수·AI 해석은 제목 키워드와 시세 지표를 규칙으로 계산한 참고값이에요. 투자 권유가 아니에요. 뉴스가 없는 종목은 '뉴스 없음'으로 표시돼요.</p>
+      <p class="foot">뉴스 제목은 CNBC·GlobeNewswire 공개 피드를 번역한 것이고, 점수·AI 해석은 제목 키워드와 시세 지표를 규칙으로 계산한 참고값이에요. 투자 권유가 아니에요. 뉴스가 없는 종목은 '뉴스 없음'으로 표시돼요.<br>🧺 세력 추정 평단은 그 종목 당일 거래량 가중 평균가(VWAP)로 짐작한 값이며 정확한 매집 평단이 아니에요. 현재가가 추정 평단의 3배 이상이면 '⚠ 차익 여유 큼' 배지를 붙여요.</p>
     </section>
 
     <section id="tab-after" hidden>
@@ -433,9 +447,15 @@
           <button class="chip on" data-afsort="pct">등락률순</button>
           <button class="chip" data-afsort="val">거래대금순</button>
         </div>
+        <div class="chips" id="afCChips">
+          <button class="chip on" data-afcf="all">전체</button>
+          <button class="chip" data-afcf="us">🇺🇸 미국만</button>
+          <button class="chip" data-afcf="nocn">🇨🇳 중국 제외</button>
+          <button class="chip" data-afcf="noil">🇮🇱 이스라엘 제외</button>
+        </div>
       </div>
       <div id="afList" class="cards"></div>
-      <p class="foot">미국 애프터장(정규장 종료 16:00~20:00 ET, 한국 시간 동절기 06:00~10:00)의 저가주($0.30~$10, 나스닥·뉴욕·아멕스) 등락 기준이에요. 트레이딩뷰 무료 데이터라 약 15분 늦을 수 있고, 투자 권유가 아니에요.</p>
+      <p class="foot">미국 애프터장(정규장 종료 16:00~20:00 ET, 한국 시간 동절기 06:00~10:00)의 저가주($0.30~$10, 나스닥·뉴욕·아멕스) 등락 기준이에요. 트레이딩뷰 무료 데이터라 약 15분 늦을 수 있고, 투자 권유가 아니에요.<br>🧺 세력 추정 평단은 애프터장 거래가 얇아서 정규장 거래량 가중 평균가(VWAP)로 짐작한 값이며, 정확한 매집 평단이 아니에요. 현재가가 추정 평단의 3배 이상이면 '⚠ 차익 여유 큼' 배지를 붙여요.</p>
     </section>
 
     <section id="tab-cand" hidden>
@@ -504,7 +524,7 @@
       <div class="guide">
         <details open>
           <summary><span class="ico">👑</span>오늘의 호재·애프터장은 뭐예요?<span class="chev">▾</span></summary>
-          <div class="body"><b>🔥 오늘의 호재</b>는 지금 급등하는 저가주들의 최근 뉴스 제목을 모아 호재 유형(FDA 승인·임상 결과·계약·실적·정부 지원·AI 테마 등 높음, 유상증자·감자·상장 경고·소송 등은 악재로 음수)과 신선도, 등락률, 거래대금, 거래량 급증, 기사 수를 더해 0~100점으로 매긴 화면이에요. 점수가 높은 3종목을 <b>👑 오늘의 대장주 유력</b>으로 보여줘요. 뉴스가 없는 종목은 점수를 낮게 깎고 '뉴스 없음'으로 표시해요.<br><br><b>🌙 애프터장</b>은 정규장이 끝난 뒤(한국 시간 동절기 06:00~10:00)에 오른 저가주를 애프터 등락률·애프터 거래대금·정규장 대비 거래량 비율로 점수화해서 1~4순위 대장 후보로 보여줘요. 결과는 저장돼서 나중에 열어도 마지막 애프터장을 다시 볼 수 있어요.<br><br>뉴스 제목은 CNBC·GlobeNewswire 공개 검색 피드를 번역한 것이라 작은 종목은 기사가 아예 없을 수 있고, 종목과 무관한 기사가 섞일 수도 있어요. 점수·해석은 모두 참고용이고 <b>투자 권유가 아니에요</b>.</div>
+          <div class="body"><b>🔥 오늘의 호재</b>는 지금 급등하는 저가주들의 최근 뉴스 제목을 모아 호재 유형(FDA 승인·임상 결과·계약·실적·정부 지원·AI 테마 등 높음, 유상증자·감자·상장 경고·소송 등은 악재로 음수)과 신선도, 등락률, 거래대금, 거래량 급증, 기사 수를 더해 0~100점으로 매긴 화면이에요. 점수가 높은 3종목을 <b>👑 오늘의 대장주 유력</b>으로 보여줘요. 뉴스가 없는 종목은 점수를 낮게 깎고 '뉴스 없음'으로 표시해요.<br><br><b>🌙 애프터장</b>은 정규장이 끝난 뒤(한국 시간 동절기 06:00~10:00)에 오른 저가주를 애프터 등락률·애프터 거래대금·정규장 대비 거래량 비율로 점수화해서 1~4순위 대장 후보로 보여줘요. 결과는 저장돼서 나중에 열어도 마지막 애프터장을 다시 볼 수 있어요.<br><br>뉴스 제목은 CNBC·GlobeNewswire 공개 검색 피드를 번역한 것이라 작은 종목은 기사가 아예 없을 수 있고, 종목과 무관한 기사가 섞일 수도 있어요. 점수·해석은 모두 참고용이고 <b>투자 권유가 아니에요</b>.<br><br>🧺 <b>세력 추정 평단</b>은 그 종목의 당일 거래량 가중 평균가(VWAP)로 짐작한 값이에요. 실제 세력의 매수 평단이 아닌 <b>정확한 값이 아닌 짐작</b>이지만, 지금 가격이 이 값보다 몇 배 위인지 보면 차익 실현 여유를 가늠하는 참고가 돼요. 현재가가 추정 평단의 3배 이상이면 <b>⚠ 차익 여유 큼</b> 배지가 붙어요. 애프터장 탭에서는 애프터 거래가 얇아서 정규장 VWAP를 기준으로 계산해요.</div>
         </details>
         <details>
           <summary><span class="ico">🧺</span>매집 신호가 뭐예요?<span class="chev">▾</span></summary>
@@ -1187,6 +1207,18 @@ function cardHtml(c,rank){
     +'</article>';
 }
 function countryTxt(cn){ const x=COUNTRY[cn]; return x? x[0]+' '+x[1] : (cn? '🌐 '+cn : ''); }
+function flagOf(cn){ const x=COUNTRY[cn]; return x? x[0] : '🌐'; }
+function countryPass(cn,filt){
+  if(filt==='us') return cn==='United States';
+  if(filt==='nocn') return cn!=='China'&&cn!=='Hong Kong';
+  if(filt==='noil') return cn!=='Israel';
+  return true;
+}
+function countryBadgeHtml(cn){
+  if(!cn||cn==='United States') return '';
+  const x=COUNTRY[cn]; const lb=x?(x[0]+' '+x[1]):('🌐 '+cn);
+  return '<span class="sig ccb" title="미국 기업이 아니에요">비미국 · '+esc(lb)+'</span>';
+}
 function renderCands(){
   const wrap=$('#candList'); const all=filteredCands();
   if(!all.length){ wrap.innerHTML='<div class="empty">'+(st.cands.length?'조건에 맞는 종목이 없어요. 필터를 바꿔 보세요.':'지금은 눈에 띄는 저가주 후보가 없어요. 30초마다 다시 찾아볼게요.')+'</div>'; $('#moreBtn').hidden=true; return; }
@@ -1698,6 +1730,29 @@ function companyLine(r){
   return parts.join(' · ');
 }
 function ageTxt(h){ if(h<1) return '방금'; if(h<24) return Math.round(h)+'시간 전'; return Math.round(h/24)+'일 전'; }
+/* 세력 추정 평단 = 당일 거래량 가중 평균가(VWAP)로 짐작한 값 (정확한 값 아님) */
+function vwInfo(px,vw){
+  if(vw==null||!isFinite(vw)||vw<=0||px==null||!isFinite(px)) return null;
+  const ratio=px/vw;
+  const txt=usd(vw)+(st.krw?' (약 '+won(vw)+')':'');
+  const rel=ratio>=1?('현재가의 '+ratio.toFixed(1)+'배'):('현재가가 평단 아래('+ratio.toFixed(1)+'배)');
+  return {vw:vw,ratio:ratio,txt:txt,rel:rel,rich:ratio>=3};
+}
+function vwTip(after){ return '정확한 값이 아니고 '+(after?'정규장 ':'')+'거래량 분포(VWAP)로 짐작한 값이에요'; }
+function vwLineHtml(px,vw,after){
+  const v=vwInfo(px,vw); const tip=vwTip(after);
+  if(!v) return '<div class="vwline" title="'+esc(tip)+'">🧺 세력 추정 평단'+(after?'(정규장 VWAP)':'')+': 거래량 분포 자료가 없어 계산하지 못했어요</div>';
+  return '<div class="vwline'+(v.rich?' rich':'')+'" title="'+esc(tip)+'">🧺 세력 추정 평단'+(after?'(정규장 VWAP)':'')+' '+v.txt+' · '+v.rel+' <small style="font-weight:700;opacity:.75">(정확한 값 아닌 짐작)</small></div>';
+}
+function vwBadgeHtml(px,vw,after){
+  const v=vwInfo(px,vw); if(!v) return '';
+  return '<span class="sig vwsig" title="'+esc(vwTip(after))+'">🧺 추정 평단 '+usd(v.vw)+' · '+v.ratio.toFixed(1)+'배</span>'
+    +(v.rich?'<span class="sig warn" title="'+esc(vwTip(after))+'">⚠ 차익 여유 큼</span>':'');
+}
+function vwCopyLine(px,vw,after){
+  const v=vwInfo(px,vw); if(!v) return '';
+  return '   🧺 세력 추정 평단'+(after?'(정규장 VWAP)':'')+' '+usd(v.vw)+(st.krw?' (약 '+won(v.vw)+')':'')+' · '+v.rel+'\n';
+}
 
 /* ── 뉴스 호재 유형 분류 ── */
 const NEWS_CATS=[
@@ -1744,7 +1799,7 @@ function classifyTitle(title){
 }
 
 /* ── 뉴스 수집·캐시 ── */
-const NF={rows:[], rowsMap:{}, syms:[], meta:{}, ranks:{}, news:{}, at:0, start:0, done:0, busy:false, ready:false, err:null};
+const NF={rows:[], rowsMap:{}, syms:[], meta:{}, ranks:{}, news:{}, at:0, start:0, done:0, busy:false, ready:false, err:null, filt:'all'};
 let nfRenderT=null;
 function scheduleNfRender(){ if(nfRenderT) return; nfRenderT=setTimeout(function(){ nfRenderT=null; if(st.tab==='news') renderNewsTab(); },160); }
 let nfLastReq=0, nfChain=Promise.resolve();
@@ -1855,7 +1910,7 @@ function buildNewsPool(){
     let heat=Math.min(pct,250)+Math.min(rel,30)*2+Math.log(Math.max(turnover,1))/Math.LN10*4;
     if(st.rankG.indexOf(sym)>=0) heat+=15;
     if(st.rankV.indexOf(sym)>=0) heat+=10;
-    rows.push({sym:sym,name:name,desc:tv.description||'',country:tv.country||'',sector:tv.sector||'',ex:tv.ex||'',mcap:num(tv.market_cap_basic),px:px,pct:pct,vol:vol,avg:avg,rel:rel,turnover:turnover,heat:heat});
+    rows.push({sym:sym,name:name,desc:tv.description||'',country:tv.country||'',sector:tv.sector||'',ex:tv.ex||'',mcap:num(tv.market_cap_basic),px:px,pct:pct,vol:vol,avg:avg,rel:rel,turnover:turnover,heat:heat,vwap:num(tv.VWAP)});
   }
   rows.sort(function(a,b){ return b.heat-a.heat; });
   return rows;
@@ -1864,7 +1919,8 @@ function currentNewsRows(){
   const out=[];
   for(const sym of NF.syms){
     const b=NF.rowsMap[sym]; if(!b) continue;
-    const r={sym:sym,name:b.name,desc:b.desc,country:b.country,sector:b.sector,ex:b.ex,mcap:b.mcap,px:b.px,pct:b.pct,vol:b.vol,avg:b.avg,rel:b.rel,turnover:b.turnover};
+    const r={sym:sym,name:b.name,desc:b.desc,country:b.country,sector:b.sector,ex:b.ex,mcap:b.mcap,px:b.px,pct:b.pct,vol:b.vol,avg:b.avg,rel:b.rel,turnover:b.turnover,vwap:b.vwap};
+    const tvNow=st.tvRows.get(sym); if(tvNow&&num(tvNow.VWAP)!=null) r.vwap=num(tvNow.VWAP);
     const q=st.quotes[sym]; const live=q?liveOf(q,st.sess):null;
     if(live&&live.px!=null&&live.pct!=null){ r.px=live.px; r.pct=live.pct; if(live.vol!=null&&live.vol>0){ r.vol=live.vol; r.turnover=live.vol*live.px; if(r.avg) r.rel=live.vol/r.avg; } }
     out.push(r);
@@ -1978,10 +2034,11 @@ function nfKingCard(r,e,rank){
   const ai=newsAiLines(r,e).map(function(x){ return '<div class="ailine"><span class="aii">'+x.i+'</span><p>'+esc(x.t)+'</p></div>'; }).join('');
   const hot=e.over<0?'<div class="warnhot">⚠️ 과열 경고: 이미 '+pctTxt(r.pct)+' 올랐어요. 지금 쫓아가면 되돌림 위험이 커요.</div>':'';
   return '<article class="card kcard '+(rank===1?'first':(rank===2?'second':(rank===3?'third':'')))+'" data-sym="'+esc(r.sym)+'">'
-    +'<div class="crow"><span class="krank">'+rank+'순위</span><div class="nm"><b>'+esc(koOf(r.sym,r.name))+' <em class="tk">'+esc(r.sym)+'</em></b><span>'+esc(countryTxt(r.country))+' · 거래대금 '+moneyTxt(r.turnover)+(st.krw?' ('+wonBig(r.turnover)+')':'')+'</span></div>'
+    +'<div class="crow"><span class="krank">'+rank+'순위</span><div class="nm"><b><span class="flagico">'+flagOf(r.country)+'</span><em class="tk">'+esc(r.sym)+'</em> '+esc(koOf(r.sym,r.name))+'</b><span>'+esc(countryTxt(r.country))+' · 거래대금 '+moneyTxt(r.turnover)+(st.krw?' ('+wonBig(r.turnover)+')':'')+'</span></div>'
     +'<div class="scorebox"><div class="sbar"><i style="width:'+e.score+'%"></i></div><em>'+e.score+'</em></div></div>'
-    +'<div class="kbadges"><span class="kingbadge">👑 유력 대장주</span>'+evs+'</div>'
+    +'<div class="kbadges"><span class="kingbadge">👑 유력 대장주</span>'+countryBadgeHtml(r.country)+evs+vwBadgeHtml(r.px,r.vwap,false)+'</div>'
     +'<div class="priceRow"><div class="priceBig">'+usd(r.px)+'</div><div class="priceSub"><span class="won">'+won(r.px)+'</span></div><div class="chgBig '+(up?'u':'d')+'">'+pctTxt(r.pct)+'</div></div>'
+    +vwLineHtml(r.px,r.vwap,false)
     +'<div class="kco"><b>무슨 회사:</b> '+esc(r.desc||r.name)+' — '+esc(companyLine(r))+'</div>'
     +'<div class="kwhy">👑 대장 이유: '+esc(newsWhy(r,e))+'</div>'
     +hot
@@ -1999,24 +2056,27 @@ function nfRowCard(r,e,rank){
   if(e.loading) badges.push('<span class="sig blue">뉴스 확인 중…</span>');
   if(e.hasNews&&e.fresh>0) badges.push('<span class="sig blue">기사 '+ageTxt(e.ageH)+'</span>');
   if(e.over<0) badges.push('<span class="sig hot">⚠️ 과열</span>');
+  const ccb=countryBadgeHtml(r.country); if(ccb) badges.push(ccb);
+  const vwb=vwBadgeHtml(r.px,r.vwap,false);
   const sc=e.score!=null?e.score:'–';
   return '<article class="card nrow" data-sym="'+esc(r.sym)+'">'
-    +'<div class="crow"><span class="rank">'+rank+'</span><div class="nm"><b>'+esc(koOf(r.sym,r.name))+' <em class="tk">'+esc(r.sym)+'</em></b><span>'+esc(countryTxt(r.country))+' · 거래대금 '+moneyTxt(r.turnover)+' ('+eokWon(r.turnover)+') · 거래량 '+multTxt(r.rel)+'</span></div>'
+    +'<div class="crow"><span class="rank">'+rank+'</span><div class="nm"><b><span class="flagico">'+flagOf(r.country)+'</span><em class="tk">'+esc(r.sym)+'</em> '+esc(koOf(r.sym,r.name))+'</b><span>'+esc(countryTxt(r.country))+' · 거래대금 '+moneyTxt(r.turnover)+' ('+eokWon(r.turnover)+') · 거래량 '+multTxt(r.rel)+'</span></div>'
     +'<div class="scorebox"><div class="sbar"><i style="width:'+Math.max(0,Math.min(100,e.rankScore||0))+'%"></i></div><em>'+sc+'</em></div></div>'
-    +'<div class="nrowline">'+badges.join('')+'<span class="nchg '+(up?'u':'d')+'">'+pctTxt(r.pct)+' <small style="font-size:11px;font-weight:800;color:var(--tx3)">'+usd(r.px)+'</small></span></div>'
+    +'<div class="nrowline">'+badges.join('')+vwb+'<span class="nchg '+(up?'u':'d')+'">'+pctTxt(r.pct)+' <small style="font-size:11px;font-weight:800;color:var(--tx3)">'+usd(r.px)+'</small></span></div>'
     +'</article>';
 }
 function nfCopyText(){
-  const rows=currentNewsRows();
+  const rows=currentNewsRows().filter(function(r){ return countryPass(r.country,NF.filt); });
   const evs=rows.map(function(r){ return {r:r,e:newsEval(r)}; }).filter(function(x){ return x.e.score!=null; }).sort(function(a,b){ return b.e.score-a.e.score||b.r.pct-a.r.pct; });
   const top=evs.slice(0,3); if(!top.length) return '';
   const now=Date.now();
   let s='📅 '+kstDayLabel(now)+' 대장주 후보 — 오늘의 호재 기준\n';
   top.forEach(function(x,i){
     const r=x.r;
-    s+=(i+1)+'순위 '+koOf(r.sym,r.name)+'('+r.sym+') '+wonLine(r.px)+' / '+pctDae(r.pct)+' / 거래대금 '+eokTxt(r.turnover)+' / 호재: '+newsWhy(r,x.e)+' (점수 '+x.e.score+')\n';
+    s+=(i+1)+'순위 '+flagOf(r.country)+' '+r.sym+' '+koOf(r.sym,r.name)+' '+wonLine(r.px)+' / '+pctDae(r.pct)+' / 거래대금 '+eokTxt(r.turnover)+' / 호재: '+newsWhy(r,x.e)+' (점수 '+x.e.score+')\n';
+    s+=vwCopyLine(r.px,r.vwap,false);
   });
-  s+='※ '+kstTimeLabel(now)+' 기준 · 이건 참고용 추천이 아니고 투자 권유 아님';
+  s+='※ '+kstTimeLabel(now)+' 기준 · 세력 추정 평단은 당일 거래량 가중평균가(VWAP)로 짐작한 값(정확한 값 아님) · 이건 참고용 추천이 아니고 투자 권유 아님';
   return s;
 }
 async function runNewsBatch(syms){
@@ -2058,7 +2118,7 @@ async function loadNewsTab(force){
 function renderNewsTab(){
   const head=$('#nfHead'); if(!head) return;
   if(!NF.busy&&st.tab==='news'&&st.tvRows.size&&st.quotes['SPY']&&(!NF.at||Date.now()-NF.at>600000)){ loadNewsTab(false); }
-  const rows=currentNewsRows(); const now=Date.now();
+  const rows=currentNewsRows().filter(function(r){ return countryPass(r.country,NF.filt); }); const now=Date.now();
   const sessTxt=st.sess==='pre'?'프리장':(st.sess==='reg'?'정규장':(st.sess==='after'?'애프터장':'휴장·마감'));
   const sessCls=(st.sess==='pre'||st.sess==='reg'||st.sess==='after')?'live':'end';
   const e=st.et||etParts(new Date(now));
@@ -2088,7 +2148,7 @@ function renderNewsTab(){
   const top3=done.slice(0,3);
   let kh='<div class="hsec"><span class="hico">👑</span><b>오늘의 대장주 유력</b><span class="hsub">뉴스·급등·거래대금 점수순</span></div>';
   if(top3.length) kh+=top3.map(function(x,i){ return nfKingCard(x.r,x.e,i+1); }).join('');
-  else kh+='<div class="empty">지금은 뚜렷한 호재가 잡힌 급등주가 없어요. 아래 목록을 확인해 보세요.</div>';
+  else kh+='<div class="empty">'+(NF.filt!=='all'?'이 국가 필터에 맞는 종목이 없어요. 위 칩에서 전체를 눌러 보세요.':'지금은 뚜렷한 호재가 잡힌 급등주가 없어요. 아래 목록을 확인해 보세요.')+'</div>';
   kingsEl.innerHTML=kh;
   koWarm(top3.map(function(x){ return {sym:x.r.sym,name:x.r.name}; }));
 
@@ -2102,7 +2162,7 @@ function renderNewsTab(){
 }
 
 /* ══════════ 🌙 애프터장 ══════════ */
-const AF={rows:[], at:0, busy:false, sort:'pct', fromCache:false, label:'', info:null, err:null, cacheTs:0};
+const AF={rows:[], at:0, busy:false, sort:'pct', fromCache:false, label:'', info:null, err:null, cacheTs:0, filt:'all'};
 const AF_LS='surge.after.v1';
 function loadAfterCache(){ try{ const o=JSON.parse(localStorage.getItem(AF_LS)||'null'); if(o&&o.rows&&o.rows.length) return o; }catch(e){} return null; }
 function saveAfterCache(info,rows){
@@ -2127,7 +2187,7 @@ function parseAfterResponse(list){
       const name=cnbcName(st.quotes[sym],sym)||o.description||sym;
       const row={sym:sym,name:name,desc:o.description||'',country:o.country||'',sector:o.sector||'',ex:o.ex||o.exchange||'',mcap:num(o.market_cap_basic),
         afterPx:px,afterPct:pmchg,afterVol:pmvol,afterVal:pmvol*px,close:close,chg:chg,vol:vol,avg:num(o.average_volume_10d_calc)||0,
-        ratio:vol>0?(pmvol/vol*100):null,tv:o};
+        ratio:vol>0?(pmvol/vol*100):null,vwap:num(o.VWAP),tv:o};
       const prev=map.get(sym); if(!prev||row.afterVol>prev.afterVol) map.set(sym,row);
     }
   }
@@ -2175,10 +2235,11 @@ function afKingCard(r,e,rank){
   const evs=e.ev.map(function(x){ return '<span class="sig '+(x.cls||'')+'">'+esc(x.t)+'</span>'; }).join('');
   const hot=e.pen>0?'<div class="warnhot">⚠️ 과열 경고: 애프터에서 이미 '+pctTxt(r.afterPct)+' 올랐어요. 애프터장은 거래량이 얇아 되돌림이 빠른 편이에요.</div>':'';
   return '<article class="card kcard '+(rank===1?'first':(rank===2?'second':(rank===3?'third':'')))+'" data-sym="'+esc(r.sym)+'">'
-    +'<div class="crow"><span class="krank">'+rank+'순위</span><div class="nm"><b>'+esc(koOf(r.sym,r.name))+' <em class="tk">'+esc(r.sym)+'</em></b><span>'+esc(countryTxt(r.country))+' · '+esc(secKo(r.sector))+'</span></div>'
+    +'<div class="crow"><span class="krank">'+rank+'순위</span><div class="nm"><b><span class="flagico">'+flagOf(r.country)+'</span><em class="tk">'+esc(r.sym)+'</em> '+esc(koOf(r.sym,r.name))+'</b><span>'+esc(countryTxt(r.country))+' · '+esc(secKo(r.sector))+'</span></div>'
     +'<div class="scorebox"><div class="sbar"><i style="width:'+e.score+'%"></i></div><em>'+e.score+'</em></div></div>'
-    +'<div class="kbadges"><span class="kingbadge">👑 유력 대장주</span>'+evs+'</div>'
+    +'<div class="kbadges"><span class="kingbadge">👑 유력 대장주</span>'+countryBadgeHtml(r.country)+evs+vwBadgeHtml(r.afterPx,r.vwap,true)+'</div>'
     +'<div class="priceRow"><div class="priceBig">'+usd(r.afterPx)+'</div><div class="priceSub"><span class="won">'+won(r.afterPx)+'</span><span class="won" style="color:#2f4fd0">애프터 가격</span></div><div class="chgBig u">'+pctTxt(r.afterPct)+'</div></div>'
+    +vwLineHtml(r.afterPx,r.vwap,true)
     +'<div class="kco"><b>무슨 회사:</b> '+esc(r.desc||r.name)+' — '+esc(companyLine(r))+'</div>'
     +'<div class="kwhy">👑 대장 이유: '+esc(afterWhy(r,e))+'</div>'
     +hot
@@ -2192,23 +2253,26 @@ function afRowCard(r,e,rank){
   evs.push('<span class="sig">정규장 '+(r.chg!=null?pctTxt(r.chg):'-')+'</span>');
   if(r.ratio!=null) evs.push('<span class="sig blue">정규 거래량의 '+Math.round(r.ratio)+'%</span>');
   if(e.pen>0) evs.push('<span class="sig hot">⚠️ 과열</span>');
+  const ccb=countryBadgeHtml(r.country); if(ccb) evs.push(ccb);
+  const vwb=vwBadgeHtml(r.afterPx,r.vwap,true); if(vwb) evs.push(vwb);
   return '<article class="card nrow" data-sym="'+esc(r.sym)+'">'
-    +'<div class="crow"><span class="rank">'+rank+'</span><div class="nm"><b>'+esc(koOf(r.sym,r.name))+' <em class="tk">'+esc(r.sym)+'</em></b><span>'+esc(countryTxt(r.country))+' · 애프터 거래대금 '+moneyTxt(r.afterVal)+' ('+eokWon(r.afterVal)+') · 애프터 거래량 '+volTxt(r.afterVol)+'</span></div>'
+    +'<div class="crow"><span class="rank">'+rank+'</span><div class="nm"><b><span class="flagico">'+flagOf(r.country)+'</span><em class="tk">'+esc(r.sym)+'</em> '+esc(koOf(r.sym,r.name))+'</b><span>'+esc(countryTxt(r.country))+' · 애프터 거래대금 '+moneyTxt(r.afterVal)+' ('+eokWon(r.afterVal)+') · 애프터 거래량 '+volTxt(r.afterVol)+'</span></div>'
     +'<div class="scorebox"><div class="sbar"><i style="width:'+e.score+'%"></i></div><em>'+e.score+'</em></div></div>'
     +'<div class="nrowline">'+evs.join('')+'<span class="nchg u">'+usd(r.afterPx)+' <small style="font-size:11px;font-weight:800;color:var(--tx3)">'+won(r.afterPx)+'</small></span></div>'
     +'</article>';
 }
 function afCopyText(){
-  const evList=AF.rows.map(function(r){ return {r:r,e:afterEval(r)}; }).filter(function(x){ return x.r.afterPct>0; });
+  const evList=AF.rows.map(function(r){ return {r:r,e:afterEval(r)}; }).filter(function(x){ return x.r.afterPct>0&&countryPass(x.r.country,AF.filt); });
   evList.sort(function(a,b){ return b.e.score-a.e.score||b.r.afterVal-a.r.afterVal; });
   const top=evList.slice(0,4); if(!top.length) return '';
   const now=Date.now();
   let s='📅 '+kstDayLabel(now)+' 대장주 후보 — 애프터장 기준\n';
   top.forEach(function(x,i){
     const r=x.r;
-    s+=(i+1)+'순위 '+koOf(r.sym,r.name)+'('+r.sym+') '+wonLine(r.afterPx)+' / '+pctDae(r.afterPct)+' / 거래대금 '+eokTxt(r.afterVal)+' / 이유: 애프터 '+pctTxt(r.afterPct)+'·정규장 거래량의 '+(r.ratio!=null?Math.round(r.ratio)+'%':'-')+'(정규장 '+(r.chg!=null?pctTxt(r.chg):'-')+') (점수 '+x.e.score+')\n';
+    s+=(i+1)+'순위 '+flagOf(r.country)+' '+r.sym+' '+koOf(r.sym,r.name)+' '+wonLine(r.afterPx)+' / '+pctDae(r.afterPct)+' / 거래대금 '+eokTxt(r.afterVal)+' / 이유: 애프터 '+pctTxt(r.afterPct)+'·정규장 거래량의 '+(r.ratio!=null?Math.round(r.ratio)+'%':'-')+'(정규장 '+(r.chg!=null?pctTxt(r.chg):'-')+') (점수 '+x.e.score+')\n';
+    s+=vwCopyLine(r.afterPx,r.vwap,true);
   });
-  s+='※ '+kstTimeLabel(now)+' 기준 · 이건 참고용 추천이 아니고 투자 권유 아님';
+  s+='※ '+kstTimeLabel(now)+' 기준 · 세력 추정 평단은 정규장 거래량 가중평균가(VWAP)로 짐작한 값(정확한 값 아님) · 이건 참고용 추천이 아니고 투자 권유 아님';
   return s;
 }
 async function loadAfterTab(force){
@@ -2251,7 +2315,7 @@ function renderAfter(){
   if(!info.live) h+='<div class="nfmeta">'+(info.closedToday?'오늘은 미국 '+esc(info.hol||'주말')+'이라 애프터장이 없어요. ':'지금은 애프터장 시간이 아니에요(한국 06:00~10:00). ')+'마지막 애프터장 기준으로 보여드려요.</div>';
   head.innerHTML=h;
 
-  const evList=AF.rows.map(function(r){ return {r:r,e:afterEval(r)}; }).filter(function(x){ return x.r.afterPct>0; });
+  const evList=AF.rows.map(function(r){ return {r:r,e:afterEval(r)}; }).filter(function(x){ return x.r.afterPct>0&&countryPass(x.r.country,AF.filt); });
   evList.sort(function(a,b){ return b.e.score-a.e.score||b.r.afterVal-a.r.afterVal; });
   const top4=evList.slice(0,4);
 
@@ -2264,7 +2328,7 @@ function renderAfter(){
   let kh='<div class="hsec"><span class="hico">👑</span><b>오늘의 대장주 유력</b><span class="hsub">애프터 등락·거래대금·거래량 비율</span></div>';
   if(!AF.rows.length) kh+='<div class="empty">'+(AF.busy?'⏳ 애프터장 자료를 불러오는 중이에요…':'지금은 보여줄 애프터장 급등 종목이 없어요.<br><span style="font-size:11.5px">애프터장 시간(한국 06:00~10:00)에 다시 열면 자동으로 채워지고, 그 결과는 저장돼요.</span>')+'</div>';
   else if(top4.length) kh+=top4.map(function(x,i){ return afKingCard(x.r,x.e,i+1); }).join('');
-  else kh+='<div class="empty">애프터장에서 오른 종목이 없어요.</div>';
+  else kh+='<div class="empty">'+(AF.filt!=='all'?'이 국가 필터에 맞는 애프터장 급등 종목이 없어요. 위 칩에서 전체를 눌러 보세요.':'애프터장에서 오른 종목이 없어요.')+'</div>';
   kingsEl.innerHTML=kh;
   koWarm(top4.map(function(x){ return {sym:x.r.sym,name:x.r.name}; }));
 
@@ -2274,7 +2338,7 @@ function renderAfter(){
   else rest.sort(function(a,b){ return b.r.afterPct-a.r.afterPct||b.r.afterVal-a.r.afterVal; });
   const listEl=$('#afList');
   if(!AF.rows.length){ listEl.innerHTML=''; }
-  else if(!rest.length){ listEl.innerHTML='<div class="empty">위 대장 후보가 오늘 애프터장의 전부예요.</div>'; }
+  else if(!rest.length){ listEl.innerHTML='<div class="empty">'+(top4.length===0?'이 국가 필터에 맞는 종목이 없어요.':'위 대장 후보가 오늘 애프터장의 전부예요.')+'</div>'; }
   else listEl.innerHTML=rest.slice(0,21).map(function(x,i){ return afRowCard(x.r,x.e,i+5); }).join('');
   koWarm(rest.slice(0,21).map(function(x){ return {sym:x.r.sym,name:x.r.name}; }));
 }
@@ -2401,6 +2465,8 @@ $('#nfRest').addEventListener('click',e=>{ if(e.target.closest('a')) return; con
 $('#afKings').addEventListener('click',e=>{ if(e.target.closest('a')) return; const card=e.target.closest('[data-sym]'); if(card) openSheet(card.dataset.sym); });
 $('#afList').addEventListener('click',e=>{ const card=e.target.closest('[data-sym]'); if(card) openSheet(card.dataset.sym); });
 $('#afChips').addEventListener('click',e=>{ const b=e.target.closest('[data-afsort]'); if(!b) return; AF.sort=b.dataset.afsort; $$('#afChips .chip').forEach(x=>x.classList.toggle('on',x===b)); renderAfter(); });
+$('#nfChips').addEventListener('click',e=>{ const b=e.target.closest('[data-nff]'); if(!b) return; NF.filt=b.dataset.nff; $$('#nfChips .chip').forEach(x=>x.classList.toggle('on',x===b)); renderNewsTab(); });
+$('#afCChips').addEventListener('click',e=>{ const b=e.target.closest('[data-afcf]'); if(!b) return; AF.filt=b.dataset.afcf; $$('#afCChips .chip').forEach(x=>x.classList.toggle('on',x===b)); renderAfter(); });
 document.addEventListener('click',e=>{ const cb=e.target.closest('[data-copy]'); if(cb){ e.preventDefault(); copyCurrentBlock(cb.dataset.copy); return; } const rb=e.target.closest('[data-nfref]'); if(rb){ const kd=rb.dataset.nfref; if(kd==='news'){ rb.textContent='확인 중…'; refresh(true).then(function(){ loadNewsTab(true); }); } else { rb.textContent='확인 중…'; refresh(true).then(function(){ loadAfterTab(true); }); } } });
 $('#coinList').addEventListener('click',e=>{ const card=e.target.closest('[data-coin]'); if(card) openCoinSheet(card.dataset.coin); });
 
