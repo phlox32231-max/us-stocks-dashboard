@@ -241,8 +241,8 @@
   .accbar u{position:absolute;top:0;bottom:0;width:1.5px;background:rgba(20,30,50,.28)}
   .sig.accr,.sig.acc{background:#e9f7ef;color:#0b6b41}
 
-  .rankrow{display:flex;align-items:baseline;gap:8px;margin-top:5px}
-  .rankrow .rkvol{margin-left:auto;font-size:11.5px;color:var(--tx3);font-weight:700}
+  .rankrow{display:flex;align-items:baseline;gap:4px 8px;margin-top:5px;flex-wrap:wrap}
+  .rankrow .rkvol{margin-left:auto;font-size:11px;color:var(--tx3);font-weight:700;white-space:nowrap}
   .rankcard .chgBig{font-size:23px}
 
   .nitem{display:block;text-decoration:none;color:inherit;padding:9px 0;border-top:1px solid var(--line)}
@@ -1133,7 +1133,7 @@ function rankCardHtml(tv,rank,pct,vol){
   return '<article class="card rankcard" data-sym="'+esc(tv.sym)+'">'
     +'<div class="crow"><span class="rank">'+rank+'</span><div class="nm"><b>'+esc(koOf(tv.sym,name))+' <em class="tk">'+esc(tv.sym)+'</em></b><span>'+esc(countryTxt(tv.country))+'</span></div>'
     +'<div class="chgBig '+(up?'u':'d')+'">'+pctTxt(pct)+'</div></div>'
-    +'<div class="rankrow"><span class="priceBig" style="font-size:21px">'+usd(px)+'</span><span class="won">'+won(px)+'</span><span class="rkvol">거래량 '+volTxt(vol)+'</span></div>'
+    +'<div class="rankrow"><span class="priceBig" style="font-size:21px">'+usd(px)+'</span><span class="won">'+won(px)+'</span><span class="rkvol">거래량 '+volTxt(vol)+' · 거래대금 '+moneyTxt(vol*px)+(st.krw?' ('+wonBig(vol*px)+')':'')+'</span></div>'
     +'</article>';
 }
 function renderRank(){
