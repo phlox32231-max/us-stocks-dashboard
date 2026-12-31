@@ -1130,7 +1130,7 @@ function rankCardHtml(tv,rank,pct,vol){
   return '<article class="card rankcard" data-sym="'+esc(tv.sym)+'">'
     +'<div class="crow"><span class="rank">'+rank+'</span><div class="nm"><b>'+esc(koOf(tv.sym,name))+' <em class="tk">'+esc(tv.sym)+'</em></b><span>'+esc(countryTxt(tv.country))+'</span></div>'
     +'<div class="chgBig '+(up?'u':'d')+'">'+pctTxt(pct)+'</div></div>'
-    +'<div class="rankrow"><span class="priceBig" style="font-size:21px">'+usd(px)+'</span><span class="won">'+won(px)+'</span><span class="rkvol">거래량 '+volTxt(vol)+'</span></div>'
+    +'<div class="rankrow"><span class="priceBig" style="font-size:21px">'+usd(px)+'</span><span class="won">'+won(px)+'</span><span class="rkvol">거래량 '+volTxt(vol)+' · 거래대금 '+moneyTxt(vol*px)+(st.krw?' ('+wonBig(vol*px)+')':'')+'</span></div>'
     +'</article>';
 }
 function renderRank(){
