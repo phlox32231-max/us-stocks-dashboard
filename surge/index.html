@@ -333,7 +333,7 @@ const COUNTRY={'United States':['🇺🇸','미국'],'China':['🇨🇳','중국
 const COINS={bitcoin:['BTC','비트코인'],ethereum:['ETH','이더리움'],solana:['SOL','솔라나'],ripple:['XRP','리플'],dogecoin:['DOGE','도지코인']};
 
 const st={
-  sess:'closed', et:null, minsNow:0, dateKey:'', krw:null,
+  sess:'closed', et:null, minsNow:0, dateKey:'', krw:null, lastSessionDate:null,
   tvRows:new Map(), tvTotal:0, pool:[], quotes:{}, bars:new Map(), cands:[],
   shown:6, sort:'score', filt:'all', tab:'cand',
   capsAll:{}, crit:20, sound:false, primed:false,
@@ -456,11 +456,22 @@ function barsUrl(sym,e,sess,full){
   }
   return API.bars+sym+'/1M/'+start+'/'+end+'/unadjusted/EST5EDT.json';
 }
+function prevWeekdayStr(ds){ const y=+ds.slice(0,4),mo=+ds.slice(4,6),d=+ds.slice(6,8); let t=new Date(Date.UTC(y,mo-1,d-1)); while(t.getUTCDay()===0||t.getUTCDay()===6) t.setUTCDate(t.getUTCDate()-1); return ''+t.getUTCFullYear()+pad(t.getUTCMonth()+1)+pad(t.getUTCDate()); }
 async function fetchBars(sym,e,sess,full){
-  const url=barsUrl(sym,e,sess,full);
-  try{ const d=await getJson(url); const raw=(d&&d.barData&&d.barData.priceBars)||[];
+  const fetchOne=async(url)=>{ try{ const d=await getJson(url); const raw=(d&&d.barData&&d.barData.priceBars)||[];
     return raw.map(b=>({ms:+b.tradeTimeinMills||0,t:String(b.tradeTime||''),o:+b.open,h:+b.high,l:+b.low,c:+b.close,v:+b.volume||0}))
-      .filter(b=>b.ms>0&&isFinite(b.c)); }catch(err){ return null; }
+      .filter(b=>b.ms>0&&isFinite(b.c)); }catch(err){ return null; } };
+  if(sess==='closed'){
+    let tds=ymd(lastTradingDate(e)); const cands=[tds];
+    if(st.lastSessionDate&&st.lastSessionDate!==tds) cands.push(st.lastSessionDate);
+    let back=tds; for(let k=0;k<2;k++){ back=prevWeekdayStr(back); if(cands.indexOf(back)<0) cands.push(back); }
+    for(const ds of cands){
+      const bars=await fetchOne(API.bars+sym+'/1M/'+ds+'040000/'+ds+'200000/unadjusted/EST5EDT.json');
+      if(bars&&bars.length){ st.lastSessionDate=ds; return bars; }
+    }
+    return null;
+  }
+  return fetchOne(barsUrl(sym,e,sess,full));
 }
 function sma(arr,n){ if(!arr||arr.length<n) return null; let s=0; for(let i=arr.length-n;i<arr.length;i++) s+=arr[i]; return s/n; }
 function closeBefore(bars,ms){ let c=null; for(let i=0;i<bars.length;i++){ if(bars[i].ms<=ms) c=bars[i].c; else break; } return c; }
@@ -706,7 +717,9 @@ function renderHeader(){
   const cb=$('#closedBanner');
   if(st.sess==='closed'){
     const td=lastTradingDate(st.et||etParts(new Date()));
-    cb.hidden=false; cb.innerHTML='🌙 <b>지금은 미국 장이 쉬는 시간이에요.</b> 마지막 장('+td.mo+'/'+td.d+') 결과를 보여주고 있어요. 다음 프리마켓은 한국 시간 18:00에 다시 열려요(서머타임 땐 17:00).';
+    let ds=(st.lastSessionDate||''+td.y+pad(td.mo)+pad(td.d));
+    const dd=(+ds.slice(4,6))+'/'+(+ds.slice(6,8));
+    cb.hidden=false; cb.innerHTML='🌙 <b>지금은 미국 장이 쉬는 시간이에요.</b> 마지막 장('+dd+') 결과를 보여주고 있어요. 다음 프리마켓은 한국 시간 18:00에 다시 열어요(서머타임 땐 17:00).';
   } else cb.hidden=true;
   $('#updTxt').textContent = st.updated? kstHMS(st.updated)+' 갱신 · 30초마다 자동' : '불러오는 중…';
 }
@@ -753,18 +766,18 @@ function renderCap(){
   const crit=st.crit; const hit=recs.filter(r=>(r.peakPx/r.px0-1)*100>=crit).length;
   const rate=recs.length?Math.round(hit/recs.length*100):0;
   let best=null; for(const r of recs){ const v=(r.peakPx/r.px0-1)*100; if(!best||v>best.v) best={r:r,v:v}; }
-  root.innerHTML='<div class="sumgrid"><div><b>'+recs.length+'건</b><span>'+esc(st.capDate)+' 포착</span></div>'
+  root.innerHTML='<div class="sumgrid"><div><b>'+recs.length+'건</b><span>'+esc(st.capDate.slice(5).replace('-','/'))+' 미국 거래일</span></div>'
     +'<div><b>'+hit+'건</b><span>+'+crit+'% 성공</span></div>'
     +'<div><b>'+rate+'%</b><span>적중률</span></div></div>'
     +'<div class="critRow">'+[10,20,50,100].map(v=>'<button data-crit="'+v+'" class="'+(v===crit?'on':'')+'">+'+v+'% 성공</button>').join('')+'</div>'
-    +(best?'<p style="margin:9px 2px 0;font-size:11.5px;color:var(--tx3)">가장 많이 오른 종목: <b style="color:var(--up)">'+esc(best.r.sym)+' +'+Math.round(best.v)+'%</b> (포착 '+usd(best.r.px0)+' → 고점 '+usd(best.r.peakPx)+')</p>':'');
+    +(best&&best.v>=1?'<p style="margin:9px 2px 0;font-size:11.5px;color:var(--tx3)">가장 많이 오른 종목: <b style="color:var(--up)">'+esc(best.r.sym)+' +'+Math.round(best.v)+'%</b> (포착 '+usd(best.r.px0)+' → 고점 '+usd(best.r.peakPx)+')</p>':'');
   $('#capDateChips').innerHTML=dates.map(d=>'<button class="chip '+(d===st.capDate?'on':'')+'" data-cd="'+d+'">'+d.slice(5).replace('-','/')+'</button>').join('');
   const list=recs.filter(r=>st.capSess==='all'||r.sess===st.capSess);
   const el=$('#capList');
   if(!list.length){ el.innerHTML='<div class="empty">아직 포착한 종목이 없어요.<br>장중에 신호가 잡히면 여기에 저절로 쌓여요.<br><span style="font-size:11px">페이지를 열어 둔 동안 30초마다 새로 찾아요.</span></div>'; return; }
   el.innerHTML=list.map(r=>{
     const peakPct=(r.peakPx/r.px0-1)*100; const curPct=(r.cur!=null? (r.cur/r.px0-1)*100 : peakPct);
-    const ok=peakPct>=crit; const stCls=ok?'badgeOk':(curPct>=0?'badgeGo':'badgeNo'); const stTxt=ok?'✅ +'+crit+'% 성공':(peakPct>=crit*0.5?'진행 중':'미달');
+    const ok=peakPct>=crit; const stCls=ok?'badgeOk':(curPct<-1?'badgeNo':'badgeGo'); const stTxt=ok?'✅ +'+crit+'% 성공':(curPct<-1?'밀리는 중':(peakPct>=crit*0.5?'진행 중':'지켜보는 중'));
     return '<div class="capItem" data-sym="'+esc(r.sym)+'">'
       +'<div class="capTop"><span class="tk">'+esc(r.sym)+'</span><span class="nm">'+esc(r.name||'')+'</span><span class="'+stCls+'">'+stTxt+'</span></div>'
       +'<div class="capGrid"><div><span>포착가 · 시각</span><b>'+usd(r.px0)+' · '+fmtKst(r.ts)+'</b></div>'
@@ -802,7 +815,7 @@ function usdCoin(v){ if(v==null) return '-'; if(v>=1000) return '$'+v.toLocaleSt
 /* ───────── detail sheet ───────── */
 function openSheet(sym){
   const c=st.cands.find(x=>x.sym===sym);
-  const recs=todayCaps(); const rec=recs[sym];
+  const recs=(st.capDate&&st.capsAll[st.capDate])||todayCaps(); const rec=recs[sym]||todayCaps()[sym];
   if(!c&&!rec) return;
   st.detailSym=sym;
   const name=(c&&c.name)||(rec&&rec.name)||'';
