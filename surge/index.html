@@ -640,6 +640,9 @@
   .sqbar{flex:1;height:8px;border-radius:99px;background:#e9edf3;overflow:hidden}
   .sqbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#6d675c,#b45309)}
   .whyline{margin-top:5px;font-size:11.5px;color:var(--tx2);font-weight:700;line-height:1.45}
+  .bandline{margin-top:6px;font-size:10.5px;color:var(--tx3);font-weight:700;line-height:1.5}
+  .bandline b{color:var(--tx2);font-weight:900}
+  .bandline span{opacity:.9;font-weight:700}
 </style>
 </head>
 <body>
@@ -862,8 +865,8 @@
           <div class="body">페이지를 열어 두면 30초마다 시세를 새로 불러와요(새로고침 불필요).<br>• <b>거래정지</b>: CNBC 시세 is_halted=Y인 종목을 상단 알림 바와 한눈에 탭 <b>실시간</b> 블록에 표시하고, 재개 예상까지 <b>00:00:00</b> 카운트다운을 1초마다 줄여요. LULD 정지는 보통 5분 뒤 재개하고 5분씩 연장될 수 있어서 재개 시각은 <b>추정</b>이에요.<br>• <b>재개 결과</b>: 정지가 풀리면 상방/하방과 등락폭, 재개가, 이후 가격, 재개 첫 1분봉을 붙여요.<br>• <b>킥</b>: 5분봉에서 (직전 2개 5분봉 저점 대비 +3% 이상 반등) + (그 저점이 그 전 5분봉 종가보다 -3% 이상 낮은 급락 뒤) + (직전 3개 5분봉 평균 거래량의 2배 이상)이면 <b>⚡ 킥 04:12</b>처럼 시각(한국시간)을 표시해요. 거래정지가 풀린 직후 첫 봉이 ±3% 이상 + 거래량 조건을 만족하면 <b>재개 킥</b>으로 상방/하방을 붙여요.</div>
         </details>
         <details>
-          <summary><span class="ico">🔺</span>LULD 상한·하한 임박은 어떻게 계산해요?<span class="chev">▾</span></summary>
-          <div class="body">LULD(가격제한 정지) 밴드폭은 보통주 Tier 1 기준 $3 초과 5%, $0.75~$3 20%, $0.75 미만은 $0.15와 75% 중 작은 쪽이에요. 실제 기준가는 직전 5분 평균가지만 이 화면은 <b>당일 VWAP</b>(없으면 시가·전일 종가)로 근사해서, 현재가가 밴드 상단/하단까지 3% 이내면 <b>상한·하한 임박(추정)</b>으로 모아요. 프리·애프터장에는 LULD가 적용되지 않아요. 실제 정지는 거래소 공지·토스증권으로 확인하세요.</div>
+          <summary><span class="ico">🔺</span>데이마켓 상한가·하한가는 어떻게 계산해요?<span class="chev">▾</span></summary>
+          <div class="body"><b>데이마켓(정규장)에만</b> 카드·상세에 작게 표시해요. 기준가는 <b>전일 정규장 종가</b>이고, 실제 LULD 기준가(직전 5분 평균가)와 달라 <b>추정</b>이에요.<br>밴드폭: $3 이상 Tier1(시총 20억 달러 이상으로 근사) 5%·그 외 10% / $0.75~$3 20% / $0.75 미만은 $0.15와 75% 중 작은 쪽. 정규장 개장 15분(09:30~09:45 ET)과 마감 25분(15:35~16:00 ET)은 2배로 넓어져요. 프리·애프터장에는 LULD가 없어 표시하지 않아요. 실제 정지는 거래소 공지·토스증권으로 확인하세요.</div>
         </details>
         <details>
           <summary><span class="ico">🌡️</span>시장 온도·단타 탐욕 지수는 어떻게 계산해요?<span class="chev">▾</span></summary>
@@ -1145,27 +1148,35 @@ function squeezeOf(sym,pct,vol,tv){
 }
 
 /* ── LULD 밴드(미국 주식 가격제한) ── */
-function luldBand(px){ if(!(px>0)) return null; if(px>3) return 0.05; if(px>=0.75) return 0.20; return Math.min(0.75,0.15/px); }
-function luldScan(bars){
-  if(!bars||bars.length<6) return null;
-  let maxAbs=0, breach=false, breachTs=null, bandAt=0, count=0, last=-99;
-  for(let i=5;i<bars.length;i++){
-    const ref=bars[i-5].c, c=bars[i].c; if(!(ref>0)||!(c>0)) continue;
-    const band=luldBand(ref); if(!band) continue;
-    const mv=(c/ref-1)*100;
-    if(Math.abs(mv)>maxAbs){ maxAbs=Math.abs(mv); bandAt=band; }
-    if(Math.abs(mv)>=band*100-0.05){ if(i-last>5) count++; last=i; breach=true; breachTs=bars[i].ms; }
-  }
-  return {maxMove:maxAbs,breach:breach,breachTs:breachTs,breachCount:count,band:bandAt||luldBand(bars[bars.length-1].c),lastBarMs:bars[bars.length-1].ms};
+function luldPct(prev,tier1,phase){
+  const dbl=(phase==='open'||phase==='close');
+  if(!(prev>0)) return null;
+  if(prev<0.75) return Math.min(0.75,(dbl?0.30:0.15)/prev);
+  if(prev<3) return dbl?0.40:0.20;
+  return tier1?(dbl?0.10:0.05):(dbl?0.20:0.10);
 }
-function luldNear(o){
-  const px=o.px; if(!(px>0)) return null;
-  const ref=(o.vwap>0)?o.vwap:((o.open>0)?o.open:((o.prev>0)?o.prev:null)); if(!ref) return null;
-  const band=luldBand(ref)||luldBand(px); if(!band) return null;
-  const upper=ref*(1+band), lower=ref*(1-band);
-  const dUp=(upper-px)/upper*100, dDn=(px-lower)/lower*100;
-  let near=null; if(dUp>=0 && dUp<=3) near='up'; else if(dDn>=0 && dDn<=3) near='down';
-  return {ref:ref,band:band,upper:upper,lower:lower,dUp:dUp,dDn:dDn,near:near};
+function luldBand(px){ return luldPct(px,false,'reg'); } // 5분 변동 감지용(보통 Tier2 가정)
+function luldPhaseNow(){ if(st.sess!=='reg') return null; const e=st.et||etParts(new Date()); const m=e.hh*60+e.mm; if(m>=570&&m<585) return 'open'; if(m>=935&&m<960) return 'close'; return 'reg'; }
+/* 데이마켓(정규장) 상한가·하한가 — 기준가 = 전일 정규장 종가. Tier1(S&P500·러셀1000)은 시총 20억 달러 이상으로 근사(추정). */
+function luldLevels(o){
+  const prev=o&&o.prev; if(!(prev>0)) return null;
+  const ph=luldPhaseNow(); if(!ph) return null;
+  const tier1=(o.mcap!=null && o.mcap>=2e9);
+  const pct=luldPct(prev,tier1,ph); if(!pct) return null;
+  return {ref:prev,tier1:tier1,tier:(tier1?'Tier1':'Tier2'),pct:pct,upper:prev*(1+pct),lower:Math.max(prev*(1-pct),0.0001),phase:ph,phaseName:(ph==='open'?'개장 15분':(ph==='close'?'마감 25분':'정규장'))};
+}
+function bandLineHtml(o){
+  if(st.sess!=='reg') return '';
+  const lv=luldLevels(o); const px=o&&o.px; if(!lv||!(px>0)) return '';
+  const up=(lv.upper/px-1)*100, dn=(lv.lower/px-1)*100;
+  return '<div class="bandline">데이마켓 상한 <b>'+usd(lv.upper)+'</b> ('+(up>=0?'+':'')+up.toFixed(0)+'%) · 하한 <b>'+usd(lv.lower)+'</b> ('+dn.toFixed(0)+'%) · 전일 종가 ±'+(Math.round(lv.pct*1000)/10)+'% 추정</div>';
+}
+function bandDetailHtml(c){
+  if(st.sess!=='reg') return '<p class="dim">상한가·하한가는 데이마켓(정규장) 시간에만 표시해요.</p>';
+  const lv=luldLevels({prev:c.prev,mcap:c.mcap}); if(!lv) return '<p class="dim">상한가·하한가: 데이터 없음(전일 정규장 종가가 없어요).</p>';
+  const px=c.px; if(!(px>0)) return '<p class="dim">상한가·하한가: 데이터 없음(현재가가 없어요).</p>';
+  const up=(lv.upper/px-1)*100, dn=(lv.lower/px-1)*100;
+  return '<div class="bandline" style="font-size:12px">데이마켓 상한가 <b>'+usd(lv.upper)+'</b>'+(st.krw?' ('+won(lv.upper)+')':'')+' · 지금 '+usd(px)+' · 남은 거리 <b>'+(up>=0?'+':'')+up.toFixed(1)+'%</b><br>데이마켓 하한가 <b>'+usd(lv.lower)+'</b>'+(st.krw?' ('+won(lv.lower)+')':'')+' · 남은 거리 <b>'+dn.toFixed(1)+'%</b> <span>기준가(전일 정규장 종가) '+usd(lv.ref)+' · ±'+(Math.round(lv.pct*1000)/10)+'% ('+lv.tier+' 추정 · '+lv.phaseName+')</span></div>';
 }
 function haltUntil(ep){ const el=Math.max(0,Date.now()-ep.haltAt); const n=Math.max(1,Math.ceil(el/300000)); return ep.haltAt+n*300000; }
 
@@ -1340,7 +1351,7 @@ function nowRows(){
     if(!(vol>=20000)) continue;
     if(high==null||high<px) high=px; if(low==null||low>px) low=px;
     const avg=num(tv.average_volume_10d_calc)||0; const rel=avg?vol/avg:null;
-    out.push({sym:sym,name:cnbcName(q,sym)||tv.description||sym,desc:tv.description||'',tv:tv,px:px,pct:pct,vol:vol,high:high,low:low,open:open,avg:avg,rel:rel,
+    out.push({sym:sym,name:cnbcName(q,sym)||tv.description||sym,desc:tv.description||'',tv:tv,px:px,pct:pct,vol:vol,high:high,low:low,open:open,avg:avg,rel:rel,prev:(q?num(q.previous_day_closing):null),mcap:(q?num(q.mktcapView):null)||num(tv.market_cap_basic),
       pos:high>0?Math.min(1,px/high):0,reb:low>0?px/low-1:0,country:tv.country||'',ex:tv.ex||'',ext:ext,turnover:vol*px,vwap:num(tv.VWAP)});
   }
   out.sort((a,b)=>b.pct-a.pct||b.turnover-a.turnover);
@@ -1384,6 +1395,7 @@ function nowRowHtml(r,rank){
     +'<div class="np"><b class="'+(up?'u':'d')+'">'+pctTxt(r.pct)+'</b><span class="'+(up?'u':'d')+'">'+won(r.px)+'</span></div>'
     +(stBadges?'<div class="why" style="display:flex;gap:4px;flex-wrap:wrap;flex-basis:100%">'+stBadges+'</div>':'')
     +nowWhyHtml(r.sym)
+    +bandLineHtml({px:r.px,prev:r.prev,mcap:r.mcap})
     +'</article>';
 }
 function homeNowHtml(){
@@ -1395,7 +1407,7 @@ function homeNowHtml(){
   return h;
 }
 
-/* ── 홈 실시간(거래정지·재개·킥·LULD 임박) ── */
+/* ── 홈 실시간(거래정지·재개·킥) ── */
 function fmtCd(ms){ if(ms<0) ms=0; const s=Math.floor(ms/1000); return pad(Math.floor(s/3600))+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60); }
 function activeHalts(){
   const out=[]; for(const sym in st.halts){ const ep=st.halts[sym]; if(ep && !ep.resumed) out.push(ep); }
@@ -1409,15 +1421,6 @@ function recentKicks(ms){
   out.sort((a,b)=>b.ts-a.ts);
   const seen={}; const ded=[]; for(const k of out){ const key=k.sym+'|'+k.ts; if(seen[key]) continue; seen[key]=1; ded.push(k); }
   return ded;
-}
-function bandNearRows(){
-  if(st.sess!=='reg' && st.sess!=='closed') return [];
-  const out=[]; const arr=[]; const seen={};
-  for(const c of st.cands){ seen[c.sym]=1; arr.push({sym:c.sym,name:c.name,px:c.px,open:c.open,prev:c.prev,pct:c.pct,vwap:num(c.tv&&c.tv.VWAP)}); }
-  for(const sym in st.quotes){ if(seen[sym]) continue; const q=st.quotes[sym]; if(!q||q.code!==0) continue; const live=liveOf(q,st.sess); if(!live||live.px==null) continue; if(live.px<0.3||live.px>10) continue; const tv=st.tvRows.get(sym)||{}; arr.push({sym:sym,name:koOf(sym,cnbcName(q,sym)||''),px:live.px,open:num(q.open),prev:num(q.previous_day_closing),pct:live.pct,vwap:num(tv.VWAP)}); }
-  for(const r of arr){ const ln=luldNear({px:r.px,open:r.open,prev:r.prev,vwap:r.vwap}); if(ln&&ln.near) out.push({sym:r.sym,name:r.name,px:r.px,pct:r.pct,ln:ln}); }
-  out.sort((a,b)=>Math.min(a.ln.dUp,a.ln.dDn)-Math.min(b.ln.dUp,b.ln.dDn));
-  return out;
 }
 function renderAlertBar(){
   const el=$('#alertBar'); if(!el) return;
@@ -1454,16 +1457,6 @@ function renderHomeLive(){
     for(const k of ks.slice(0,4)){
       h+='<div class="livecard" data-sym="'+esc(k.sym)+'"><div class="lt"><b>⚡ '+esc(koOf(k.sym,k.name||''))+' <em class="lk">'+esc(k.sym)+'</em></b><span class="sig kick'+(k.dir==='down'?' dn':'')+'">킥 '+kstHMS(k.ts)+' · '+(k.dir==='down'?'하방':'상방')+' '+pctTxt(k.dir==='down'?-k.reb:k.reb)+'</span></div>'
         +'<div class="lm">최근 5분봉 저점 대비 '+Math.abs(k.reb).toFixed(1)+'% 반등'+(k.mult!=null?' · 직전 5분봉 평균 거래량의 '+k.mult.toFixed(1)+'배':'')+' (추정)</div></div>';
-    }
-    h+='</div>';
-  }
-  const bn=bandNearRows();
-  if(bn.length){
-    h+='<div class="hsec"><span class="hico">🔺</span><b>LULD 상한·하한 임박</b><span class="hsub">VWAP 기준 밴드 3% 이내 · 추정</span></div><div class="livecards">';
-    for(const r of bn.slice(0,4)){
-      const up=r.ln.near==='up';
-      h+='<div class="livecard" data-sym="'+esc(r.sym)+'"><div class="lt"><b>'+(up?'🔺':'🔻')+' '+esc(koOf(r.sym,r.name))+' <em class="lk">'+esc(r.sym)+'</em></b><span class="sig '+(up?'st-gn':'st-drop')+'">'+(up?'상한':'하한')+' 임박(추정)</span><span style="margin-left:auto;font-weight:900" class="'+(r.pct>=0?'u':'d')+'">'+pctTxt(r.pct)+'</span></div>'
-        +'<div class="lm">지금 '+usd(r.px)+' · LULD 밴드(추정) '+usd(r.ln.lower)+' ~ '+usd(r.ln.upper)+' (±'+Math.round(r.ln.band*100)+'% · 기준가 VWAP '+usd(r.ln.ref)+') · '+(up?'상단까지 '+r.ln.dUp.toFixed(1)+'%':'하단까지 '+r.ln.dDn.toFixed(1)+'%')+'</div></div>';
     }
     h+='</div>';
   }
@@ -1998,6 +1991,7 @@ function cardHtml(c,rank){
     +'<div class="volRow"><span class="volBig">거래량 '+multTxt(c.relAdj)+'<small>평소 이 시간대 대비</small></span><div class="vbar"><i class="'+(c.relAdj>=5?'hot':'')+'" style="width:'+vpct+'%"></i></div></div>'
     +(sigHtml?'<div class="sigs">'+sigHtml+'</div>':'')
     +lvlRow(c.plan)
+    +bandLineHtml({px:c.px,prev:c.prev,mcap:c.mcap})
     +'</article>';
 }
 function countryTxt(cn){ const x=COUNTRY[cn]; return x? x[0]+' '+x[1] : (cn? '🌐 '+cn : ''); }
@@ -2036,6 +2030,7 @@ function accCardHtml(c,rank){
     +(reasons?'<div class="sigs">'+reasons+'</div>':'')
     +'<div class="sigs">'+stateBadgeHtml(stateInputOf(c),3)+riskBadgeHtml(c.sym,c,2)+((c.intra&&c.intra.kick)?'<span class="sig kick">⚡ 킥 '+kstHMS(c.intra.kick.ts)+'</span>':'')+'</div>'
     +lvlRow(c.plan)
+    +bandLineHtml({px:c.px,prev:c.prev,mcap:c.mcap})
     +'</article>';
 }
 function renderAcc(){
@@ -2069,6 +2064,7 @@ function rankCardHtml(tv,rank,pct,vol){
     +'<div class="chgBig '+(up?'u':'d')+'">'+pctTxt(pct)+'</div></div>'
     +'<div class="rankrow"><span class="priceBig" style="font-size:21px">'+usd(px)+'</span><span class="won">'+won(px)+'</span><span class="rkvol">거래량 '+volTxt(vol)+' · 거래대금 '+moneyTxt(vol*px)+(st.krw?' ('+wonBig(vol*px)+')':'')+'</span></div>'
     +((sb||riskTags(tv.sym).length)?'<div class="sigs">'+sb+riskBadgeHtml(tv.sym,null,2)+'</div>':'')
+    +bandLineHtml({px:px,prev:(live&&live.base)||num(q&&q.previous_day_closing),mcap:num(q&&q.mktcapView)||num(tv.market_cap_basic)})
     +'</article>';
 }
 function renderRank(){
@@ -2125,6 +2121,7 @@ function homeCardHtml(c,rank){
     +'</div>'
     +'<div class="sigs">'+stateBadgeHtml(stateInputOf(c),3)+((c.intra&&c.intra.kick)?'<span class="sig kick">⚡ 킥 '+kstHMS(c.intra.kick.ts)+'</span>':'')+riskBadgeHtml(c.sym,c,3)+'</div>'
     +lvlRow(p)
+    +bandLineHtml({px:c.px,prev:c.prev,mcap:c.mcap})
     +'<div class="hailine">'+line.i+' '+esc(line.t)+'</div>'
     +'</article>';
 }
@@ -2407,14 +2404,8 @@ function liveSignalHtml(c){
   } else {
     h+='<p class="dim" style="margin-bottom:6px">최근 5분봉 기준 킥 감지 없음 — (직전 2개 5분봉 저점 대비 +3%↑ 반등) + (저점이 그 전 종가보다 -3%↓인 급락 뒤) + (직전 3개 5분봉 평균 거래량의 2배↑)을 함께 만족해야 해요.</p>';
   }
-  if(st.sess==='reg'||st.sess==='closed'){
-    const ln=luldNear({px:c.px,open:c.open,prev:c.prev,vwap:num(c.tv&&c.tv.VWAP)});
-    if(ln){
-      h+='<div class="rrrow"><span>LULD 밴드(추정) <b>'+usd(ln.lower)+' ~ '+usd(ln.upper)+'</b> (±'+Math.round(ln.band*100)+'% · 기준가 VWAP '+usd(ln.ref)+')</span><span>상단까지 <b>'+ln.dUp.toFixed(1)+'%</b></span><span>하단까지 <b>'+ln.dDn.toFixed(1)+'%</b></span>'+(ln.near?'<span class="sig risk">'+(ln.near==='up'?'🔺 상한 임박(추정)':'🔻 하한 임박(추정)')+'</span>':'')+'</div>';
-    }
-    if(m&&m.luld&&m.luld.breach) h+='<p class="dim" style="margin-top:5px">오늘 5분 최대 변동 '+pctTxt(m.luld.maxMove)+' — LULD 밴드('+Math.round(m.luld.band*100)+'%)를 넘은 구간 '+m.luld.breachCount+'회(추정)<br>※ 실제 LULD 기준가는 직전 5분 평균가라서 여기선 당일 VWAP(거래량 가중 평균가)로 근사했어요. 실제 정지 여부는 토스증권·거래소 공지를 확인하세요.</p>';
-    else h+='<p class="dim" style="margin-top:5px">LULD 밴드 계산은 당일 VWAP를 기준가로 근사한 <b>추정</b>이에요(실제 기준가는 직전 5분 평균가).</p>';
-  }
+  h+=bandDetailHtml(c);
+  if((st.sess==='reg'||st.sess==='closed') && m && m.luld && m.luld.breach) h+='<p class="dim" style="margin-top:4px">오늘 5분 최대 변동 '+pctTxt(m.luld.maxMove)+' — LULD 밴드('+Math.round(m.luld.band*100)+'%)를 넘은 구간 '+m.luld.breachCount+'회(추정)</p>';
   return h;
 }
 function riskCheckHtml(sym,c){
@@ -3496,7 +3487,7 @@ const BOOK_SECS=[
   {ico:'🧭',t:'⑨ 상태 분류 규칙 (급등·꺾임·반등·설거지·거래량·급락)',html:'<p>단타맵처럼 상태별로 묶어 보여 주지만, 판정은 이 페이지 데이터(등락률·고점 대비 위치·VWAP·5분선/20분선·RVOL)로 계산한 <b>자체 규칙(추정)</b>이다.</p><ul><li><b>📉 급락</b> — 등락률 -10% 이하.</li><li><b>🪣 설거지 의심(추정)</b> — 고점 대비 -25% 이상 밀림(pos ≤ 0.75) + RVOL 3배 이상 + (장중 고가가 전일 종가보다 +30% 이상이었거나 등락률 +40% 이상).</li><li><b>🔥 급등</b> — 등락률 +20% 이상, 또는 +8% 이상이면서 RVOL 2배 이상이나 고점의 90% 이상.</li><li><b>↘ 꺾임(추정)</b> — 등락률 +3% 이상인데 고점 대비 -12% 이상(pos ≤ 0.88, 0.4 초과) 밀렸고, 최근 5분 하락(chg5&lt;0)이거나 5분선·20분선 약세이거나 VWAP 아래.</li><li><b>↗ 반등(추정)</b> — 오늘 저점에서 +5% 이상 올라왔고, 5분 흐름이 상승 쪽(추세 up · 5분 + · 5분선 위)이거나 1분봉이 없어 방향을 모를 때.</li><li><b>📊 거래량 급증</b> — RVOL(시간 보정) 5배 이상.</li></ul><p>목록에는 여러 상태가 함께 붙을 수 있고, 우선순위는 급락 · 설거지 · 급등 · 꺾임 · 반등 · 거래량 순이다. <b>추정</b> 표시가 붙은 것은 지표로 짐작한 것이라 확정이 아니다.</p>'},
   {ico:'🏷️',t:'⑩ 위험 태그 · 사기 전 체크 규칙',html:'<ul><li><b>병합 상습 N회</b> — 최근 3년 역분할(주식 병합, 예 1:20)이 2회 이상. 1회면 최근 12개월 안일 때만 병합 1회로 표시. 출처: Yahoo Finance 분할 이력.</li><li><b>설거지 N회</b> — 최근 30거래일 중 장중 고가가 전일 종가보다 +20% 이상 올랐다가, 종가가 그 고가 대비 -30% 이하로 끝난 날의 횟수(최대 60거래일까지 저장). 출처: Yahoo 일봉.</li><li><b>차입난(희석 위험)</b> — 총부채가 현금의 2배 초과 + 최근 12개월 영업현금흐름이 적자 + 현금이 그 적자의 절반 미만. 출처: Yahoo financialData.</li><li><b>ELOC / ATM / 사모·증자 / 상장 경고 / 계속기업 의문</b> — 최근 150일 SEC 공시 원문(앞부분)에서 해당 문구를 찾았을 때. 출처: SEC EDGAR.</li><li><b>희석 공시 424B·S-1·S-3·8-K 3.02</b> — 최근 120일 안에 그런 공시가 있을 때.</li><li><b>거래정지 중 / 오늘 거래정지 N회</b> — CNBC 시세 is_halted가 Y일 때와 오늘 재개된 횟수. 과거 전체 이력은 무료 데이터로 못 구해 데이터 없음.</li><li><b>LULD 급변동</b> — 오늘 1분봉에서 5분 변동이 LULD 밴드(% )를 넘은 구간이 있을 때(추정).</li></ul><p>상세의 <b>사기 전 체크</b>는 위 신호 + 공매도·거래정지를 한 블록에 모은 것이다. 근거가 없는 항목은 억지로 만들지 않고 데이터 없음으로 표시한다.</p>'},
   {ico:'🌡️',t:'⑪ 시장 온도 · 단타 탐욕 지수 계산식',html:'<p><b>시장 온도</b> — 미국 3대 거래소(나스닥·뉴욕·아멕스) 보통주·ADR의 상승/하락 종목 수, +100% 이상 오른 종목 수, 거래량이 10일 평균의 3배 이상(RVOL≥3, 거래량 10만 주↑)인 종목 수를 트레이딩뷰 스캐너의 전체 개수(totalCount)로 2분마다 셉니다.</p><p><b>단타 탐욕 지수(0~100)</b> = ① 상승 비율(상승÷(상승+하락), 75%를 만점으로 환산) × 30점 + ② +100% 종목 수(0개 0 / 1~2개 5 / 3~5개 9 / 6~10개 14 / 11~20개 20 / 21개↑ 25) + ③ +30% 종목 수(0 / 20 / 50 / 100 / 200개 구간별 0~20점) + ④ 거래량 3배↑ 종목 수(0 / 50 / 100 / 200 / 400 / 800개 구간별 0~25점).</p><p>구간 이름: 0~19 얼음 · 20~39 차분 · 40~59 평온 · 60~74 데워짐 · 75~87 과열 · 88~100 끓음. 등락 수는 정규장 등락 기준이라 프리·애프터장에서는 직전 정규장 값이에요. 참고 지표이며 투자 권유가 아님.</p>'},
-  {ico:'⏸️',t:'⑫ LULD 거래정지 · 재개 · 킥 규칙',html:'<p><b>거래정지 감지</b> — CNBC 시세의 is_halted 값이 Y인 종목을 실시간으로 표시합니다. 정지 시작 시각은 마지막 체결 시각(CNBC last_time)으로 짐작합니다(추정).</p><p><b>카운트다운</b> — LULD 정지는 보통 5분 뒤 재개하고 계속 밴드를 벗어나면 5분씩 연장되므로, 정지 시각 + 5분의 배수로 다음 재개 예상 시각을 계산해 00:00:00 형식으로 1초마다 줄어드는 카운트다운을 보여 줍니다. <b>재개 시각은 추정</b>이고, 실제 정지는 뉴스 대기(T1) 등 다른 사유일 수도 있습니다.</p><p><b>재개 결과</b> — is_halted가 N으로 바뀌면 재개가(마지막 체결가)와 정지 전 가격을 비교해 상방/하방과 등락폭을 붙이고, 이후 가격과 재개 첫 1분봉(시가→종가·거래량)을 따라 붙입니다.</p><p><b>킥(5분봉)</b> — 1분봉을 5분 단위로 묶어, 어떤 5분봉의 종가가 직전 2개 5분봉의 최저가보다 +3% 이상 높고, 그 저점이 그 전 5분봉 종가보다 -3% 이상 낮았던(급락 뒤) 자리이며, 그 봉의 거래량이 직전 3개 5분봉 평균 거래량의 2배 이상이면 킥으로 봅니다. 카드에는 걸린 시각(한국시간)을 <b>⚡ 킥 04:12</b>로 표시하고, 상세에는 시각·반등폭·거래량 배수·저점 가격을 보여 줍니다.</p><p><b>재개 직후 킥</b> — 거래정지가 풀린 뒤 첫 1분봉이 정지 전 가격 대비 ±3% 이상 움직이고 거래량이 정지 전 1분봉 평균의 5배(5분 환산 2배) 이상이면 <b>재개 킥</b>으로 상방/하방과 등락폭을 표시합니다.</p><p><b>LULD 밴드 · 상하한 임박(추정)</b> — 밴드폭은 $3 초과 5%, $0.75~$3 20%, $0.75 미만은 $0.15와 75% 중 작은 쪽(보통주 Tier 1 기준). 실제 기준가는 직전 5분 평균가지만 이 화면은 당일 VWAP(없으면 시가·전일 종가)를 기준가로 근사합니다. 현재가가 밴드 상단/하단까지 3% 이내면 <b>상한·하한 임박(추정)</b>으로 모아 보여 줍니다. 프리·애프터장에는 적용되지 않아요. 거래소 공지·토스증권 호가로 꼭 확인하세요.</p>'},
+  {ico:'⏸️',t:'⑫ LULD 거래정지 · 재개 · 킥 규칙',html:'<p><b>거래정지 감지</b> — CNBC 시세의 is_halted 값이 Y인 종목을 실시간으로 표시합니다. 정지 시작 시각은 마지막 체결 시각(CNBC last_time)으로 짐작합니다(추정).</p><p><b>카운트다운</b> — LULD 정지는 보통 5분 뒤 재개하고 계속 밴드를 벗어나면 5분씩 연장되므로, 정지 시각 + 5분의 배수로 다음 재개 예상 시각을 계산해 00:00:00 형식으로 1초마다 줄어드는 카운트다운을 보여 줍니다. <b>재개 시각은 추정</b>이고, 실제 정지는 뉴스 대기(T1) 등 다른 사유일 수도 있습니다.</p><p><b>재개 결과</b> — is_halted가 N으로 바뀌면 재개가(마지막 체결가)와 정지 전 가격을 비교해 상방/하방과 등락폭을 붙이고, 이후 가격과 재개 첫 1분봉(시가→종가·거래량)을 따라 붙입니다.</p><p><b>킥(5분봉)</b> — 1분봉을 5분 단위로 묶어, 어떤 5분봉의 종가가 직전 2개 5분봉의 최저가보다 +3% 이상 높고, 그 저점이 그 전 5분봉 종가보다 -3% 이상 낮았던(급락 뒤) 자리이며, 그 봉의 거래량이 직전 3개 5분봉 평균 거래량의 2배 이상이면 킥으로 봅니다. 카드에는 걸린 시각(한국시간)을 <b>⚡ 킥 04:12</b>로 표시하고, 상세에는 시각·반등폭·거래량 배수·저점 가격을 보여 줍니다.</p><p><b>재개 직후 킥</b> — 거래정지가 풀린 뒤 첫 1분봉이 정지 전 가격 대비 ±3% 이상 움직이고 거래량이 정지 전 1분봉 평균의 5배(5분 환산 2배) 이상이면 <b>재개 킥</b>으로 상방/하방과 등락폭을 표시합니다.</p><p><b>데이마켓 상한가·하한가(추정)</b> — 정규장(데이마켓) 시간에만 카드·상세에 한 줄로 표시합니다. 기준가는 전일 정규장 종가예요. 밴드폭은 $3 이상 Tier1 5%·Tier2 10%, $0.75~$3 20%, $0.75 미만은 $0.15와 75% 중 작은 쪽이고, 개장 15분(09:30~09:45 ET)과 마감 25분(15:35~16:00 ET)은 2배예요. Tier1(S&P500·러셀1000) 여부는 데이터가 없어 시총 20억 달러 이상으로 근사합니다. 실제 LULD 기준가는 직전 5분 평균가라서 이 값은 <b>추정</b>이고, 프리·애프터장에는 LULD가 없어 표시하지 않아요.</p>'},
   {ico:'🩳',t:'⑬ 공매도 스퀴즈 점수 계산식',html:'<p><b>공매도 스퀴즈 점수(0~100)</b> = ① 공매도 비율(유동주식 대비, shortPercentOfFloat) — 20%↑ 40점 / 15%↑ 33 / 10%↑ 26 / 7%↑ 19 / 5%↑ 14 / 3%↑ 9 / 1%↑ 4 / 그 밖 1 + ② days-to-cover(shortRatio) — 5일↑ 25점 / 3일↑ 20 / 2일↑ 14 / 1일↑ 8 / 0.5일↑ 4 / 그 밖 1 + ③ 당일 상승률 — +50%↑ 15점 / +25%↑ 13 / +10%↑ 10 / +5%↑ 6 / +2%↑ 3 / 양봉 1 + ④ 거래량 회전율(당일 거래량 ÷ 유동주식) — 200%↑ 20점 / 100%↑ 17 / 50%↑ 13 / 25%↑ 9 / 10%↑ 5 / 5%↑ 2.</p><p>출처: Yahoo Finance quoteSummary(defaultKeyStatistics)의 sharesShort·shortPercentOfFloat·shortRatio·floatShares와 트레이딩뷰의 유동주식 수·거래량. 공매도 잔고는 월 2회 공시라 기준일(잔고 기준일 표시)보다 최대 2주 늦을 수 있고, 값이 없으면 데이터 없음으로 표시합니다. 70점 이상은 높음(스퀴즈 위험), 45~69 중간, 그 아래 낮음.</p>'},
   {ico:'📑',t:'⑭ SEC 공시 자동 요약 · 점수 규칙',html:'<p>최근 150일 안의 SEC 공시(8-K, 10-Q, 10-K, 6-K, S-1, S-3, 424B, DEF/PRE 14A, 25-NSE 등)를 data.sec.gov에서 받아, 원문 문서 앞부분에서 키워드를 찾아 <b>규칙 기반 자동 요약</b>과 <b>호재 +2 ~ 악재 -2 점수</b>를 만듭니다. 외부 AI(유료 LLM)는 쓰지 않았어요.</p><ul><li><b>악재 쪽</b> — 424B(증권 발행 예비설명서) -2, S-1/F-1 -1.5, S-3 -1, 8-K 3.02(주식 발행·유상증자) -2, 3.01(상장 통지) -2, 25-NSE -2, 2.05/2.06 -1.5, 1.02/2.03 -1, 5.03 -0.5, NT 10-Q/K -1. 원문에 ELOC·ATM·사모·전환증권·역분할·상장 기준 미달·계속기업 의문 문구가 있으면 -2~-1로 보정.</li><li><b>호재 쪽</b> — 8-K 1.01(중요 계약) +1, 7.01/8.01 +0.5, 2.02(실적) +0.5, SC 13D +0.5.</li><li><b>중립</b> — 10-Q·10-K·6-K·주총 안내서·S-8 등 0.</li></ul><p>요약은 공시 유형과 해당 항목의 뜻을 풀어 쓴 문장 + 원문에서 찾은 핵심 문장(영어) 발췌입니다. 링크를 누르면 SEC 원문이 열려요. 원문 전체를 읽고 요약한 것이 아니라서 중요한 내용을 놓칠 수 있으니 꼭 원문을 확인하세요.</p>'}
 ];
