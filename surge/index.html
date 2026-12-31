@@ -398,10 +398,12 @@
         <div class="chips" id="rankChips">
           <button class="chip on" data-rk="gain">🚀 급상승</button>
           <button class="chip" data-rk="lose">📉 급하락</button>
+          <button class="chip" data-rk="val">💰 거래대금</button>
+          <button class="chip" data-rk="vol">📊 거래량</button>
         </div>
       </div>
       <div id="rankList" class="cards"></div>
-      <p class="foot">미국 저가주($0.30~$10, 거래량 50만주↑) 기준 오늘 등락률 순위예요. 트레이딩뷰 무료 데이터라 약 15분 늦을 수 있어요.</p>
+      <p class="foot">미국 저가주($0.30~$10, 거래량 50만주↑) 기준 등락률·거래대금·거래량 순위예요. 트레이딩뷰 무료 데이터라 약 15분 늦을 수 있어요.</p>
     </section>
 
     <section id="tab-cap" hidden>
@@ -508,7 +510,7 @@ const st={
   idx:{ixic:null,spx:null},
   tvRows:new Map(), tvTotal:0, pool:[], quotes:{}, bars:new Map(), fullBars:new Map(), cands:[],
   shown:10, sort:'pct', filt:'all', tab:'home',
-  rankG:[], rankL:[], rankKind:'gain', rankAt:0,
+  rankG:[], rankL:[], rankV:[], rankQ:[], rankKind:'gain', rankAt:0,
   capsAll:{}, crit:20, sound:false, primed:false,
   capSess:'all', capDate:null, coins:[], coinsAt:0,
   busy:false, scanAt:0, barsAt:0, coinBusy:false, detailSym:null, histPushed:false, detailPx:null,
@@ -627,19 +629,22 @@ async function tvScan(){
     qs.push(mkQuery([{left:'volume',operation:'greater',right:0}],'relative_volume_10d_calc','desc',240));
     qs.push(mkQuery([{left:'volume',operation:'greater',right:0},{left:'change',operation:'greater',right:3}],'change','desc',120));
   }
-  // 랭킹: 저가주 · 거래량 50만주↑ · 급상승/급하락
+  // 랭킹: 저가주 · 거래량 50만주↑ · 급상승/급하락/거래대금/거래량
+  const rIdx=qs.length;
   qs.push(mkQuery([{left:'volume',operation:'greater',right:500000}],'change','desc',25));
   qs.push(mkQuery([{left:'volume',operation:'greater',right:500000},{left:'change',operation:'less',right:0}],'change','asc',25));
+  qs.push(mkQuery([{left:'volume',operation:'greater',right:500000}],'Value.Traded','desc',25));
+  qs.push(mkQuery([{left:'volume',operation:'greater',right:500000}],'volume','desc',25));
   const res=await Promise.all(qs.map(p=>getJson(API.tv,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(p)}).catch(()=>null)));
-  const map=new Map(); let total=0; let ok=0; let rg=null, rl=null;
+  const map=new Map(); let total=0; let ok=0; let rg=null, rl=null, rv=null, rq=null;
   res.forEach((d,i)=>{ if(!d) return; ok++; if(i===0) total=d.totalCount||0;
     const list=(d.data||[]).map(r=>{ const sp=r.s.indexOf(':')>=0?r.s.split(':'):['',r.s]; const sym=sp[1]; const o={}; for(let j=0;j<TV_COLS.length;j++) o[TV_COLS[j]]=r.d[j];
       o.ex=sp[0]; o.sym=sym; const prev=map.get(sym); if(prev) Object.assign(prev,o); else map.set(sym,o); return o; });
-    if(i===qs.length-2) rg=list.map(o=>o.sym); else if(i===qs.length-1) rl=list.map(o=>o.sym);
+    if(i>=rIdx){ const k=i-rIdx; const syms=list.map(o=>o.sym); if(k===0) rg=syms; else if(k===1) rl=syms; else if(k===2) rv=syms; else if(k===3) rq=syms; }
   });
   if(!ok) throw new Error('scan failed');
   st.tvRows=map; st.tvTotal=total; st.rankAt=Date.now();
-  if(rg) st.rankG=rg; if(rl) st.rankL=rl;
+  if(rg) st.rankG=rg; if(rl) st.rankL=rl; if(rv) st.rankV=rv; if(rq) st.rankQ=rq;
 }
 
 /* ───────── CNBC 시세 ───────── */
@@ -1139,8 +1144,11 @@ function renderAcc(){
 }
 
 /* ───────── render: 랭킹 ───────── */
+function rankSymsOf(kind){
+  return kind==='gain'?st.rankG:(kind==='lose'?st.rankL:(kind==='val'?st.rankV:st.rankQ))||[];
+}
 function rankRows(kind){
-  const syms=(kind==='gain'?st.rankG:st.rankL)||[]; const out=[];
+  const syms=rankSymsOf(kind); const out=[];
   for(const sym of syms){ const tv=st.tvRows.get(sym); if(tv) out.push(tv); }
   return out;
 }
@@ -1158,18 +1166,24 @@ function rankCardHtml(tv,rank,pct,vol){
 }
 function renderRank(){
   const el=$('#rankList'); const kind=st.rankKind;
-  const raw=(kind==='gain'?st.rankG:st.rankL)||[];
+  const raw=rankSymsOf(kind);
   const rows=[];
   for(const sym of raw){ const tv=st.tvRows.get(sym); if(!tv) continue;
     const q=st.quotes[sym]; const live=q?liveOf(q,st.sess):null;
     const pct=(live&&live.pct!=null)?live.pct:num(tv.change);
     const vol=(live&&live.vol!=null)?live.vol:num(tv.volume);
+    const px=(live&&live.px!=null)?live.px:num(tv.close);
     if(pct==null) continue;
     if(kind==='gain'&&pct<=0) continue; if(kind==='lose'&&pct>=0) continue;
     if(vol!=null&&vol<300000) continue;
-    rows.push({tv:tv,pct:pct,vol:vol}); }
+    rows.push({tv:tv,pct:pct,vol:vol,val:(vol||0)*(px||0)}); }
   if(!rows.length){ el.innerHTML='<div class="empty">순위를 불러오는 중이에요. 잠시만요.</div>'; return; }
-  rows.sort((a,b)=>kind==='gain'?b.pct-a.pct:a.pct-b.pct);
+  rows.sort((a,b)=>{
+    if(kind==='gain') return b.pct-a.pct;
+    if(kind==='lose') return a.pct-b.pct;
+    if(kind==='val') return b.val-a.val;
+    return (b.vol||0)-(a.vol||0);
+  });
   const shown=rows.slice(0,20);
   el.innerHTML=shown.map((r,i)=>rankCardHtml(r.tv,i+1,r.pct,r.vol)).join('');
   koWarm(shown.map(r=>({sym:r.tv.sym,name:cnbcName(st.quotes[r.tv.sym],r.tv.sym)||r.tv.description||''})));
@@ -1560,7 +1574,7 @@ async function refresh(full){
     if(newSess!==st.sess){ st.sess=newSess; st.scanAt=0; }
     if(full || Date.now()-st.scanAt>120000){ await tvScan(); st.scanAt=Date.now(); st.pool=pickPool(); }
     const capSyms=Object.keys(todayCaps());
-    const rankSyms=(st.rankG||[]).concat(st.rankL||[]);
+    const rankSyms=(st.rankG||[]).concat(st.rankL||[]).concat(st.rankV||[]).concat(st.rankQ||[]);
     await fetchQuotes(st.pool.concat(capSyms).concat(rankSyms));
     let list=buildCandidates();
     const needBars=(full||Date.now()-st.barsAt>60000);
