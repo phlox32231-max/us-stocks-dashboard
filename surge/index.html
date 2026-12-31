@@ -748,7 +748,7 @@ function cardHtml(c,rank){
     +'<div class="chgBig '+cls+'">'+pctTxt(c.pct)+'</div>'+spark+'</div>'
     +'<div class="volRow"><span class="volBig">거래량 '+multTxt(c.relAdj)+'<small>평소 이 시간대 대비</small></span><div class="vbar"><i class="'+(c.relAdj>=5?'hot':'')+'" style="width:'+vpct+'%"></i></div></div>'
     +(sigs?'<div class="sigs">'+sigs+'</div>':'')
-    +'<div class="meta">'+esc(country)+'<i>·</i>거래대금 '+moneyTxt(c.turnover)+' ('+wonBig(c.turnover)+')'+(c.intra?'':' · 수급 계산 중')+'</div>'
+    +'<div class="meta">'+esc(country)+'<i>·</i>거래대금 '+moneyTxt(c.turnover)+' ('+wonBig(c.turnover)+')'+(c.intra?'':' · 카드를 눌러 수급 보기')+'</div>'
     +'</article>';
 }
 function countryTxt(cn){ const x=COUNTRY[cn]; return x? x[0]+' '+x[1] : (cn? '🌐 '+cn : ''); }
@@ -973,6 +973,17 @@ async function refresh(full){
     console.warn('refresh error',err);
   }finally{ refreshing=false; setBusy(false); renderHeader(); }
 }
+async function loadBarsFor(cs){
+  const e=st.et||etParts(new Date());
+  await Promise.all(cs.map(async c=>{
+    if(st.bars.has(c.sym)&&c.intra) return;
+    const bars=await fetchBars(c.sym,e,st.sess,false);
+    if(bars&&bars.length){ c.intra=intraday(bars,c.px,c.avg,elapsedMin(st.sess,st.minsNow)); c.intraCloses=bars.map(b=>b.c); st.bars.set(c.sym,{ts:Date.now(),intra:c.intra,closes:c.intraCloses}); }
+    else st.bars.set(c.sym,{ts:Date.now(),intra:null,closes:null});
+  }));
+  for(const c of st.cands){ const b=st.bars.get(c.sym); if(b&&Date.now()-b.ts<180000){ c.intra=b.intra; c.intraCloses=b.closes; } baseScore(c); applySupply(c); }
+  st.cands.sort((a,b)=>b.score-a.score||b.pct-a.pct);
+}
 function setBusy(b){ st.busy=b; const btn=$('#refBtn'); if(btn) btn.classList.toggle('spin',!!b); }
 function renderAll(){ renderHeader(); if(st.tab==='cand') renderCands(); else if(st.tab==='cap') renderCap(); }
 async function refreshCoins(){
@@ -991,7 +1002,9 @@ $('#soundBtn').addEventListener('click',()=>{
 });
 $('#sortChips').addEventListener('click',e=>{ const b=e.target.closest('[data-sort]'); if(!b) return; st.sort=b.dataset.sort; $$('#sortChips .chip').forEach(x=>x.classList.toggle('on',x===b)); st.shown=6; renderCands(); });
 $('#filtChips').addEventListener('click',e=>{ const b=e.target.closest('[data-f]'); if(!b) return; st.filt=b.dataset.f; $$('#filtChips .chip').forEach(x=>x.classList.toggle('on',x===b)); st.shown=6; renderCands(); });
-$('#moreBtn').addEventListener('click',()=>{ st.shown=20; renderCands(); });
+$('#moreBtn').addEventListener('click', async ()=>{ const before=st.shown; st.shown=Math.min(60, st.shown+14); renderCands();
+  const need=filteredCands().slice(before, st.shown).filter(c=>!c.intra).slice(0,10);
+  if(need.length){ await loadBarsFor(need); renderCands(); } });
 $('#tabs').addEventListener('click',e=>{ const b=e.target.closest('[data-tab]'); if(!b) return; switchTab(b.dataset.tab); });
 function switchTab(t){ st.tab=t; $$('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.tab===t));
   ['cand','cap','coin','guide'].forEach(k=>{ $('#tab-'+k).hidden=(k!==t); });
