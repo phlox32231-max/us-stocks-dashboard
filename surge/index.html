@@ -537,7 +537,8 @@
   .mbar.val i{background:linear-gradient(90deg,#6d675c,#0d9488)}
   .sparkmini{width:68px;height:28px;flex:0 0 auto;margin-left:6px}
   .summary{margin:10px 14px 0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .sumc{background:linear-gradient(150deg,rgba(109,103,92,.10),rgba(13,148,136,.07) 70%,var(--card));border:1px solid rgba(109,103,92,.22);border-radius:18px;padding:11px 12px;cursor:pointer;box-shadow:0 6px 16px rgba(16,24,40,.06)}
+  .sumc{min-width:0;overflow:hidden;background:linear-gradient(150deg,rgba(109,103,92,.10),rgba(13,148,136,.07) 70%,var(--card));border:1px solid rgba(109,103,92,.22);border-radius:18px;padding:11px 12px;cursor:pointer;box-shadow:0 6px 16px rgba(16,24,40,.06)}
+  .sumc em{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
   .sumc span{display:block;font-size:10.5px;font-weight:800;color:#6d675c}
   .sumc b{display:block;font-size:15px;font-weight:900;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .sumc em{display:block;font-style:normal;font-size:22px;font-weight:900;margin-top:3px;letter-spacing:-.02em}
@@ -1257,6 +1258,7 @@ function collectKicks(){
     const k=c.intra&&c.intra.kick; if(!k) continue;
     if(st.kickSeen[c.sym]===k.ts) continue;
     st.kickSeen[c.sym]=k.ts;
+    if(st.kickLog.some(x=>x.sym===c.sym&&x.ts===k.ts)) continue;
     st.kickLog.push({sym:c.sym,name:c.name,ts:k.ts,reb:k.reb,mult:k.mult,low:k.low,px:k.px,dir:'up',detected:Date.now()});
     added=c;
   }
@@ -1268,7 +1270,7 @@ function collectKicks(){
   }
   return added;
 }
-function loadKickSeen(){ try{ const o=JSON.parse(localStorage.getItem('surge.kicks.v1')||'null'); if(o&&o.key===kstDayKey()) st.kickLog=o.log||[]; }catch(e){} }
+function loadKickSeen(){ try{ const o=JSON.parse(localStorage.getItem('surge.kicks.v1')||'null'); if(o&&o.key===kstDayKey()){ st.kickLog=o.log||[]; for(const k of st.kickLog){ if(k&&k.sym) st.kickSeen[k.sym]=k.ts; } } }catch(e){} }
 function saveKickLog(){ try{ localStorage.setItem('surge.kicks.v1', JSON.stringify({key:kstDayKey(), log:(st.kickLog||[]).slice(-30)})); }catch(e){} }
 
 /* ── 시장 온도·단타 탐욕 지수 ── */
@@ -1358,7 +1360,7 @@ function whyLine(sym){
     return {txt:(prim?(prim.e+' '+prim.label+' — '):'📰 ')+t, src:it.src||'뉴스', neg:(prim&&prim.w<0), none:false};
   }
   const f=filOf(sym);
-  if(f && f.f && f.f.length){ const x=f.f[0]; if(daysBetween(x.d)<=14) return {txt:'공시: '+x.form+' — '+x.k+' ('+x.d.slice(5)+')', src:'SEC', neg:x.sc<0, none:false}; }
+  if(f && f.f && f.f.length){ const usable=f.f.filter(y=>y.form!=='PRE 14A'&&y.form!=='DEF 14A'&&y.form!=='S-8'&&daysBetween(y.d)<=14); const x=usable.find(y=>Math.abs(y.sc)>=0.5)||usable[0]; if(x) return {txt:'공시: '+x.form+' — '+x.k+' ('+x.d.slice(5)+')', src:'SEC', neg:x.sc<0, none:false}; }
   if(!ns || ns.doing) return {txt:'뉴스 확인 중…', none:true, loading:true};
   return {txt:'뉴스 없음', none:true};
 }
@@ -1404,7 +1406,9 @@ function recentKicks(ms){
   const now=Date.now(); const out=[];
   for(const k of st.kickLog){ if(now-(k.detected||k.ts||0)<(ms||30*60000)) out.push(k); }
   for(const sym in st.halts){ const ep=st.halts[sym]; if(ep&&ep.kick&&now-ep.resumeTs<(ms||30*60000)) out.push({sym:sym,name:ep.name,ts:ep.kick.ts,reb:ep.kick.pct,mult:ep.kick.mult,dir:ep.kick.dir,detected:ep.resumeTs}); }
-  out.sort((a,b)=>b.ts-a.ts); return out;
+  out.sort((a,b)=>b.ts-a.ts);
+  const seen={}; const ded=[]; for(const k of out){ const key=k.sym+'|'+k.ts; if(seen[key]) continue; seen[key]=1; ded.push(k); }
+  return ded;
 }
 function bandNearRows(){
   if(st.sess!=='reg' && st.sess!=='closed') return [];
