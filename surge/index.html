@@ -14,7 +14,7 @@
 <style>
   :root{
     --bg:#eeece3;--card:#fbf9f3;--tx:#26241f;--tx2:#514d44;--tx3:#77726a;--line:#ddd8cb;
-    --up:#ff5a5f;--down:#4c8dff;--blue:#8b5cf6;--amber:#c77700;--r:18px;
+    --up:#ff5a5f;--down:#4c8dff;--blue:#6d675c;--amber:#c77700;--r:18px;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html{background:var(--bg)}
@@ -31,18 +31,18 @@
   .top{padding:12px 16px 8px}
   .brandrow{display:flex;align-items:center;gap:7px}
   .brandrow h1{margin:0;font-size:20px;letter-spacing:-.02em;font-weight:900}
-  .free{font-size:10.5px;font-weight:800;color:#5b21b6;background:rgba(45,212,191,.14);border-radius:999px;padding:2px 7px}
+  .free{font-size:10.5px;font-weight:800;color:#6d675c;background:rgba(45,212,191,.14);border-radius:999px;padding:2px 7px}
   .sp{flex:1}
   .icbtn{width:38px;height:38px;border:0;border-radius:12px;background:var(--card);color:var(--tx2);
     font-size:17px;box-shadow:0 1px 3px rgba(16,24,40,.07);cursor:pointer;display:flex;align-items:center;justify-content:center}
   .icbtn:active{transform:scale(.95)}
-  .icbtn.on{background:rgba(45,212,191,.14);color:#5b21b6}
+  .icbtn.on{background:rgba(45,212,191,.14);color:#6d675c}
   .icbtn.spin{animation:sp .8s linear infinite}
   @keyframes sp{to{transform:rotate(360deg)}}
   .sessrow{display:flex;align-items:center;gap:8px;margin-top:7px;font-size:12px;color:var(--tx3)}
   .sess{display:inline-flex;align-items:center;gap:4px;font-weight:800;font-size:11.5px;padding:3px 8px;border-radius:999px}
   .sess.reg{background:rgba(224,43,43,.10);color:#b42318}
-  .sess.pre{background:rgba(139,92,246,.16);color:#2dd4bf}
+  .sess.pre{background:rgba(109,103,92,.16);color:#2dd4bf}
   .sess.after{background:rgba(245,165,36,.15);color:#b45309}
   .sess.closed{background:#eef1f6;color:#475467}
   .sess .dot{width:6px;height:6px;border-radius:50%;background:currentColor}
@@ -77,8 +77,8 @@
   .nm span{font-size:11px;color:var(--tx3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .scorebox{flex:0 0 auto;display:flex;align-items:center;gap:5px}
   .scorebox .sbar{width:42px;height:6px;border-radius:99px;background:#e9edf3;overflow:hidden}
-  .scorebox .sbar i{display:block;height:100%;background:linear-gradient(90deg,#5b21b6,#8b5cf6);border-radius:99px}
-  .scorebox em{font-style:normal;font-size:12px;font-weight:900;color:#8b5cf6}
+  .scorebox .sbar i{display:block;height:100%;background:linear-gradient(90deg,#6d675c,#6d675c);border-radius:99px}
+  .scorebox em{font-style:normal;font-size:12px;font-weight:900;color:#6d675c}
   .priceRow{display:flex;align-items:flex-end;gap:8px;margin-top:7px}
   .priceBig{font-size:25px;font-weight:900;letter-spacing:-.03em;line-height:1.05}
   .priceSub{display:flex;flex-direction:column;gap:1px;padding-bottom:1px}
@@ -95,11 +95,11 @@
   .sig{font-size:10.5px;font-weight:800;padding:3px 7px;border-radius:8px;background:#eef1f6;color:#344054}
   .sig.up{background:rgba(255,90,95,.16);color:#b42318}
   .sig.hot{background:rgba(245,165,36,.16);color:#b45309}
-  .sig.blue{background:rgba(45,212,191,.14);color:#5b21b6}
+  .sig.blue{background:rgba(45,212,191,.14);color:#6d675c}
   .meta{font-size:10.5px;color:var(--tx3);margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
   .meta i{font-style:normal;opacity:.5}
   .more{display:block;width:calc(100% - 28px);margin:10px 14px 0;height:44px;border:0;border-radius:14px;background:var(--card);
-    color:#5b21b6;font-size:13.5px;font-weight:900;box-shadow:0 1px 3px rgba(16,24,40,.05);cursor:pointer}
+    color:#6d675c;font-size:13.5px;font-weight:900;box-shadow:0 1px 3px rgba(16,24,40,.05);cursor:pointer}
   .foot{margin:12px 18px 0;font-size:10.5px;color:var(--tx3);line-height:1.5}
   .empty{margin:14px;padding:26px 16px;background:var(--card);border-radius:var(--r);text-align:center;color:var(--tx3);font-size:13px}
   .loading{padding:34px 16px;text-align:center;color:var(--tx3);font-size:13px}
@@ -120,7 +120,7 @@
   .capTop .nm{font-size:11px;color:var(--tx3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
   .badgeOk{font-size:10.5px;font-weight:900;padding:3px 7px;border-radius:8px;background:rgba(255,90,95,.16);color:#b42318}
   .badgeNo{font-size:10.5px;font-weight:900;padding:3px 7px;border-radius:8px;background:#eef1f6;color:var(--tx3)}
-  .badgeGo{font-size:10.5px;font-weight:900;padding:3px 7px;border-radius:8px;background:rgba(45,212,191,.14);color:#5b21b6}
+  .badgeGo{font-size:10.5px;font-weight:900;padding:3px 7px;border-radius:8px;background:rgba(45,212,191,.14);color:#6d675c}
   .capGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
   .capGrid div{background:#f8fafc;border-radius:10px;padding:6px 8px}
   .capGrid span{display:block;font-size:10px;color:var(--tx3)}
@@ -174,9 +174,9 @@
   .chartWrap svg{width:100%;height:auto;display:block}
   .legend{display:flex;gap:10px;flex-wrap:wrap;font-size:10.5px;color:var(--tx3);margin-top:6px}
   .legend i{display:inline-block;width:12px;height:3px;border-radius:2px;vertical-align:middle;margin-right:3px}
-  .bubble{margin-top:8px;background:#f5f3ff;border-radius:12px;padding:9px 10px;font-size:12px;color:#344054;line-height:1.55}
+  .bubble{margin-top:8px;background:#f2f0ea;border-radius:12px;padding:9px 10px;font-size:12px;color:#344054;line-height:1.55}
   .bubble p+p{margin-top:4px}
-  .bubble b{color:#5b21b6}
+  .bubble b{color:#6d675c}
   .mgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
   .mtile{background:#f8fafc;border-radius:12px;padding:8px 10px}
   .mtile span{display:block;font-size:10.5px;color:var(--tx3)}
@@ -186,7 +186,7 @@
   .pt{font-size:10.5px;font-weight:800;background:#eef1f6;color:#344054;border-radius:8px;padding:3px 7px}
   .warn{margin-top:10px;font-size:10.5px;color:var(--tx3);line-height:1.5}
   .links{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
-  .links a{display:flex;align-items:center;justify-content:center;height:44px;border-radius:12px;background:rgba(45,212,191,.14);color:#5b21b6;font-size:12.5px;font-weight:900;text-decoration:none}
+  .links a{display:flex;align-items:center;justify-content:center;height:44px;border-radius:12px;background:rgba(45,212,191,.14);color:#6d675c;font-size:12.5px;font-weight:900;text-decoration:none}
   .links a.y{background:#eef1f6;color:#344054}
   .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:80;background:#1f2937;color:#fff;
     font-size:12.5px;font-weight:800;padding:10px 14px;border-radius:999px;box-shadow:0 6px 18px rgba(10,18,35,.25);max-width:90vw;text-align:center}
@@ -195,14 +195,14 @@
   .mkt{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:7px;margin-top:9px}
   .mt{background:var(--card);border-radius:14px;padding:8px 10px;box-shadow:0 1px 2px rgba(16,24,40,.05);display:flex;flex-direction:column;min-width:0}
   .mt .lb{font-size:10px;color:var(--tx3);font-weight:800;white-space:nowrap}
-  .mt b.big{font-size:21px;font-weight:900;letter-spacing:-.03em;line-height:1.2;color:#5b21b6}
+  .mt b.big{font-size:21px;font-weight:900;letter-spacing:-.03em;line-height:1.2;color:#6d675c}
   .mt b.md{font-size:14px;font-weight:900;letter-spacing:-.02em;line-height:1.35}
   .mt small{font-size:9.5px;color:var(--tx3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
   .mt small.u{color:var(--up)} .mt small.d{color:var(--down)}
 
   .tabs::-webkit-scrollbar{display:none}
   .tabs button{flex:0 0 auto;padding:9px 7px;font-size:11px}
-  .lv.p{background:#f1e9ff;color:#5b2fb5}
+  .lv.p{background:#f0ede6;color:#6d675c}
 
   .nm b .tk{font-style:normal;font-size:10.5px;font-weight:800;color:var(--tx3);background:#eef1f6;border-radius:6px;padding:1px 5px;margin-left:3px;vertical-align:2px;letter-spacing:0}
   .nm b{display:flex;align-items:center;flex-wrap:wrap;gap:2px 0}
@@ -218,7 +218,7 @@
   .hg{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--tx2);font-weight:800}
   .hg span{width:60px;flex:0 0 auto}
   .hg b{width:30px;text-align:right;font-size:12px;color:var(--tx)}
-  .hailine{margin-top:9px;background:#f5f3ff;border-radius:11px;padding:8px 10px;font-size:12px;color:#344054;line-height:1.45}
+  .hailine{margin-top:9px;background:#f2f0ea;border-radius:11px;padding:8px 10px;font-size:12px;color:#344054;line-height:1.45}
   .accstrip{display:flex;flex-wrap:wrap;gap:7px;overflow-x:hidden;padding:8px 14px 2px}
   .accstrip::-webkit-scrollbar{display:none}
   .acct{flex:0 0 auto;border:0;background:var(--card);border-radius:14px;padding:9px 11px;text-align:left;box-shadow:0 1px 2px rgba(16,24,40,.06);cursor:pointer}
@@ -228,7 +228,7 @@
 
   .lvl{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
   .lv{font-size:10.5px;font-weight:800;padding:3px 7px;border-radius:8px}
-  .lv.e{background:rgba(45,212,191,.14);color:#5b21b6}
+  .lv.e{background:rgba(45,212,191,.14);color:#6d675c}
   .lv.t{background:rgba(255,90,95,.16);color:#b42318}
   .lv.s{background:rgba(255,90,95,.16);color:#b3261a}
 
@@ -270,7 +270,7 @@
   .rangebox{margin-top:8px}
   .rlab{display:flex;justify-content:space-between;font-size:10.5px;color:var(--tx3);font-weight:700}
   .rbar{position:relative;height:7px;border-radius:99px;background:#e9edf3;margin-top:4px}
-  .rbar i{position:absolute;top:-2.5px;width:12px;height:12px;border-radius:50%;background:#8b5cf6;border:2px solid #fff;transform:translateX(-50%);box-shadow:0 1px 3px rgba(0,0,0,.2)}
+  .rbar i{position:absolute;top:-2.5px;width:12px;height:12px;border-radius:50%;background:#6d675c;border:2px solid #fff;transform:translateX(-50%);box-shadow:0 1px 3px rgba(0,0,0,.2)}
 
   .accTop{display:flex;align-items:center;gap:6px}
   .accTop b{font-size:24px;font-weight:900;letter-spacing:-.03em}
@@ -290,7 +290,7 @@
   .srow .sl{width:88px;flex:0 0 auto;font-weight:800;color:var(--tx2)}
   .srow .sn{width:30px;flex:0 0 auto;color:var(--tx3);font-weight:700}
   .srow .sb{flex:1;height:6px;border-radius:99px;background:#e9edf3;overflow:hidden}
-  .srow .sb i{display:block;height:100%;background:#8b5cf6;border-radius:99px}
+  .srow .sb i{display:block;height:100%;background:#6d675c;border-radius:99px}
   .srow .sv{width:46px;text-align:right;font-weight:900}
   .srow .sr{width:32px;text-align:right;color:var(--tx3);font-weight:700}
 
@@ -317,7 +317,7 @@
   .nfhead{margin:10px 14px 0;background:var(--card);border-radius:var(--r);padding:11px 13px;box-shadow:0 1px 3px rgba(16,24,40,.05)}
   .nfrow1{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
   .nfrow1 b{font-size:13.5px;font-weight:900;letter-spacing:-.01em}
-  .nfsess{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;background:rgba(139,92,246,.16);color:#2dd4bf}
+  .nfsess{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;background:rgba(109,103,92,.16);color:#2dd4bf}
   .nfsess.live{background:rgba(255,90,95,.16);color:#b42318}
   .nfsess.end{background:#eef1f6;color:#475467}
   .nfsess.hol{background:rgba(245,165,36,.15);color:#b45309}
@@ -334,17 +334,17 @@
   .kcard.first{border:1.5px solid #f0c14b;box-shadow:0 2px 10px rgba(240,193,75,.22)}
   .krank{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:23px;padding:0 6px;border-radius:8px;background:#eef1f6;color:var(--tx2);font-size:11px;font-weight:900}
   .kcard.first .krank{background:rgba(245,165,36,.18);color:#3a2600}
-  .kcard.second .krank,.kcard.third .krank{background:rgba(45,212,191,.14);color:#5b21b6}
+  .kcard.second .krank,.kcard.third .krank{background:rgba(45,212,191,.14);color:#6d675c}
   .kbadges{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
   .kingbadge{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:900;padding:3px 8px;border-radius:8px;background:linear-gradient(90deg,#fff1c2,#ffe08a);color:#3a2600;border:1px solid #f0c14b}
-  .kwhy{margin-top:8px;background:#f5f3ff;border-radius:11px;padding:8px 10px;font-size:12px;color:#344054;line-height:1.5;font-weight:800}
+  .kwhy{margin-top:8px;background:#f2f0ea;border-radius:11px;padding:8px 10px;font-size:12px;color:#344054;line-height:1.5;font-weight:800}
   .kco{margin-top:7px;font-size:11.5px;color:var(--tx2);line-height:1.55}
   .kco b{color:var(--tx);font-weight:900}
   .kstat{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
   .kstat span{font-size:10.5px;font-weight:800;background:#eef1f6;color:#344054;border-radius:8px;padding:3px 7px}
   .kstat span.u{background:rgba(255,90,95,.16);color:#b42318}
   .kstat span.hot{background:rgba(245,165,36,.16);color:#b45309}
-  .kstat span.blue{background:rgba(45,212,191,.14);color:#5b21b6}
+  .kstat span.blue{background:rgba(45,212,191,.14);color:#6d675c}
   .ksec{margin-top:9px}
   .ksec h4{margin:0 0 6px;font-size:12px;font-weight:900;letter-spacing:-.01em}
   .ksec h4 small{font-size:10px;color:var(--tx3);font-weight:700;margin-left:4px}
@@ -352,7 +352,7 @@
   .newslist a{display:block;text-decoration:none;background:#f8fafc;border-radius:10px;padding:8px 9px}
   .newslist a b{display:block;font-size:12px;color:var(--tx);font-weight:800;line-height:1.42}
   .newslist a span{display:block;font-size:10px;color:var(--tx3);margin-top:2px}
-  .newslist a.none{color:#5b21b6;font-size:11.5px;font-weight:800;text-align:center;background:rgba(45,212,191,.14)}
+  .newslist a.none{color:#6d675c;font-size:11.5px;font-weight:800;text-align:center;background:rgba(45,212,191,.14)}
   .nfsec-t{display:flex;align-items:center;gap:5px;margin:12px 16px 2px;font-size:13.5px;font-weight:900}
   .nfsec-t small{margin-left:auto;font-size:10.5px;color:var(--tx3);font-weight:700}
   .nrow{padding:10px 12px 9px}
@@ -369,29 +369,29 @@
   .afguide{margin:8px 14px 0;padding:8px 10px;border-radius:12px;background:rgba(245,165,36,.15);color:#8a5300;font-size:11.5px;font-weight:700;line-height:1.45}
 
   /* ══════ 2027 redesign: dark theme + bottom tabs + purple/mint ══════ */
-  :root{--bg:#eeece3;--card:#fbf9f3;--tx:#26241f;--tx2:#514d44;--tx3:#77726a;--line:#ddd8cb;--up:#e02b2b;--down:#2563eb;--blue:#7c3aed;--amber:#b45309;--r:20px}
+  :root{--bg:#eeece3;--card:#fbf9f3;--tx:#26241f;--tx2:#514d44;--tx3:#77726a;--line:#ddd8cb;--up:#e02b2b;--down:#2563eb;--blue:#6d675c;--amber:#b45309;--r:20px}
   html,body{background:var(--bg);color:var(--tx);overflow-x:hidden}
-  body{background:radial-gradient(900px 420px at 50% -180px,rgba(124,58,237,.05),transparent 62%),radial-gradient(620px 320px at 100% 0,rgba(13,148,136,.04),transparent 60%),var(--bg)}
+  body{background:radial-gradient(900px 420px at 50% -180px,rgba(109,103,92,.05),transparent 62%),radial-gradient(620px 320px at 100% 0,rgba(13,148,136,.04),transparent 60%),var(--bg)}
   .app{max-width:520px;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
-  .brandrow h1{background:linear-gradient(135deg,#7c3aed,#0d9488);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+  .brandrow h1{background:linear-gradient(135deg,#6d675c,#0d9488);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
   .icbtn{background:#eef1f6;color:#475467;box-shadow:0 1px 0 rgba(16,24,40,.03)}
-  .icbtn.on{background:rgba(124,58,237,.14);color:#5b21b6}
+  .icbtn.on{background:rgba(109,103,92,.14);color:#6d675c}
   .sessrow,.nfmeta,.foot,.meta,.dim,.kco,.nrowline .nmuted{color:var(--tx3)}
   .sess.reg{background:rgba(224,43,43,.10);color:#b42318}
-  .sess.pre{background:rgba(124,58,237,.12);color:#5b21b6}
+  .sess.pre{background:rgba(109,103,92,.12);color:#6d675c}
   .sess.after{background:rgba(180,83,9,.10);color:#b45309}
   .sess.closed{background:#eef1f6;color:#475467}
   .stats div,.mt,.card,.sec,.nfhead,.copybox,.sumcard,.capItem,.coin,.guide,.sheetIn,.qbar input,.qdrop,.more{background:var(--card);color:var(--tx);box-shadow:0 1px 0 rgba(16,24,40,.02),0 6px 18px rgba(16,24,40,.07)}
   .empty{background:var(--card);color:var(--tx3)}
-  .mt b.big{color:#5b21b6}
+  .mt b.big{color:#6d675c}
   .qbar input::placeholder{color:#98a2b3}
-  .qbar input:focus{border-color:#7c3aed}
+  .qbar input:focus{border-color:#6d675c}
   .qdrop{background:#fbf9f3}
   .qrow{border-top-color:var(--line)}
   .tabs{position:sticky;left:0;right:0;top:0;bottom:auto;margin:0;padding:4px 4px;z-index:45;border-radius:0;background:#fbf9f3;border-bottom:1px solid #ddd8cb;box-shadow:0 2px 8px rgba(60,50,30,.06);gap:2px;overflow-x:hidden;flex-wrap:nowrap;display:flex;width:100%;box-sizing:border-box}
   .tabs button{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:5px 0;border-radius:5px;font-size:9px;font-weight:800;color:#5b6676;line-height:1.15;white-space:nowrap;overflow:hidden}
   .tabs button i{font-style:normal;font-size:13px;line-height:1.1}
-  .tabs button.on{background:rgba(124,58,237,.12);color:#5b21b6;box-shadow:inset 0 2px 0 0 #7c3aed}
+  .tabs button.on{background:rgba(109,103,92,.12);color:#6d675c;box-shadow:inset 0 2px 0 0 #6d675c}
   .tabs .cnt{color:#0d9488;font-size:2.2vw}
   .card{border:1px solid var(--line);border-radius:20px}
   .card:active{background:#f2f4f8}
@@ -403,9 +403,9 @@
   .nm b{color:var(--tx)} .nm span{color:var(--tx3)}
   .nm b .tk{background:#eef1f6;color:#475467}
   .scorebox .sbar,.vbar,.gbar,.lbar,.rbar,.sentbar{background:#e9edf3}
-  .scorebox .sbar i,.vbar i{background:linear-gradient(90deg,#7c3aed,#0d9488)}
+  .scorebox .sbar i,.vbar i{background:linear-gradient(90deg,#6d675c,#0d9488)}
   .vbar i.hot{background:linear-gradient(90deg,#f59e0b,#e02b2b)}
-  .scorebox em{color:#5b21b6}
+  .scorebox em{color:#6d675c}
   .sig{background:#eef1f6;color:#344054}
   .sig.up,.kstat span.u{background:rgba(224,43,43,.10);color:#b42318}
   .sig.hot,.kstat span.hot{background:rgba(180,83,9,.11);color:#b45309}
@@ -413,20 +413,20 @@
   .sig.ccb{background:#eef1f6;color:#667085}
   .sig.warn{background:rgba(224,43,43,.13);color:#b42318}
   .chip{background:#eef1f6;color:#344054}
-  .chip.on{background:linear-gradient(135deg,#7c3aed,#0d9488);color:#ffffff;font-weight:900}
+  .chip.on{background:linear-gradient(135deg,#6d675c,#0d9488);color:#ffffff;font-weight:900}
   .banner,.afguide,.nfnote{background:#fff7e6 !important;color:#8a5300 !important;border:1px solid #f5d9a8}
   .guide summary{color:var(--tx)} .guide .body{color:var(--tx2)} .guide .body b{color:var(--tx)}
-  .bubble,.hailine,.kwhy{background:#f5f3ff;color:#344054;border:1px solid rgba(124,58,237,.16)}
-  .bubble b,.kwhy b{color:#5b21b6}
+  .bubble,.hailine,.kwhy{background:#f2f0ea;color:#344054;border:1px solid rgba(109,103,92,.16)}
+  .bubble b,.kwhy b{color:#6d675c}
   .ailine{background:#f8fafc;border:1px solid var(--line)} .ailine p{color:var(--tx)}
   .ladder{background:#f8fafc}
   .lrow .ll,.lrow em{color:var(--tx2)} .lrow b{color:var(--tx)}
   .vwline{background:#ecfdf7;color:#0f766e;border:1px solid #c7f0e4}
   .vwline.rich{background:#fff7e6;color:#8a5300;border-color:#f5d9a8}
-  .copybox{border:1px dashed rgba(124,58,237,.35)}
+  .copybox{border:1px dashed rgba(109,103,92,.35)}
   .copytext{background:#f8fafc;color:#1d2939;border:1px solid var(--line)}
-  .copyhead{color:#5b21b6}
-  .copybtn{background:linear-gradient(135deg,#7c3aed,#0d9488);color:#ffffff;font-weight:900}
+  .copyhead{color:#6d675c}
+  .copybtn{background:linear-gradient(135deg,#6d675c,#0d9488);color:#ffffff;font-weight:900}
   .kstat span{background:#eef1f6;color:#344054}
   .kingbadge{background:linear-gradient(135deg,#fde68a,#f5b301);color:#3a2600;border-color:#eab308}
   .krank{background:#eef1f6;color:#475467}
@@ -434,7 +434,7 @@
   .newslist a.none{background:#ecfdf7;color:#0f766e}
   .nrowline .nchg{color:var(--tx)} .nrowline .nchg.u{color:var(--up)} .nrowline .nchg.d{color:var(--down)}
   .warnhot{background:#fef3f2;color:#b42318;border:1px solid #fecdca}
-  .more{color:#5b21b6;background:#f2f4f8}
+  .more{color:#6d675c;background:#f2f4f8}
   .toast{background:#101828;color:#ffffff}
   .sheet{background:rgba(16,24,40,.44)}
   .sheetIn{background:#fbf9f3}
@@ -447,40 +447,40 @@
   .capGrid div span{color:var(--tx3)} .capGrid div b{color:var(--tx)}
   .sentbar{background:linear-gradient(90deg,#2563eb,#e9edf3 50%,#e02b2b)}
   .pts .pt{background:#eef1f6;color:#344054}
-  .links a{background:rgba(124,58,237,.09);color:#5b21b6}
+  .links a{background:rgba(109,103,92,.09);color:#6d675c}
   .links a.y{background:#eef1f6;color:#344054}
   .warn{color:#667085}
   .foot,.warn,.meta{line-height:1.6}
   /* ── ENTJ mode + 오늘의 규칙 ── */
-  .entjmode{margin:0 0 9px;padding:12px 13px;border-radius:16px;background:linear-gradient(135deg,rgba(124,58,237,.12),rgba(13,148,136,.10));border:1px solid rgba(124,58,237,.28)}
+  .entjmode{margin:0 0 9px;padding:12px 13px;border-radius:16px;background:linear-gradient(135deg,rgba(109,103,92,.12),rgba(13,148,136,.10));border:1px solid rgba(109,103,92,.28)}
   .entjmode b{display:block;font-size:15px;font-weight:900;letter-spacing:-.02em;color:#1d2939}
   .entjmode p{margin:5px 0 0;font-size:11.5px;font-weight:700;color:#475467;line-height:1.5}
   .entjrules{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
   .entjrules span{font-size:10px;font-weight:800;color:#344054;background:#fbf9f3;border:1px solid #e4e7ec;border-radius:999px;padding:3px 8px}
-  .rulebox{margin:10px 14px 0;background:linear-gradient(160deg,rgba(124,58,237,.08),rgba(13,148,136,.06) 70%,var(--card));border:1px solid rgba(124,58,237,.20);border-radius:20px;padding:12px 13px}
+  .rulebox{margin:10px 14px 0;background:linear-gradient(160deg,rgba(109,103,92,.08),rgba(13,148,136,.06) 70%,var(--card));border:1px solid rgba(109,103,92,.20);border-radius:20px;padding:12px 13px}
   .rhead{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:900}
   .rprog{margin-left:auto;font-size:11.5px;font-weight:900;color:#0f766e;background:rgba(13,148,136,.11);padding:3px 9px;border-radius:999px}
   .rbar2{height:6px;border-radius:99px;background:#e9edf3;margin:8px 0 4px;overflow:hidden}
-  .rbar2 i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7c3aed,#0d9488);transition:width .35s ease}
+  .rbar2 i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#6d675c,#0d9488);transition:width .35s ease}
   .rlist{margin-top:6px;display:flex;flex-direction:column}
   .rrow{position:relative;display:flex;align-items:flex-start;gap:9px;padding:8px 0;border-top:1px solid rgba(16,24,40,.06);cursor:pointer}
   .rrow:first-child{border-top:0}
   .rrow input{position:absolute;opacity:0;width:0;height:0}
   .rcheck{flex:0 0 auto;width:22px;height:22px;border-radius:8px;border:1.5px solid #344054;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:transparent;transition:background .2s,border-color .2s;margin-top:1px}
   .rtext{font-size:12.5px;line-height:1.5;color:var(--tx);font-weight:700;transition:color .2s}
-  .entjtag{display:inline-block;font-size:9px;font-weight:900;color:#5b21b6;background:rgba(124,58,237,.10);border:1px solid rgba(124,58,237,.28);border-radius:6px;padding:1px 5px;margin-left:6px;vertical-align:1px}
+  .entjtag{display:inline-block;font-size:9px;font-weight:900;color:#6d675c;background:rgba(109,103,92,.10);border:1px solid rgba(109,103,92,.28);border-radius:6px;padding:1px 5px;margin-left:6px;vertical-align:1px}
   .rrow input:checked + .rcheck{background:linear-gradient(135deg,#16a34a,#0d9488);border-color:transparent;color:#ffffff;animation:rpop .34s cubic-bezier(.34,1.56,.64,1)}
   .rrow input:checked + .rcheck:after{content:'✓'}
   .rrow input:checked ~ .rtext{color:#98a2b3;text-decoration:line-through;text-decoration-color:rgba(13,148,136,.6)}
   @keyframes rpop{0%{transform:scale(.5)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
   .rmemo{margin-top:9px}
   .rmemo input{width:100%;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--tx);font:inherit;font-size:12px;outline:none}
-  .rmemo input:focus{border-color:#7c3aed}
+  .rmemo input:focus{border-color:#6d675c}
   /* ── 📖 참고서 + 💡 실전 팁 ── */
   .booklead{margin:10px 14px 0;font-size:11.5px;color:var(--tx3);line-height:1.55}
   .tips{margin:10px 14px 0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px 13px;box-shadow:0 6px 18px rgba(16,24,40,.06)}
   .tiph{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:900;margin-bottom:8px}
-  .tipday{background:linear-gradient(135deg,rgba(124,58,237,.10),rgba(13,148,136,.09));border:1px solid rgba(124,58,237,.24);border-radius:14px;padding:10px 11px;margin-bottom:9px}
+  .tipday{background:linear-gradient(135deg,rgba(109,103,92,.10),rgba(13,148,136,.09));border:1px solid rgba(109,103,92,.24);border-radius:14px;padding:10px 11px;margin-bottom:9px}
   .tipday b{display:block;font-size:13px;font-weight:900;color:#1d2939}
   .tipday p{margin:4px 0 0;font-size:12px;color:#475467;line-height:1.55}
   .tipday em{display:block;margin-top:5px;font-style:normal;font-size:11px;color:#0f766e;font-weight:700}
@@ -502,9 +502,9 @@
 
   .follow{margin:10px 14px 0}
   .fnote{font-size:12px;color:var(--tx2);line-height:1.65;margin:2px 2px 7px}
-  .fcard{background:var(--card);border:1px solid var(--line);border-left:3px solid #7c3aed;border-radius:14px;padding:11px 12px;margin-top:7px;box-shadow:0 4px 12px rgba(16,24,40,.05)}
+  .fcard{background:var(--card);border:1px solid var(--line);border-left:3px solid #6d675c;border-radius:14px;padding:11px 12px;margin-top:7px;box-shadow:0 4px 12px rgba(16,24,40,.05)}
   .fcard .fwhen{font-size:12px;font-weight:800;color:var(--tx2)}
-  .fcard .fwho{font-size:13.5px;font-weight:900;color:#5b21b6;margin-top:3px}
+  .fcard .fwho{font-size:13.5px;font-weight:900;color:#6d675c;margin-top:3px}
   .fcard p{margin:5px 0 0;font-size:13px;color:var(--tx);line-height:1.6;font-weight:700}
 
   /* ── visual polish ── */
@@ -534,11 +534,11 @@
   .mbar.chg i{background:linear-gradient(90deg,#f87171,#e02b2b)}
   .mbar.chg.dn i{background:linear-gradient(90deg,#60a5fa,#2563eb)}
   .mbar.rvol i{background:linear-gradient(90deg,#fbbf24,#f97316)}
-  .mbar.val i{background:linear-gradient(90deg,#7c3aed,#0d9488)}
+  .mbar.val i{background:linear-gradient(90deg,#6d675c,#0d9488)}
   .sparkmini{width:68px;height:28px;flex:0 0 auto;margin-left:6px}
   .summary{margin:10px 14px 0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .sumc{background:linear-gradient(150deg,rgba(124,58,237,.10),rgba(13,148,136,.07) 70%,var(--card));border:1px solid rgba(124,58,237,.22);border-radius:18px;padding:11px 12px;cursor:pointer;box-shadow:0 6px 16px rgba(16,24,40,.06)}
-  .sumc span{display:block;font-size:10.5px;font-weight:800;color:#5b21b6}
+  .sumc{background:linear-gradient(150deg,rgba(109,103,92,.10),rgba(13,148,136,.07) 70%,var(--card));border:1px solid rgba(109,103,92,.22);border-radius:18px;padding:11px 12px;cursor:pointer;box-shadow:0 6px 16px rgba(16,24,40,.06)}
+  .sumc span{display:block;font-size:10.5px;font-weight:800;color:#6d675c}
   .sumc b{display:block;font-size:15px;font-weight:900;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .sumc em{display:block;font-style:normal;font-size:22px;font-weight:900;margin-top:3px;letter-spacing:-.02em}
   .sumc small{display:block;font-size:10.5px;color:var(--tx3);font-weight:700;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -550,11 +550,95 @@
   .brainbox{margin:10px 14px 0}
   .braincard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:11px 13px;margin-top:8px;box-shadow:0 4px 12px rgba(16,24,40,.05)}
   .braincard h5{margin:0 0 6px;font-size:13.5px;font-weight:900}
-  .braincard.r h5{color:#0f766e} .braincard.l h5{color:#5b21b6}
+  .braincard.r h5{color:#0f766e} .braincard.l h5{color:#6d675c}
   .braincard ul{margin:0;padding-left:17px}
   .braincard li{font-size:12.5px;color:var(--tx2);line-height:1.6;margin:5px 0}
   .braincard li b{color:var(--tx)}
   .braincard p{margin:6px 0 0;font-size:11.5px;color:var(--tx3);font-weight:700}
+
+  /* ═══ 단타맵 기능: 상태·태그·실시간(LULD·킥)·시장온도·공시 ═══ */
+  .alertbar{margin:6px 14px 0;display:flex;flex-direction:column;gap:5px}
+  .alitem{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-left:4px solid #6d675c;border-radius:12px;padding:7px 9px;font-size:11.5px;font-weight:800;color:var(--tx);cursor:pointer;box-shadow:0 2px 8px rgba(16,24,40,.06)}
+  .alitem .alt{flex:1;min-width:0;line-height:1.4}
+  .alitem.halt{border-left-color:#b42318;background:#fef3f2}
+  .alitem.resume{border-left-color:#0f766e;background:#ecfdf7}
+  .alitem.kick{border-left-color:#6d675c}
+  .alitem .cd{font-variant-numeric:tabular-nums;font-weight:900;color:#b42318;font-size:12.5px}
+  .alitem .alx{margin-left:auto;font-size:10.5px;color:var(--tx3);font-weight:700;white-space:nowrap}
+
+  .mood{margin:8px 14px 0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px;box-shadow:0 4px 12px rgba(16,24,40,.05)}
+  .moodrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11.5px;font-weight:700;color:var(--tx2)}
+  .moodrow+.moodrow{margin-top:6px}
+  .moodrow b{font-weight:900;color:var(--tx)}
+  .moodlab{font-weight:900;color:var(--tx);font-size:12px}
+  .moodnum{font-size:20px;letter-spacing:-.02em;font-weight:900;color:#6d675c;line-height:1}
+  .moodbar{flex:1;height:7px;border-radius:99px;background:#e9edf3;overflow:hidden;min-width:56px}
+  .moodbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#6d675c,#b45309)}
+  .moodtag{font-size:10.5px;font-weight:900;padding:2px 7px;border-radius:999px;background:#eef1f6;color:#344054}
+  .moodline{margin-top:6px;font-size:11px;color:var(--tx3);line-height:1.45;font-weight:700}
+
+  .sig.st-gn{background:rgba(224,43,43,.12);color:#b42318}
+  .sig.st-turn{background:rgba(180,83,9,.12);color:#b45309}
+  .sig.st-reb{background:rgba(13,148,136,.12);color:#0f766e}
+  .sig.st-dump{background:#fde8e8;color:#991b1b;border:1px solid #f5b5b5}
+  .sig.st-vol{background:rgba(245,165,36,.18);color:#8a5300}
+  .sig.st-drop{background:rgba(37,99,235,.12);color:#1d4ed8}
+  .sig.risk{background:rgba(224,43,43,.12);color:#b42318}
+  .sig.rtag{background:#eef1f6;color:#475467}
+  .sig.kick{background:#f2f0ea;color:#4a4438;border:1px solid #cfc9bb}
+  .sig.kick.dn{background:rgba(37,99,235,.10);color:#1d4ed8;border-color:#bfd3fb}
+  .sig.halt{background:#fef3f2;color:#b42318;border:1px solid #fecdca}
+
+  .livecards{padding:4px 14px 0;display:flex;flex-direction:column;gap:6px}
+  .livecard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 10px;cursor:pointer}
+  .livecard .lt{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .livecard .lt b{font-size:13px;font-weight:900}
+  .livecard .lt .lk{font-style:normal;font-size:10px;font-weight:800;color:var(--tx3);background:#eef1f6;border-radius:6px;padding:1px 5px}
+  .livecard .lm{font-size:11px;color:var(--tx2);font-weight:700;line-height:1.45;margin-top:3px}
+  .livecard .lr{display:flex;align-items:center;gap:6px;margin-top:4px;flex-wrap:wrap}
+  .cd{font-variant-numeric:tabular-nums;font-weight:900;letter-spacing:.02em}
+  .cd.big{font-size:22px;color:#b42318;line-height:1.1}
+  .cdbar{height:6px;border-radius:99px;background:#e9edf3;overflow:hidden;margin-top:5px}
+  .cdbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#b42318,#f59e0b);transition:width 1s linear}
+  .nowrows{display:flex;flex-direction:column;gap:6px;padding:4px 14px 0}
+  .nowrow{display:flex;align-items:center;gap:7px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:7px 9px;cursor:pointer}
+  .nowrow .nn{min-width:0;flex:1;line-height:1.25}
+  .nowrow .nn b{font-size:12.5px;font-weight:900;display:flex;align-items:center;gap:3px;flex-wrap:wrap}
+  .nowrow .nn b em{font-style:normal;font-size:9.5px;font-weight:800;color:var(--tx3);background:#eef1f6;border-radius:5px;padding:0 4px}
+  .nowrow .nn span{display:block;font-size:10.5px;color:var(--tx3);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nowrow .np{text-align:right;white-space:nowrap}
+  .nowrow .np b{display:block;font-size:12.5px;font-weight:900}
+  .nowrow .np span{font-size:11px;font-weight:900}
+  .nowrow .why{flex-basis:100%;font-size:10.5px;color:var(--tx2);font-weight:700;line-height:1.4}
+
+  .chk{display:flex;flex-direction:column;gap:5px}
+  .chkrow{display:flex;align-items:flex-start;gap:7px;background:#f8fafc;border:1px solid var(--line);border-radius:11px;padding:7px 9px}
+  .chkrow .ci{flex:0 0 auto;font-size:13px;line-height:1.3}
+  .chkrow .cb{min-width:0;flex:1}
+  .chkrow .cb b{display:block;font-size:12px;font-weight:900;color:var(--tx)}
+  .chkrow .cb span{display:block;font-size:10.5px;color:var(--tx3);font-weight:700;line-height:1.45;margin-top:1px}
+  .chkrow.ok{background:#f4faf7;border-color:#d5ece1}
+  .chkrow.warn{background:#fef6ee;border-color:#f5d9a8}
+  .chkrow.bad{background:#fef3f2;border-color:#fecdca}
+  .chkverdict{font-size:12px;font-weight:900;margin-bottom:7px;line-height:1.45}
+  .fil{display:block;text-decoration:none;color:inherit;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:8px 9px;margin-top:6px}
+  .fil:first-child{margin-top:0}
+  .fil .fhead{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+  .fil .fhead b{font-size:12.5px;font-weight:900;color:var(--tx)}
+  .fil .fdate{font-size:10.5px;color:var(--tx3);font-weight:700}
+  .fil .fscore{margin-left:auto;font-size:10.5px;font-weight:900;border-radius:999px;padding:2px 7px}
+  .fil .fscore.pos{background:rgba(13,148,136,.12);color:#0f766e}
+  .fil .fscore.neg{background:rgba(224,43,43,.12);color:#b42318}
+  .fil .fscore.mid{background:#eef1f6;color:#475467}
+  .fil .fsum{font-size:11.5px;color:var(--tx2);font-weight:700;line-height:1.5;margin-top:4px}
+  .fil .fex{font-size:10.5px;color:#667085;line-height:1.45;margin-top:3px;font-style:italic}
+  .fil .flink{font-size:10.5px;color:#6d675c;font-weight:900;margin-top:4px;display:inline-block}
+  .autotag{font-size:9.5px;font-weight:800;color:#6d675c;background:#f2f0ea;border:1px solid #d9d4c8;border-radius:6px;padding:1px 4px;margin-left:3px}
+  .sqz{display:flex;align-items:center;gap:8px}
+  .sqz b{font-size:22px;font-weight:900;letter-spacing:-.02em}
+  .sqbar{flex:1;height:8px;border-radius:99px;background:#e9edf3;overflow:hidden}
+  .sqbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#6d675c,#b45309)}
+  .whyline{margin-top:5px;font-size:11.5px;color:var(--tx2);font-weight:700;line-height:1.45}
 </style>
 </head>
 <body>
@@ -596,6 +680,8 @@
     <button data-tab="book"><i>📚</i>참고서</button>
   </nav>
 
+  <div id="alertBar" class="alertbar" hidden></div>
+
   <div class="qbar">
     <input id="qIn" type="search" placeholder="🔍 종목 검색 — 티커·이름 (예: COPR, 아이다호)" autocomplete="off" autocapitalize="characters" spellcheck="false" />
     <div id="qDrop" class="qdrop" hidden></div>
@@ -603,11 +689,14 @@
 
   <main>
     <section id="tab-home">
+      <div id="homeMood"></div>
+      <div id="homeLive"></div>
       <div id="homeSum" class="summary"></div>
       <div id="homeTop"><div class="loading">지금 미국 저가주를 살펴보는 중…</div></div>
+      <div id="homeNow"></div>
       <div class="hsec"><span class="hico">📰</span><b>나스닥·시장 뉴스</b><span class="hsub">CNBC 번역</span></div>
       <div class="sec" style="margin:8px 14px 0" id="homeNews"><p class="dim">뉴스를 불러오는 중…</p></div>
-      <p class="foot">무료 시세(CNBC·트레이딩뷰) 기준이고 투자 권유가 아니에요. 실제 거래 전 토스증권에서 현재가를 꼭 확인하세요.</p>
+      <p class="foot">무료 시세(CNBC·트레이딩뷰) 기준이고 투자 권유가 아니에요. 실제 거래 전 토스증권에서 현재가를 꼭 확인하세요. 위험 태그·공시 요약은 SEC EDGAR·Yahoo 공개 데이터를 규칙으로 계산한 추정이에요.</p>
     </section>
 
     <section id="tab-news" hidden>
@@ -624,7 +713,7 @@
       <div id="nfKings"></div>
       <div id="nfRest"></div>
       <div id="nfAcc"></div>
-      <p class="foot">뉴스 제목은 CNBC·GlobeNewswire 공개 피드를 번역한 것이고, 점수·AI 해석은 제목 키워드와 시세 지표를 규칙으로 계산한 참고값이에요. 투자 권유가 아니에요. 뉴스가 없는 종목은 '뉴스 없음'으로 표시돼요.<br>🧺 세력 추정 평단은 그 종목 당일 거래량 가중 평균가(VWAP)로 짐작한 값이며 정확한 매집 평단이 아니에요. 현재가가 추정 평단의 3배 이상이면 '⚠ 차익 여유 큼' 배지를 붙여요.<br>다크풀 거래·공매도 잔고는 무료로 볼 수 있는 공개 데이터가 없어 이 화면에서 뺐어요.</p>
+      <p class="foot">뉴스 제목은 CNBC·GlobeNewswire 공개 피드를 번역한 것이고, 점수·AI 해석은 제목 키워드와 시세 지표를 규칙으로 계산한 참고값이에요. 투자 권유가 아니에요. 뉴스가 없는 종목은 '뉴스 없음'으로 표시돼요.<br>🧺 세력 추정 평단은 그 종목 당일 거래량 가중 평균가(VWAP)로 짐작한 값이며 정확한 매집 평단이 아니에요. 현재가가 추정 평단의 3배 이상이면 '⚠ 차익 여유 큼' 배지를 붙여요.<br>다크풀 거래·공매도 잔고는 Yahoo 공개 데이터 스냅샷(월 2회 공시, 최대 2주 지연) 기준이고 값이 없으면 데이터 없음으로 표시해요. 다크풀 거래는 무료 공개 데이터가 없어 뺐어요.</p>
     </section>
 
     <section id="tab-after" hidden>
@@ -645,7 +734,7 @@
         </div>
       </div>
       <div id="afList" class="cards"></div>
-      <p class="foot">미국 애프터장(정규장 종료 16:00~20:00 ET, 한국 시간 동절기 06:00~10:00)의 저가주($0.30~$10, 나스닥·뉴욕·아멕스) 등락 기준이에요. 트레이딩뷰 무료 데이터라 약 15분 늦을 수 있고, 투자 권유가 아니에요.<br>🧺 세력 추정 평단은 애프터장 거래가 얇아서 정규장 거래량 가중 평균가(VWAP)로 짐작한 값이며, 정확한 매집 평단이 아니에요. 현재가가 추정 평단의 3배 이상이면 '⚠ 차익 여유 큼' 배지를 붙여요.<br>다크풀 거래·공매도 잔고는 무료로 볼 수 있는 공개 데이터가 없어 이 화면에서 뺐어요.</p>
+      <p class="foot">미국 애프터장(정규장 종료 16:00~20:00 ET, 한국 시간 동절기 06:00~10:00)의 저가주($0.30~$10, 나스닥·뉴욕·아멕스) 등락 기준이에요. 트레이딩뷰 무료 데이터라 약 15분 늦을 수 있고, 투자 권유가 아니에요.<br>🧺 세력 추정 평단은 애프터장 거래가 얇아서 정규장 거래량 가중 평균가(VWAP)로 짐작한 값이며, 정확한 매집 평단이 아니에요. 현재가가 추정 평단의 3배 이상이면 '⚠ 차익 여유 큼' 배지를 붙여요.<br>다크풀 거래·공매도 잔고는 Yahoo 공개 데이터 스냅샷(월 2회 공시, 최대 2주 지연) 기준이고 값이 없으면 데이터 없음으로 표시해요. 다크풀 거래는 무료 공개 데이터가 없어 뺐어요.</p>
     </section>
 
     <section id="tab-cand" hidden>
@@ -663,6 +752,15 @@
           <button class="chip" data-f="high">고점 임박</button>
           <button class="chip" data-f="reb">저점 반등</button>
           <button class="chip" data-f="acc">🧺 매집</button>
+        </div>
+        <div class="chips" id="stateChips">
+          <button class="chip on" data-sf="all">상태 전체</button>
+          <button class="chip" data-sf="gn">🔥 급등</button>
+          <button class="chip" data-sf="turn">↘ 꺾임</button>
+          <button class="chip" data-sf="reb">↗ 반등</button>
+          <button class="chip" data-sf="dump">🪣 설거지</button>
+          <button class="chip" data-sf="vol">📊 거래량 급증</button>
+          <button class="chip" data-sf="drop">📉 급락</button>
         </div>
       </div>
       <div id="candList" class="cards"><div class="loading">지금 미국 저가주를 살펴보는 중…</div></div>
@@ -683,6 +781,7 @@
           <button class="chip" data-rk="lose">📉 급하락</button>
           <button class="chip" data-rk="val">💰 거래대금</button>
           <button class="chip" data-rk="vol">📊 거래량</button>
+          <button class="chip" data-rk="now">⚡ 지금 오르는</button>
         </div>
       </div>
       <div id="rankList" class="cards"></div>
@@ -705,7 +804,7 @@
     </section>
 
     <section id="tab-coin" hidden>
-      <div class="banner" style="background:rgba(139,92,246,.16);color:#5b21b6">🪙 코인은 24시간 거래돼요. 장이 없어서 언제든 60초마다 새로 불러와요. 참고용으로만 봐 주세요.</div>
+      <div class="banner" style="background:rgba(109,103,92,.16);color:#6d675c">🪙 코인은 24시간 거래돼요. 장이 없어서 언제든 60초마다 새로 불러와요. 참고용으로만 봐 주세요.</div>
       <div id="coinList" class="cards"><div class="loading">코인 시세를 불러오는 중…</div></div>
       <p class="foot">가격·거래량: CoinGecko 무료 데이터 · 원화는 원/달러 환율로 바꾼 참고값이에요. 투자 권유가 아니에요.</p>
     </section>
@@ -749,6 +848,38 @@
           <div class="body">이 페이지는 무료 시세로 <b>보여주기만</b> 해요. 매수·매도 추천이 아니고, AI 분석·점수·참고가는 모두 지표를 계산한 값이에요. 무료 데이터는 <b>약 15분 늦게</b> 반영될 수 있어요(후보 목록은 트레이딩뷰, 가격은 CNBC 기준). 이미 하루 <b>150% 넘게 오른 종목</b>과 <b>이스라엘 기업</b>은 후보에서 빼요. 실제 가격은 토스증권에서 확인하세요.</div>
         </details>
       </div>
+        <details>
+          <summary><span class="ico">🧭</span>상태 배지(급등·꺾임·반등·설거지·거래량·급락)는 어떻게 정해요?<span class="chev">▾</span></summary>
+          <div class="body">단타맵처럼 상태별로 묶어 보여 주지만, 판정은 이 페이지 데이터(등락률·고점 대비 위치·VWAP·5분선/20분선·RVOL)로 계산한 <b>자체 규칙(추정)</b>이에요.<br>• <b>📉 급락</b>: 등락률 -10% 이하<br>• <b>🪣 설거지 의심(추정)</b>: 고점 대비 -25% 이상 밀림 + RVOL 3배↑ + 장중 고점이 전일 종가보다 +30%↑(또는 등락률 +40%↑)<br>• <b>🔥 급등</b>: +20% 이상, 또는 +8% 이상이면서 RVOL 2배↑나 고점의 90% 위<br>• <b>↘ 꺾임(추정)</b>: +3% 이상 올랐는데 고점 대비 -12% 이상 밀렸고 5분 흐름이 약세거나 VWAP 아래<br>• <b>↗ 반등(추정)</b>: 오늘 저점에서 +5% 이상 올라오고 5분 흐름이 위쪽<br>• <b>📊 거래량 급증</b>: RVOL 5배 이상<br>후보 탭의 <b>상태 전체</b> 칩으로 상태별 필터를 할 수 있어요.</div>
+        </details>
+        <details>
+          <summary><span class="ico">🏷️</span>위험 태그·사기 전 체크는 무슨 뜻이에요?<span class="chev">▾</span></summary>
+          <div class="body">종목 카드와 상세의 <b>사기 전 체크</b>에 위험 신호를 모아요. 근거가 있는 것만 붙여요.<br>• <b>병합 상습 N회</b>: 최근 3년 역분할(주식 병합) 2회 이상 (Yahoo 분할 이력)<br>• <b>설거지 N회</b>: 최근 30거래일 중 장중 고가가 전일 종가보다 +20%↑ 올랐다가 종가가 고가 대비 -30%↓로 끝난 날 (Yahoo 일봉)<br>• <b>차입난(희석 위험)</b>: 부채 &gt; 현금×2 + 최근 12개월 영업현금흐름 적자 + 현금 &lt; 적자의 절반 (Yahoo financialData)<br>• <b>ELOC·ATM·사모·상장 경고·계속기업 의문</b>: 최근 150일 SEC 공시 원문 문구<br>• <b>희석 공시 424B·S-1·S-3·8-K 3.02</b>: 최근 120일 공시<br>• <b>거래정지 중 / 오늘 거래정지 N회</b>: CNBC 실시간 is_halted<br>• <b>LULD 급변동</b>: 오늘 5분 변동이 LULD 밴드를 넘은 구간(추정)</div>
+        </details>
+        <details>
+          <summary><span class="ico">📡</span>실시간 거래정지·카운트다운·킥은 어떻게 보나요?<span class="chev">▾</span></summary>
+          <div class="body">페이지를 열어 두면 30초마다 시세를 새로 불러와요(새로고침 불필요).<br>• <b>거래정지</b>: CNBC 시세 is_halted=Y인 종목을 상단 알림 바와 한눈에 탭 <b>실시간</b> 블록에 표시하고, 재개 예상까지 <b>00:00:00</b> 카운트다운을 1초마다 줄여요. LULD 정지는 보통 5분 뒤 재개하고 5분씩 연장될 수 있어서 재개 시각은 <b>추정</b>이에요.<br>• <b>재개 결과</b>: 정지가 풀리면 상방/하방과 등락폭, 재개가, 이후 가격, 재개 첫 1분봉을 붙여요.<br>• <b>킥</b>: 5분봉에서 (직전 2개 5분봉 포함 최저가 대비 +3% 이상 반등) + (직전 3개 5분봉 평균 거래량의 2배 이상)이면 <b>⚡ 킥 04:12</b>처럼 시각(한국시간)을 표시해요. 거래정지가 풀린 직후 첫 봉이 ±3% 이상 + 거래량 조건을 만족하면 <b>재개 킥</b>으로 상방/하방을 붙여요.</div>
+        </details>
+        <details>
+          <summary><span class="ico">🔺</span>LULD 상한·하한 임박은 어떻게 계산해요?<span class="chev">▾</span></summary>
+          <div class="body">LULD(가격제한 정지) 밴드폭은 보통주 Tier 1 기준 $3 초과 5%, $0.75~$3 20%, $0.75 미만은 $0.15와 75% 중 작은 쪽이에요. 실제 기준가는 직전 5분 평균가지만 이 화면은 <b>오늘 시가</b>(없으면 전일 종가)로 근사해서, 현재가가 밴드 상단/하단 3% 이내면 <b>상한·하한 임박(추정)</b>으로 모아요. 프리·애프터장에는 LULD가 적용되지 않아요. 실제 정지는 거래소 공지·토스증권으로 확인하세요.</div>
+        </details>
+        <details>
+          <summary><span class="ico">🌡️</span>시장 온도·단타 탐욕 지수는 어떻게 계산해요?<span class="chev">▾</span></summary>
+          <div class="body"><b>시장 온도</b>는 미국 3대 거래소 보통주·ADR의 상승/하락 종목 수, +100% 이상 오른 종목 수, 거래량 3배↑(RVOL≥3, 거래량 10만 주↑) 종목 수를 트레이딩뷰 전체 개수로 2분마다 세요.<br><b>단타 탐욕 지수(0~100)</b> = 상승 비율(75% 만점)×30 + +100% 종목 수(0~25) + +30% 종목 수(0~20) + 거래량 3배↑ 종목 수(0~25). 0~19 얼음 · 20~39 차분 · 40~59 평온 · 60~74 데워짐 · 75~87 과열 · 88~100 끓음. 등락 수는 정규장 등락 기준이라 프리·애프터장에선 직전 정규장 값이에요. 계산식 전체는 📚 참고서 ⑪에 있어요.</div>
+        </details>
+        <details>
+          <summary><span class="ico">🩳</span>공매도 스퀴즈 점수는 어떻게 계산해요?<span class="chev">▾</span></summary>
+          <div class="body">공매도 비율(유동주식 대비, 최대 40점) + days-to-cover(최대 25점) + 당일 상승률(최대 15점) + 거래량 회전율(당일 거래량÷유동주식, 최대 20점)을 더한 0~100점이에요. 출처는 Yahoo Finance quoteSummary(defaultKeyStatistics)의 sharesShort·shortPercentOfFloat·shortRatio·floatShares와 트레이딩뷰 유동주식 수예요. 공매도 잔고는 월 2회 공시라 최대 2주 늦고, 값이 없으면 <b>데이터 없음</b>으로 표시해요.</div>
+        </details>
+        <details>
+          <summary><span class="ico">📑</span>SEC 공시 자동 요약·점수는 어떻게 만들었어요?<span class="chev">▾</span></summary>
+          <div class="body">최근 150일 SEC 공시(8-K·10-Q·10-K·6-K·S-1·S-3·424B·25-NSE 등)를 받아 원문 앞부분의 키워드로 <b>규칙 기반 자동 요약</b>과 <b>호재 +2 ~ 악재 -2</b> 점수를 만들어요(외부 유료 AI 미사용). 424B·S-1·S-3·8-K 3.02(유상증자)·3.01(상장 통지) 등은 악재, 8-K 1.01(계약)·2.02(실적)·7.01 등은 호재 쪽이에요. 링크를 누르면 SEC 원문(영어)이 열려요. 원문 전체를 읽은 요약이 아니라서 놓칠 수 있으니 꼭 원문을 확인하세요.</div>
+        </details>
+        <details>
+          <summary><span class="ico">⚡</span>지금 오르는 미국 주식은 뭔가요?<span class="chev">▾</span></summary>
+          <div class="body">한눈에 탭과 랭킹 탭의 <b>⚡ 지금 오르는</b> 칩에서 <b>$5 미만</b>이면서 지금 오르는 종목을 현재가·등락률·거래량·RVOL과 함께 보여줘요. 프리마켓·애프터장이면 그 시간대 등락률을 우선 쓰고, 없으면 정규장 값을 써요. 종목마다 <b>한 줄 이유</b>(뉴스 제목·최근 공시 요약, 없으면 뉴스 없음)를 붙여요.</div>
+        </details>
       <div id="gdFollow"></div>
     </section>
     <section id="tab-book" hidden>
@@ -758,7 +889,7 @@
       <div class="hsec" style="margin-top:14px"><span class="hico">📖</span><b>급등주 참고서</b><span class="hsub">읽는 법 · 용어 · 실전 룰</span></div>
       <div id="bkTips"></div>
       <div id="bkSections" class="bookacc"></div>
-      <p class="foot">이 참고서는 급등주를 처음 보는 분이 카드·배지·용어를 바로 이해하도록 정리한 설명이에요. 모든 내용은 참고용이며 투자 권유가 아니에요. 공매도 잔고·다크풀은 무료로 볼 수 있는 공개 데이터가 없어 이 화면에서 뺐어요.</p>
+      <p class="foot">이 참고서는 급등주를 처음 보는 분이 카드·배지·용어를 바로 이해하도록 정리한 설명이에요. 모든 내용은 참고용이며 투자 권유가 아니에요. 공매도 잔고는 Yahoo 공개 데이터 스냅샷 기준, 다크풀 거래는 무료 공개 데이터가 없어 이 화면에서 뺐어요.</p>
     </section>
   </main>
 </div>
@@ -871,7 +1002,7 @@ function moneyTxt(v){ if(v==null) return '-'; if(v>=1e12) return '$'+(v/1e12).to
 function wonBig(v){ if(v==null||!st.krw) return '-'; const w=v*st.krw; if(w>=1e12) return (w/1e12).toFixed(1)+'조원'; if(w>=1e8) return Math.round(w/1e8).toLocaleString('ko-KR')+'억원'; if(w>=1e4) return Math.round(w/1e4)+'만원'; return Math.round(w).toLocaleString('ko-KR')+'원'; }
 function multTxt(m){ if(m==null||!isFinite(m)) return '-'; if(m>=1000) return '1000배+'; if(m>=100) return '100배+'; if(m>=10) return m.toFixed(0)+'배'; return m.toFixed(1)+'배'; }
 const SESSNAME={pre:'프리마켓',reg:'본장',after:'애프터장',closed:'장 마감'};
-function accColor(s){ return s>=65?'#ff5a5f':(s>=45?'#8b5cf6':(s>=30?'#c77700':'#667085')); }
+function accColor(s){ return s>=65?'#ff5a5f':(s>=45?'#6d675c':(s>=30?'#c77700':'#667085')); }
 
 function etParts(d){ const f=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour12:false,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',weekday:'short'});
   const o={}; for(const p of f.formatToParts(d)) o[p.type]=p.value; let hh=+o.hour; if(hh===24) hh=0;
@@ -892,6 +1023,456 @@ function kstHMS(ms){ const f=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seo
 
 function withTimeout(p,ms){ ms=ms||12000; return Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),ms))]); }
 function getJson(url,opts){ return withTimeout(fetch(url,opts)).then(r=>{ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); }); }
+
+/* ══════════ 단타맵 기능: 종목 메타·SEC 공시 스냅샷 ══════════ */
+const META={at:0,map:{},busy:false,err:null,genAtKst:''};
+const FIL={at:0,map:{},busy:false,err:null,genAtKst:'',days:150};
+const MOOD={at:0,busy:false,adv:null,dec:null,up30:null,up100:null,rvol3:null,err:null};
+st.stateFilt='all'; st.halts={}; st.haltLog=[]; st.kickSeen={}; st.kickLog=[]; st.ciks=null; st.detailArgs=null;
+
+function metaOf(sym){ return META.map[sym]||null; }
+function filOf(sym){ return FIL.map[sym]||null; }
+function daysBetween(dstr){ const t=Date.parse(String(dstr||'')+'T00:00:00Z'); if(!isFinite(t)) return 9999; return (Date.now()-t)/864e5; }
+function kstDayKey(){ const k=kstOf(Date.now()); return ''+k.y+pad(k.mo)+pad(k.d); }
+function refreshDetailIf(sym){ if(st.detailSym===sym && $('#sheet') && !$('#sheet').hidden && st.detailArgs){ try{ renderDetail(st.detailArgs.c, st.detailArgs.bars, st.detailArgs.rec); }catch(e){} } }
+
+async function loadMeta(){
+  if(META.busy||META.at) return; META.busy=true;
+  try{
+    const r=await withTimeout(fetch('meta.json'),20000); if(!r.ok) throw new Error('HTTP '+r.status);
+    const d=await r.json(); META.map=(d&&d.t)||{}; META.genAtKst=(d&&d.generatedAtKst)||''; META.at=Date.now(); META.err=null;
+    rerenderCurrent(); if(st.tab==='home'){ renderMood(); renderHomeLive(); }
+    renderAlertBar();
+    if(st.detailSym) refreshDetailIf(st.detailSym);
+    if(st.tab==='rank' && st.rankKind==='now') renderRank();
+  }catch(e){ META.err=(e&&e.message)||'err'; }
+  finally{ META.busy=false; }
+}
+async function loadFilings(){
+  if(FIL.busy||FIL.at) return; FIL.busy=true;
+  try{
+    const r=await withTimeout(fetch('filings.json'),30000); if(!r.ok) throw new Error('HTTP '+r.status);
+    const d=await r.json(); FIL.map=(d&&d.t)||{}; FIL.days=(d&&d.days)||150; FIL.genAtKst=(d&&d.generatedAtKst)||''; FIL.at=Date.now(); FIL.err=null;
+    try{ const rc=await fetch('ciks.json'); if(rc.ok) st.ciks=await rc.json(); }catch(e){}
+    rerenderCurrent(); if(st.tab==='home') renderHomeLive();
+    if(st.detailSym) refreshDetailIf(st.detailSym);
+    if(st.tab==='rank' && st.rankKind==='now') renderRank();
+  }catch(e){ FIL.err=(e&&e.message)||'err'; }
+  finally{ FIL.busy=false; }
+}
+
+/* ── 상태 분류: 급등·꺾임·반등·설거지·거래량급증·급락 (단타맵 참고, 우리 데이터 규칙) ── */
+function stateInputOf(c){
+  const m=c.intra;
+  return {pct:c.pct, px:c.px, high:c.high, low:c.low, open:c.open, rel:(c.relAdj!=null?c.relAdj:c.rel),
+    reb:c.reb, pos:c.pos, vwap:num(c.tv&&c.tv.VWAP), chg5:m?m.chg5:null, trend:m?m.trend:null, ma5:m?m.ma5:null, prev:c.prev||null};
+}
+function stateList(o){
+  const out=[]; if(!o||o.pct==null||!isFinite(o.pct)) return out;
+  const pct=o.pct; const rel=o.rel||0;
+  const pos=(o.pos!=null)?o.pos:(o.high>0&&o.px!=null?Math.min(1,o.px/o.high):null);
+  const reb=(o.reb!=null)?o.reb:(o.low>0&&o.px!=null?o.px/o.low-1:null);
+  const spike=(o.high&&o.prev&&o.prev>0)?(o.high/o.prev-1):null;
+  if(pct<=-10) out.push({k:'drop',t:'📉 급락 '+pctTxt(pct),cls:'st-drop'});
+  if(pos!=null && pos<=0.75 && rel>=3 && pct>0 && ((spike!=null&&spike>=0.30)||pct>=40)) out.push({k:'dump',t:'🪣 설거지 의심(추정)',cls:'st-dump'});
+  if(pct>=20 || (pct>=8 && (rel>=2 || (pos!=null&&pos>=0.9)))) out.push({k:'gn',t:'🔥 급등 '+pctTxt(pct),cls:'st-gn'});
+  const weak=(o.chg5!=null&&o.chg5<0)||o.trend==='down'||(o.vwap!=null&&o.px!=null&&o.px<o.vwap);
+  if(!out.some(x=>x.k==='dump') && pct>=3 && pos!=null && pos<=0.88 && pos>0.4 && weak) out.push({k:'turn',t:'↘ 꺾임(추정)',cls:'st-turn'});
+  const upTide=(o.trend==='up')||(o.chg5!=null&&o.chg5>0)||(o.ma5!=null&&o.px!=null&&o.px>o.ma5)||(o.trend==null&&o.chg5==null&&o.ma5==null);
+  if(reb!=null && reb>=0.05 && pct>-10 && upTide) out.push({k:'reb',t:'↗ 반등(추정)'+(reb>=0.1?' +'+Math.round(reb*100)+'%':''),cls:'st-reb'});
+  if(rel>=5) out.push({k:'vol',t:'📊 거래량 급증 '+multTxt(rel),cls:'st-vol'});
+  const order={drop:0,dump:1,gn:2,turn:3,reb:4,vol:5};
+  out.sort((a,b)=>order[a.k]-order[b.k]);
+  return out;
+}
+function stateBadgeHtml(o,max){
+  return stateList(o).slice(0,max||3).map(x=>'<span class="sig '+x.cls+'">'+esc(x.t)+'</span>').join('');
+}
+
+/* ── 위험 태그 (근거 있는 것만, 산출식은 why 에) ── */
+function finStress(m){
+  const f=m&&m.fin; if(!f) return null;
+  const cash=f.cash, debt=f.debt, ocf=f.ocf;
+  if(cash==null||debt==null||ocf==null) return null;
+  if(debt>cash*2 && ocf<0 && cash<Math.abs(ocf)*0.5) return {cash:cash,debt:debt,ocf:ocf,fcf:f.fcf};
+  return null;
+}
+function riskTags(sym,c){
+  const tags=[]; const m=metaOf(sym); const f=filOf(sym); const fl=(f&&f.flags)||{};
+  if(m){
+    const rs=m.rs||[];
+    if(rs.length>=2) tags.push({k:'rs',cls:'risk',t:'병합 상습 '+rs.length+'회',why:'최근 3년 역분할(주식 병합) '+rs.length+'회 — '+rs.map(x=>x[0]+' '+x[1]).join(', ')+' · 출처 Yahoo Finance 분할 이력'});
+    else if(rs.length===1 && daysBetween(rs[0][0])<=365) tags.push({k:'rs',cls:'rtag',t:'병합 1회',why:'최근 12개월 역분할 1회 — '+rs[0][0]+' '+rs[0][1]+' · 출처 Yahoo Finance 분할 이력'});
+    if((m.dump30||0)>=1) tags.push({k:'dump',cls:(m.dump30>=2?'risk':'rtag'),t:'설거지 '+m.dump30+'회',why:'최근 30거래일 중 장중 고가가 전일 종가보다 +20% 이상 올랐다가 종가가 그 고가 대비 -30% 이하로 끝난 날 '+m.dump30+'회(최근 60거래일 '+(m.dump60||0)+'회'+(m.dumps&&m.dumps.length?' · '+m.dumps.map(d=>d[0]+' '+d[1]+'%').join(', '):'')+') · 출처 Yahoo 일봉'});
+    const sz=finStress(m); if(sz) tags.push({k:'fin',cls:'risk',t:'차입난(희석 위험)',why:'현금 '+moneyTxt(sz.cash)+' < 부채 '+moneyTxt(sz.debt)+'(2배↑) · 최근 12개월 영업현금흐름 '+moneyTxt(sz.ocf)+' 적자 → 증자·차입 가능성 · 출처 Yahoo financialData'});
+  }
+  if(fl.eloc) tags.push({k:'eloc',cls:'risk',t:'ELOC 약정',why:'SEC 공시 원문에 ELOC·지분매입약정 문구 ('+fl.eloc+')'});
+  if(fl.atm) tags.push({k:'atm',cls:'risk',t:'ATM(시가발행)',why:'SEC 공시 원문에 at-the-market 문구 ('+fl.atm+')'});
+  if(fl.delist) tags.push({k:'delist',cls:'risk',t:'상장 경고',why:'SEC 공시에 상장 기준 미달·상장폐지 문구 ('+fl.delist+')'});
+  if(fl.going) tags.push({k:'going',cls:'risk',t:'계속기업 의문',why:'SEC 공시에 going concern 문구 ('+fl.going+')'});
+  if(fl.rso && !fl.eloc && !fl.atm) tags.push({k:'rso',cls:'risk',t:'사모·증자 공시',why:'SEC 공시 원문에 사모·전환증권 발행 문구 ('+fl.rso+')'});
+  if(f && f.f && !tags.some(t=>t.k==='eloc'||t.k==='atm'||t.k==='rso'||t.k==='delist')){
+    const r=f.f.find(x=>x.sc<=-1.5 && daysBetween(x.d)<=120 && (x.form.indexOf('424B')===0||x.form.indexOf('S-1')===0||x.form.indexOf('S-3')===0||x.form.indexOf('F-1')===0||(x.form.indexOf('8-K')===0&&(x.items||'').indexOf('3.02')>=0)));
+    if(r) tags.push({k:'dil',cls:'risk',t:'희석 공시 '+r.form,why:r.d+' '+r.form+' '+r.k+' — '+r.why});
+  }
+  const ep=st.halts[sym];
+  if(ep){
+    if(!ep.resumed) tags.push({k:'halt',cls:'risk',t:'거래정지 중',why:'CNBC 실시간 is_halted=Y · 정지 시작 '+kstHMS(ep.haltAt)+' KST(추정)'});
+    else if(ep.dateKey===kstDayKey()) tags.push({k:'halt',cls:'rtag',t:'오늘 거래정지 '+(ep.count||1)+'회',why:'오늘 '+kstHMS(ep.haltAt)+' 정지 → '+kstHMS(ep.resumeTs)+' 재개('+(ep.dir==='up'?'상방':'하방')+' '+pctTxt(ep.gapPct)+')'});
+  }
+  if(c && c.intra && c.intra.luld && c.intra.luld.breach) tags.push({k:'luld',cls:'rtag',t:'LULD 급변동',why:'오늘 5분 최대 변동 '+pctTxt(c.intra.luld.maxMove)+' — LULD 밴드('+Math.round(c.intra.luld.band*100)+'%)를 넘은 구간이 있어요(추정)'});
+  return tags;
+}
+function riskBadgeHtml(sym,c,max){
+  return riskTags(sym,c).slice(0,max||3).map(t=>'<span class="sig '+t.cls+'">'+esc(t.t)+'</span>').join('');
+}
+
+/* ── 공매도 스퀴즈 점수 0~100 ── */
+function squeezeOf(sym,pct,vol,tv){
+  const m=metaOf(sym); if(!m || m.spf==null) return null;
+  const spf=Math.min(150,Math.max(0,m.spf)); let pShort;
+  if(spf>=20) pShort=40; else if(spf>=15) pShort=33; else if(spf>=10) pShort=26; else if(spf>=7) pShort=19; else if(spf>=5) pShort=14; else if(spf>=3) pShort=9; else if(spf>=1) pShort=4; else pShort=1;
+  const dtc=(m.dtc!=null)?Math.min(60,m.dtc):0; let pDtc;
+  if(m.dtc==null) pDtc=0; else if(dtc>=5) pDtc=25; else if(dtc>=3) pDtc=20; else if(dtc>=2) pDtc=14; else if(dtc>=1) pDtc=8; else if(dtc>=0.5) pDtc=4; else pDtc=1;
+  let pChg=0; if(pct!=null){ if(pct>=50) pChg=15; else if(pct>=25) pChg=13; else if(pct>=10) pChg=10; else if(pct>=5) pChg=6; else if(pct>=2) pChg=3; else if(pct>0) pChg=1; }
+  const floatN=num(tv&&tv.float_shares_outstanding)||m.fl||null;
+  const rot=(floatN&&vol>0)?vol/floatN:null; let pRot=0;
+  if(rot!=null){ if(rot>=2) pRot=20; else if(rot>=1) pRot=17; else if(rot>=0.5) pRot=13; else if(rot>=0.25) pRot=9; else if(rot>=0.1) pRot=5; else if(rot>=0.05) pRot=2; }
+  const score=Math.max(0,Math.min(100,Math.round(pShort+pDtc+pChg+pRot)));
+  const label=score>=70?'높음(스퀴즈 위험)':(score>=45?'중간':'낮음');
+  return {score:score,label:label,spf:spf,dtc:m.dtc,rot:rot,siDate:m.siDate||'',p:{short:pShort,dtc:pDtc,chg:pChg,rot:pRot}};
+}
+
+/* ── LULD 밴드(미국 주식 가격제한) ── */
+function luldBand(px){ if(!(px>0)) return null; if(px>3) return 0.05; if(px>=0.75) return 0.20; return Math.min(0.75,0.15/px); }
+function luldScan(bars){
+  if(!bars||bars.length<6) return null;
+  let maxAbs=0, breach=false, breachTs=null, bandAt=0, count=0, last=-99;
+  for(let i=5;i<bars.length;i++){
+    const ref=bars[i-5].c, c=bars[i].c; if(!(ref>0)||!(c>0)) continue;
+    const band=luldBand(ref); if(!band) continue;
+    const mv=(c/ref-1)*100;
+    if(Math.abs(mv)>maxAbs){ maxAbs=Math.abs(mv); bandAt=band; }
+    if(Math.abs(mv)>=band*100-0.05){ if(i-last>5) count++; last=i; breach=true; breachTs=bars[i].ms; }
+  }
+  return {maxMove:maxAbs,breach:breach,breachTs:breachTs,breachCount:count,band:bandAt||luldBand(bars[bars.length-1].c),lastBarMs:bars[bars.length-1].ms};
+}
+function luldNear(o){
+  const px=o.px; if(!(px>0)) return null;
+  const ref=(o.open>0)?o.open:((o.prev>0)?o.prev:null); if(!ref) return null;
+  const band=luldBand(px); if(!band) return null;
+  const upper=ref*(1+band), lower=ref*(1-band);
+  const dUp=(upper-px)/upper*100, dDn=(px-lower)/lower*100;
+  let near=null; if(dUp<=3 && dUp>=-15) near='up'; else if(dDn<=3 && dDn>=-15) near='down';
+  return {ref:ref,band:band,upper:upper,lower:lower,dUp:dUp,dDn:dDn,near:near};
+}
+
+/* ── 킥 감지: 최근 5분봉 (저점 대비 +3% 이상 반등) + (직전 3개 5분봉 평균 거래량의 2배↑) ── */
+function kickOf(bars,px){
+  if(!bars||bars.length<6) return null;
+  const bk=[]; let cur=null;
+  for(const b of bars){
+    const k=Math.floor(b.ms/300000);
+    if(!cur||cur.k!==k){ cur={k:k,ms:b.ms,o:b.o,h:b.h,l:b.l,c:b.c,v:0,n:0}; bk.push(cur); }
+    cur.v+=b.v; if(b.h>cur.h) cur.h=b.h; if(b.l<cur.l) cur.l=b.l; cur.c=b.c; cur.ms=b.ms; cur.n++;
+  }
+  let best=null,count=0;
+  for(let i=0;i<bk.length;i++){
+    const b=bk[i];
+    const prev=bk.slice(Math.max(0,i-3),i); if(prev.length<2) continue;
+    let avg=0; for(const p of prev) avg+=p.v; avg=avg/prev.length; if(!(avg>0)) continue;
+    const mult=b.v/avg;
+    let low=b.l; for(const p of bk.slice(Math.max(0,i-2),i)){ if(p.l<low) low=p.l; }
+    const reb=(b.c/low-1)*100;
+    if(reb>=3 && mult>=2){ count++; best={ts:b.ms,reb:reb,mult:mult,low:low,px:b.c,dir:'up'}; }
+  }
+  if(!best) return null;
+  best.count=count; return best;
+}
+
+/* ── 거래정지 실시간 감지(CNBC EventData.is_halted) + 재개 방향·체결 결과·재개 킥 ── */
+function loadHalts(){ try{ const o=JSON.parse(localStorage.getItem('surge.halts.v1')||'null'); if(o&&o.key===kstDayKey()){ st.halts=o.eps||{}; st.haltLog=o.log||[]; } }catch(e){} }
+function saveHalts(){ try{ localStorage.setItem('surge.halts.v1', JSON.stringify({key:kstDayKey(), eps:st.halts, log:(st.haltLog||[]).slice(-24)})); }catch(e){} }
+function etStrMs(s){ const t=Date.parse(String(s||'')); return isFinite(t)?t:null; }
+function updateHalts(){
+  const now=Date.now(); let changed=false; const today=kstDayKey();
+  for(const sym in st.quotes){
+    const q=st.quotes[sym]; if(!q) continue;
+    if(q.code!==0 && q.code!=='0' && q.code!==undefined) continue;
+    const halted=q.EventData && String(q.EventData.is_halted||'').toUpperCase()==='Y';
+    const ep=st.halts[sym];
+    if(halted){
+      if(!ep || ep.resumed || ep.dateKey!==today){
+        const haltAt=etStrMs(q.last_time)||now; const prePx=num(q.last);
+        const count=(ep&&ep.dateKey===today?(ep.count||1):0)+1;
+        st.halts[sym]={sym:sym,name:koOf(sym,cnbcName(q,sym)||(st.tvRows.get(sym)||{}).description||sym),haltAt:haltAt,prePx:prePx,detectedAt:now,resumed:false,estUntil:haltAt+300000,count:count,dateKey:today,last_time:q.last_time||''};
+        st.haltLog.push({type:'halt',sym:sym,ts:now,haltAt:haltAt}); changed=true;
+      } else if(ep && !ep.resumed){
+        if(num(q.last)!=null) ep.prePx=num(q.last);
+        const el=now-ep.haltAt; const n=Math.max(1,Math.ceil(el/300000)); ep.estUntil=ep.haltAt+n*300000;
+      }
+    } else if(ep && !ep.resumed){
+      ep.resumed=true; const lt=etStrMs(q.last_time);
+      ep.resumeTs=(lt&&lt>ep.haltAt)?lt:now; ep.resumePx=num(q.last);
+      ep.gapPct=(ep.prePx&&ep.resumePx)?(ep.resumePx/ep.prePx-1)*100:null;
+      ep.dir=(ep.gapPct!=null&&ep.gapPct<0)?'down':'up'; ep.curPx=ep.resumePx; ep.curTs=now; ep.kickTry=0;
+      st.haltLog.push({type:'resume',sym:sym,ts:now,dir:ep.dir,gapPct:ep.gapPct});
+      changed=true; tryResumeKick(sym,ep);
+    } else if(ep && ep.resumed){
+      if(num(q.last)!=null) ep.curPx=num(q.last);
+    }
+  }
+  for(const sym in st.halts){
+    const ep=st.halts[sym];
+    if(ep.resumed && (ep.kickTry||0)<4 && (!ep.firstBar || !ep.kick) && now-ep.resumeTs<20*60000 && now-(ep.kickAt||0)>45000){ tryResumeKick(sym,ep); }
+  }
+  if(changed){ saveHalts(); if(st.detailSym) refreshDetailIf(st.detailSym); renderAlertBar(); }
+  return changed;
+}
+async function tryResumeKick(sym,ep){
+  ep.kickAt=Date.now(); ep.kickTry=(ep.kickTry||0)+1;
+  let bars=null; try{ const e=st.et||etParts(new Date()); bars=await fetchBars(sym,e,st.sess,true); }catch(e){}
+  if(!bars||!bars.length) return;
+  const post=bars.filter(b=>b.ms>=ep.haltAt+30000);
+  if(!post.length) return;
+  const first=post[0];
+  ep.firstBar={ms:first.ms,o:first.o,c:first.c,h:first.h,l:first.l,v:first.v};
+  const base=ep.prePx||first.o;
+  ep.postPct=(first.c/base-1)*100;
+  const pre=bars.filter(b=>b.ms<ep.haltAt && b.ms>=ep.haltAt-3*3600000);
+  let avg=0,n=0; for(const b of pre){ avg+=b.v; n++; } avg=n?avg/n:0;
+  const volMult=(avg>0)?(first.v/(avg*5)):null;
+  if(Math.abs(ep.postPct)>=3 && (volMult==null || volMult>=2)){
+    ep.kick={ts:first.ms, dir:(ep.postPct>=0?'up':'down'), pct:ep.postPct, mult:volMult, low:Math.min(first.l,base), px:first.c};
+    st.haltLog.push({type:'kick',sym:sym,ts:Date.now(),dir:ep.kick.dir,pct:ep.kick.pct,mult:volMult});
+  }
+  saveHalts(); if(st.detailSym===sym) refreshDetailIf(sym); renderAlertBar();
+}
+function collectKicks(){
+  let added=null;
+  for(const c of st.cands){
+    const k=c.intra&&c.intra.kick; if(!k) continue;
+    if(st.kickSeen[c.sym]===k.ts) continue;
+    st.kickSeen[c.sym]=k.ts;
+    st.kickLog.push({sym:c.sym,name:c.name,ts:k.ts,reb:k.reb,mult:k.mult,low:k.low,px:k.px,dir:'up',detected:Date.now()});
+    added=c;
+  }
+  if(st.kickLog.length>40) st.kickLog=st.kickLog.slice(-40);
+  if(added && st.detailSym===added.sym) refreshDetailIf(added.sym);
+  if(added && st.primed){
+    toast('⚡ 킥 감지: '+koOf(added.sym,added.name)+' '+kstHMS(added.intra.kick.ts)+' +'+added.intra.kick.reb.toFixed(1)+'% · 거래량 '+added.intra.kick.mult.toFixed(1)+'배');
+    if(st.sound) beep();
+  }
+  return added;
+}
+function loadKickSeen(){ try{ const o=JSON.parse(localStorage.getItem('surge.kicks.v1')||'null'); if(o&&o.key===kstDayKey()) st.kickLog=o.log||[]; }catch(e){} }
+function saveKickLog(){ try{ localStorage.setItem('surge.kicks.v1', JSON.stringify({key:kstDayKey(), log:(st.kickLog||[]).slice(-30)})); }catch(e){} }
+
+/* ── 시장 온도·단타 탐욕 지수 ── */
+async function tvCount(extra){
+  const body={filter:[{left:'exchange',operation:'in_range',right:['NASDAQ','NYSE','AMEX']},{left:'type',operation:'in_range',right:['stock','dr']}].concat(extra),
+    options:{lang:'en'},markets:['america'],symbols:{query:{types:[]},tickers:[]},columns:['name'],sort:{sortBy:'name',sortOrder:'asc'},range:[0,1]};
+  const d=await getJson(API.tv,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)});
+  return (d&&typeof d.totalCount==='number')?d.totalCount:null;
+}
+async function fetchMood(force){
+  if(MOOD.busy) return; if(!force && MOOD.at && Date.now()-MOOD.at<120000) return; MOOD.busy=true;
+  try{
+    const res=await Promise.all([
+      tvCount([{left:'volume',operation:'greater',right:0},{left:'change',operation:'greater',right:0}]).catch(()=>null),
+      tvCount([{left:'volume',operation:'greater',right:0},{left:'change',operation:'less',right:0}]).catch(()=>null),
+      tvCount([{left:'volume',operation:'greater',right:0},{left:'change',operation:'greater',right:30}]).catch(()=>null),
+      tvCount([{left:'volume',operation:'greater',right:0},{left:'change',operation:'greater',right:100}]).catch(()=>null),
+      tvCount([{left:'volume',operation:'greater',right:100000},{left:'relative_volume_10d_calc',operation:'greater',right:3}]).catch(()=>null)
+    ]);
+    if(res[0]!=null||res[1]!=null){ MOOD.adv=res[0]; MOOD.dec=res[1]; MOOD.up30=res[2]; MOOD.up100=res[3]; MOOD.rvol3=res[4]; MOOD.at=Date.now(); MOOD.err=null; renderMood(); }
+  }catch(e){ MOOD.err=(e&&e.message)||'err'; }
+  finally{ MOOD.busy=false; }
+}
+function greedOf(){
+  if(MOOD.adv==null||MOOD.dec==null) return null;
+  const tot=MOOD.adv+MOOD.dec; const br=tot>0?MOOD.adv/tot:0.5;
+  const pB=Math.round(Math.max(0,Math.min(1,br/0.75))*30);
+  const u100=MOOD.up100||0; const p100=u100<=0?0:(u100<=2?5:(u100<=5?9:(u100<=10?14:(u100<=20?20:25))));
+  const u30=MOOD.up30||0; const p30=u30<=0?0:(u30<20?4:(u30<50?8:(u30<100?13:(u30<200?17:20))));
+  const rv=MOOD.rvol3||0; const pv=rv<=0?0:(rv<50?4:(rv<100?7:(rv<200?11:(rv<400?17:(rv<800?23:25)))));
+  const score=Math.max(0,Math.min(100,Math.round(pB+p100+p30+pv)));
+  const label=score<20?'얼음':(score<40?'차분':(score<60?'평온':(score<75?'데워짐':(score<88?'과열':'끓음'))));
+  const line=label==='얼음'?'관심이 거의 없어요. 급등 종목이 드물어요.':(label==='차분'?'시장이 전반적으로 약하거나 한산해요. 추격은 특히 조심하세요.':(label==='평온'?'보통 수준이에요. 강한 신호 종목만 골라 보세요.':(label==='데워짐'?'거래가 늘고 있어요. 급등 종목이 나오기 좋은 분위기예요.':(label==='과열'?'단기 과열 구간이에요. 추격 매수는 되돌림 위험이 커요.':'열기가 최고조예요. 고점에서 꺾일 위험이 큰 자리예요.'))));
+  return {score:score,label:label,br:br,pB:pB,p100:p100,p30:p30,pv:pv,line:line,u100:u100,u30:u30,rv:rv};
+}
+function renderMood(){
+  const el=$('#homeMood'); if(!el) return;
+  const g=greedOf(); const sessTxt=SESSNAME[st.sess]||'휴장';
+  if(!g){ el.innerHTML='<div class="mood"><div class="moodrow"><span class="moodlab">🌡 시장 온도</span><span class="moodtag">'+esc(sessTxt)+'</span><span style="color:var(--tx3)">'+(MOOD.err?'시장 통계를 못 불러왔어요':'미국 시장 등락 집계 중…')+'</span></div></div>'; return; }
+  const fmt=n=>n==null?'-':Math.round(n).toLocaleString('ko-KR');
+  let h='<div class="mood">';
+  h+='<div class="moodrow"><span class="moodlab">🌡 시장 온도</span><span class="moodtag">'+esc(sessTxt)+'</span><span>상승 <b class="u">'+fmt(MOOD.adv)+'</b> / 하락 <b class="d">'+fmt(MOOD.dec)+'</b> · +100%↑ <b>'+fmt(MOOD.up100)+'</b>종목</span></div>';
+  h+='<div class="moodrow"><span class="moodlab">🔥 단타 탐욕 지수</span><b class="moodnum">'+g.score+'</b><div class="moodbar"><i style="width:'+g.score+'%"></i></div><span class="moodtag">'+esc(g.label)+'</span></div>';
+  h+='<div class="moodline">'+esc(g.line)+' 상승 비율 '+Math.round(g.br*100)+'% · +30%↑ '+fmt(MOOD.up30)+'종목 · 거래량 3배↑ '+fmt(MOOD.rvol3)+'종목'+(st.sess!=='reg'?' · 등락 수는 직전 정규장 기준':'')+'</div></div>';
+  el.innerHTML=h;
+}
+
+/* ── 지금 오르는 미국 주식 ($5 미만, 프리·애프터 포함) ── */
+function nowRows(){
+  const sess=st.sess; const out=[];
+  for(const [sym,tv] of st.tvRows){
+    if(tv.country==='Israel') continue;
+    const q=st.quotes[sym]; const live=q?liveOf(q,sess):null;
+    let px=null,pct=null,vol=null,high=null,low=null,open=null,ext=false;
+    if(sess==='pre'){
+      const pv=num(tv.premarket_volume)||0, pc=num(tv.premarket_close);
+      if(pv>0 && pc!=null && num(tv.premarket_change)!=null){ px=pc; pct=num(tv.premarket_change); vol=pv; high=num(tv.premarket_high)||px; low=num(tv.premarket_low)||px; open=num(tv.premarket_open)||px; ext=true; }
+    } else if(sess==='after'){
+      const pv=num(tv.postmarket_volume)||0, pc=num(tv.postmarket_close);
+      if(pv>0 && pc!=null && num(tv.postmarket_change)!=null){ px=pc; pct=num(tv.postmarket_change); vol=pv; high=num(tv.postmarket_high)||px; low=num(tv.postmarket_low)||px; open=num(tv.postmarket_open)||px; ext=true; }
+    }
+    if(px==null){
+      px=(live&&live.px!=null)?live.px:num(tv.close); pct=(live&&live.pct!=null)?live.pct:num(tv.change); vol=(live&&live.vol!=null)?live.vol:num(tv.volume);
+      high=num(tv.high)||px; low=num(tv.low)||px; open=num(tv.open)||px;
+    }
+    if(px==null||pct==null||!(pct>0)||px<0.3||px>=5) continue;
+    if(!(vol>=20000)) continue;
+    if(high==null||high<px) high=px; if(low==null||low>px) low=px;
+    const avg=num(tv.average_volume_10d_calc)||0; const rel=avg?vol/avg:null;
+    out.push({sym:sym,name:cnbcName(q,sym)||tv.description||sym,desc:tv.description||'',tv:tv,px:px,pct:pct,vol:vol,high:high,low:low,open:open,avg:avg,rel:rel,
+      pos:high>0?Math.min(1,px/high):0,reb:low>0?px/low-1:0,country:tv.country||'',ex:tv.ex||'',ext:ext,turnover:vol*px,vwap:num(tv.VWAP)});
+  }
+  out.sort((a,b)=>b.pct-a.pct||b.turnover-a.turnover);
+  return out;
+}
+function whyLine(sym){
+  const ns=NF.news[sym];
+  if(ns && ns.items && ns.items.length){
+    let best=null,prim=null;
+    for(const it of ns.items){
+      const c=classifyTitle(it.title);
+      const p=(c.pos[0]||c.neg[0]||null);
+      if(p && (!prim || Math.abs(p.w)>Math.abs(prim.w))) prim=p;
+      if(!best) best=it;
+    }
+    const it=best; const t=it.ko||it.title;
+    return {txt:(prim?(prim.e+' '+prim.label+' — '):'📰 ')+t, src:it.src||'뉴스', neg:(prim&&prim.w<0), none:false};
+  }
+  const f=filOf(sym);
+  if(f && f.f && f.f.length){ const x=f.f[0]; if(daysBetween(x.d)<=14) return {txt:'공시: '+x.form+' — '+x.k+' ('+x.d.slice(5)+')', src:'SEC', neg:x.sc<0, none:false}; }
+  if(!ns || ns.doing) return {txt:'뉴스 확인 중…', none:true, loading:true};
+  return {txt:'뉴스 없음', none:true};
+}
+function ensureNews(syms){
+  for(const sym of (syms||[])){
+    const ns=NF.news[sym];
+    if(ns && (ns.doing || Date.now()-ns.ts<600000)) continue;
+    try{ fetchStockNews(sym); }catch(e){}
+  }
+}
+function nowWhyHtml(sym){
+  const w=whyLine(sym);
+  return '<div class="why">'+(w.loading?'💬 ':'🔎 ')+(w.none?'':'이유: ')+esc(w.txt)+'</div>';
+}
+function nowRowHtml(r,rank){
+  const up=r.pct>=0; const stBadges=stateBadgeHtml({pct:r.pct,px:r.px,high:r.high,low:r.low,rel:r.rel,reb:r.reb,pos:r.pos,vwap:r.vwap,prev:null},2);
+  return '<article class="card nowrow" data-sym="'+esc(r.sym)+'">'
+    +(rank?'<span class="rank">'+rank+'</span>':'')
+    +'<div class="nn"><b>'+esc(koOf(r.sym,r.name))+' <em>'+esc(r.sym)+'</em>'+(r.ext?'<span class="sig blue" style="font-size:9.5px;padding:1px 5px">'+(st.sess==='pre'?'프리장':'애프터')+'</span>':'')+'</b>'
+    +'<span>'+usd(r.px)+' · 거래량 '+volTxt(r.vol)+' · RVOL '+(r.rel!=null?multTxt(r.rel):'데이터 없음')+'</span></div>'
+    +'<div class="np"><b class="'+(up?'u':'d')+'">'+pctTxt(r.pct)+'</b><span class="'+(up?'u':'d')+'">'+won(r.px)+'</span></div>'
+    +(stBadges?'<div class="why" style="display:flex;gap:4px;flex-wrap:wrap;flex-basis:100%">'+stBadges+'</div>':'')
+    +nowWhyHtml(r.sym)
+    +'</article>';
+}
+function homeNowHtml(){
+  const all=nowRows(); if(!all.length) return '';
+  const top=all.slice(0,6); ensureNews(top.map(r=>r.sym));
+  let h='<div class="hsec"><span class="hico">⚡</span><b>지금 오르는 미국 주식</b><span class="hsub">$5 미만 · '+(st.sess==='pre'?'프리장':(st.sess==='after'?'애프터장':(st.sess==='reg'?'본장':'마지막 장')))+' 포함</span></div>';
+  h+='<div class="nowrows">'+top.map(r=>nowRowHtml(r,0)).join('')+'</div>';
+  h+='<button class="more" data-gorank="now">랭킹에서 더 보기 · 전체 '+all.length+'종목</button>';
+  return h;
+}
+
+/* ── 홈 실시간(거래정지·재개·킥·LULD 임박) ── */
+function fmtCd(ms){ if(ms<0) ms=0; const s=Math.floor(ms/1000); return pad(Math.floor(s/3600))+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60); }
+function activeHalts(){
+  const out=[]; for(const sym in st.halts){ const ep=st.halts[sym]; if(ep && !ep.resumed) out.push(ep); }
+  out.sort((a,b)=>b.haltAt-a.haltAt); return out;
+}
+function recentResumes(ms){ const now=Date.now(); const out=[]; for(const sym in st.halts){ const ep=st.halts[sym]; if(ep&&ep.resumed&&now-ep.resumeTs<(ms||30*60000)) out.push(ep); } out.sort((a,b)=>b.resumeTs-a.resumeTs); return out; }
+function recentKicks(ms){
+  const now=Date.now(); const out=[];
+  for(const k of st.kickLog){ if(now-(k.detected||k.ts||0)<(ms||30*60000)) out.push(k); }
+  for(const sym in st.halts){ const ep=st.halts[sym]; if(ep&&ep.kick&&now-ep.resumeTs<(ms||30*60000)) out.push({sym:sym,name:ep.name,ts:ep.kick.ts,reb:ep.kick.pct,mult:ep.kick.mult,dir:ep.kick.dir,detected:ep.resumeTs}); }
+  out.sort((a,b)=>b.ts-a.ts); return out;
+}
+function bandNearRows(){
+  if(st.sess!=='reg' && st.sess!=='closed') return [];
+  const out=[]; const arr=[]; const seen={};
+  for(const c of st.cands){ seen[c.sym]=1; arr.push({sym:c.sym,name:c.name,px:c.px,open:c.open,prev:c.prev,pct:c.pct}); }
+  for(const sym in st.quotes){ if(seen[sym]) continue; const q=st.quotes[sym]; if(!q||q.code!==0) continue; const live=liveOf(q,st.sess); if(!live||live.px==null) continue; if(live.px<0.3||live.px>10) continue; arr.push({sym:sym,name:koOf(sym,cnbcName(q,sym)||''),px:live.px,open:num(q.open),prev:num(q.previous_day_closing),pct:live.pct}); }
+  for(const r of arr){ const ln=luldNear({px:r.px,open:r.open,prev:r.prev}); if(ln&&ln.near) out.push({sym:r.sym,name:r.name,px:r.px,pct:r.pct,ln:ln}); }
+  out.sort((a,b)=>Math.min(a.ln.dUp,a.ln.dDn)-Math.min(b.ln.dUp,b.ln.dDn));
+  return out;
+}
+function renderAlertBar(){
+  const el=$('#alertBar'); if(!el) return;
+  const items=[];
+  for(const ep of activeHalts().slice(0,2)){
+    items.push('<div class="alitem halt" data-sym="'+esc(ep.sym)+'"><span>⏸</span><span class="alt"><b>'+esc(koOf(ep.sym,ep.name))+'</b> 거래정지 중 · '+kstHMS(ep.haltAt)+' 시작(추정) · 재개 예상까지 <span class="cd" data-cd-until="'+ep.estUntil+'" data-cd-start="'+ep.haltAt+'">'+fmtCd(ep.estUntil-Date.now())+'</span></span><span class="alx">추정</span></div>');
+  }
+  for(const ep of recentResumes(30*60000).slice(0,1)){
+    items.push('<div class="alitem resume" data-sym="'+esc(ep.sym)+'"><span>▶</span><span class="alt"><b>'+esc(koOf(ep.sym,ep.name))+'</b> '+kstHMS(ep.resumeTs)+' 재개 · '+(ep.dir==='up'?'상방':'하방')+' '+pctTxt(ep.gapPct)+(ep.curPx!=null?' → 지금 '+usd(ep.curPx)+' ('+pctTxt((ep.curPx/ep.resumePx-1)*100)+')':'')+'</span><span class="alx">재개</span></div>');
+  }
+  for(const k of recentKicks(30*60000).slice(0,2)){
+    items.push('<div class="alitem kick" data-sym="'+esc(k.sym)+'"><span>⚡</span><span class="alt"><b>'+esc(koOf(k.sym,k.name||''))+'</b> 킥 '+kstHMS(k.ts)+' · '+(k.dir==='down'?'하방':'상방')+' '+pctTxt(k.dir==='down'?-k.reb:k.reb)+(k.mult!=null?' · 거래량 '+k.mult.toFixed(1)+'배':'')+'</span><span class="alx">킥</span></div>');
+  }
+  if(!items.length){ el.hidden=true; el.innerHTML=''; return; }
+  el.hidden=false; el.innerHTML=items.join('');
+}
+function renderHomeLive(){
+  const el=$('#homeLive'); if(!el) return;
+  let h='';
+  const ah=activeHalts(); const rs=recentResumes(30*60000); const ks=recentKicks(30*60000);
+  if(ah.length||rs.length||ks.length){
+    h+='<div class="hsec"><span class="hico">📡</span><b>실시간 — 거래정지·재개·킥</b><span class="hsub">'+kstNow()+' 기준</span></div><div class="livecards">';
+    for(const ep of ah.slice(0,4)){
+      h+='<div class="livecard" data-sym="'+esc(ep.sym)+'"><div class="lt"><b>⏸ '+esc(koOf(ep.sym,ep.name))+' <em class="lk">'+esc(ep.sym)+'</em></b><span class="sig halt">거래정지 중 · 추정</span><span style="margin-left:auto" class="cd" data-cd-until="'+ep.estUntil+'" data-cd-start="'+ep.haltAt+'">'+fmtCd(ep.estUntil-Date.now())+'</span></div>'
+        +'<div class="lm">정지 시작 '+kstHMS(ep.haltAt)+' KST(추정) · LULD 5분 규칙으로 계산한 재개 예상까지 남은 시간 · 오늘 '+(ep.count||1)+'번째 정지</div>'
+        +'<div class="cdbar"><i style="width:'+Math.max(0,Math.min(100,((ep.estUntil-Date.now())/Math.max(1,ep.estUntil-ep.haltAt))*100))+'%"></i></div></div>';
+    }
+    for(const ep of rs.slice(0,4)){
+      h+='<div class="livecard" data-sym="'+esc(ep.sym)+'"><div class="lt"><b>▶ '+esc(koOf(ep.sym,ep.name))+' <em class="lk">'+esc(ep.sym)+'</em></b><span class="sig '+(ep.dir==='down'?'st-drop':'st-reb')+'">재개 '+(ep.dir==='down'?'하방':'상방')+' '+pctTxt(ep.gapPct)+'</span></div>'
+        +'<div class="lm">'+kstHMS(ep.resumeTs)+' KST 재개 · 정지 전 '+usd(ep.prePx)+' → 재개가 '+usd(ep.resumePx)+(ep.curPx!=null?' → 지금 '+usd(ep.curPx)+' ('+pctTxt((ep.curPx/ep.resumePx-1)*100)+')':'')+(ep.firstBar?' · 재개 첫 1분봉 '+usd(ep.firstBar.o)+'→'+usd(ep.firstBar.c)+' (거래량 '+volTxt(ep.firstBar.v)+')':'')+'</div>'
+        +(ep.kick?'<div class="lr"><span class="sig kick'+(ep.kick.dir==='down'?' dn':'')+'">⚡ 재개 킥 '+kstHMS(ep.kick.ts)+' · '+(ep.kick.dir==='down'?'하방':'상방')+' '+pctTxt(ep.kick.pct)+(ep.kick.mult!=null?' · 거래량 '+ep.kick.mult.toFixed(1)+'배':'')+'</span></div>':'')
+        +'</div>';
+    }
+    for(const k of ks.slice(0,4)){
+      h+='<div class="livecard" data-sym="'+esc(k.sym)+'"><div class="lt"><b>⚡ '+esc(koOf(k.sym,k.name||''))+' <em class="lk">'+esc(k.sym)+'</em></b><span class="sig kick'+(k.dir==='down'?' dn':'')+'">킥 '+kstHMS(k.ts)+' · '+(k.dir==='down'?'하방':'상방')+' '+pctTxt(k.dir==='down'?-k.reb:k.reb)+'</span></div>'
+        +'<div class="lm">최근 5분봉 저점 대비 '+Math.abs(k.reb).toFixed(1)+'% 반등'+(k.mult!=null?' · 직전 5분봉 평균 거래량의 '+k.mult.toFixed(1)+'배':'')+' (추정)</div></div>';
+    }
+    h+='</div>';
+  }
+  const bn=bandNearRows();
+  if(bn.length){
+    h+='<div class="hsec"><span class="hico">🔺</span><b>LULD 상한·하한 임박</b><span class="hsub">오늘 시가 기준 밴드 3% 이내 · 추정</span></div><div class="livecards">';
+    for(const r of bn.slice(0,4)){
+      const up=r.ln.near==='up';
+      h+='<div class="livecard" data-sym="'+esc(r.sym)+'"><div class="lt"><b>'+(up?'🔺':'🔻')+' '+esc(koOf(r.sym,r.name))+' <em class="lk">'+esc(r.sym)+'</em></b><span class="sig '+(up?'st-gn':'st-drop')+'">'+(up?'상한':'하한')+' 임박(추정)</span><span style="margin-left:auto;font-weight:900" class="'+(r.pct>=0?'u':'d')+'">'+pctTxt(r.pct)+'</span></div>'
+        +'<div class="lm">지금 '+usd(r.px)+' · LULD 밴드(추정) '+usd(r.ln.lower)+' ~ '+usd(r.ln.upper)+' (±'+Math.round(r.ln.band*100)+'% · 기준가 시가 '+usd(r.ln.ref)+') · '+(up?'상단까지 '+r.ln.dUp.toFixed(1)+'%':'하단까지 '+r.ln.dDn.toFixed(1)+'%')+'</div></div>';
+    }
+    h+='</div>';
+  }
+  el.innerHTML=h;
+}
+/* ── 카운트다운(1초마다) ── */
+function tickCd(){
+  const now=Date.now();
+  document.querySelectorAll('[data-cd-until]').forEach(el=>{
+    const until=+el.dataset.cdUntil; if(!isFinite(until)) return;
+    const start=+(el.dataset.cdStart||(until-300000));
+    const rem=until-now; el.textContent=fmtCd(rem);
+    const wrap=el.closest('.livecard, .alitem, .chkrow');
+    if(wrap){ const bar=wrap.querySelector('.cdbar i'); if(bar){ const tot=Math.max(1000,until-start); bar.style.width=Math.max(0,Math.min(100,(rem/tot)*100))+'%'; } }
+  });
+}
 
 /* ───────── FX & market ───────── */
 async function loadFx(){
@@ -1027,7 +1608,7 @@ function intraday(bars, px, avgDaily, elapsed){
   const upPct=(up+dn)>0?up/(up+dn)*100:null;
   let trend='flat'; if(px!=null&&ma5!=null&&ma20!=null){ if(px>ma5&&ma5>=ma20) trend='up'; else if(px<ma5&&ma5<=ma20) trend='down'; }
   return {total:total,upPct:upPct,amt:amt,ratio5:ratio5,ratio30:ratio30,chg1:chg1,chg5:chg5,ma5:ma5,ma20:ma20,trend:trend,
-    v5:v5,v30:v30,lastMs:last.ms,firstMs:bars[0].ms,spanMin:spanMin};
+    v5:v5,v30:v30,lastMs:last.ms,firstMs:bars[0].ms,spanMin:spanMin,kick:kickOf(bars,px),luld:luldScan(bars)};
 }
 
 /* ───────── 후보 점수 ───────── */
@@ -1319,7 +1900,7 @@ function detailSvg(bars,prevClose){
   const lastX=x(n-1).toFixed(1), lastY=y(closes[n-1]).toFixed(1);
   let s='<svg viewBox="0 0 '+W+' '+H+'" aria-label="1분봉 차트">';
   s+=pc;
-  s+='<polyline points="'+line5+'" fill="none" stroke="#8b5cf6" stroke-width="1.6" stroke-linejoin="round"/>';
+  s+='<polyline points="'+line5+'" fill="none" stroke="#6d675c" stroke-width="1.6" stroke-linejoin="round"/>';
   s+='<polyline points="'+line20+'" fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-linejoin="round"/>';
   s+='<polyline points="'+line+'" fill="none" stroke="'+col+'" stroke-width="1.8" stroke-linejoin="round"/>';
   s+='<circle cx="'+lastX+'" cy="'+lastY+'" r="3" fill="'+col+'"/>';
@@ -1377,6 +1958,7 @@ function filteredCands(){
   else if(st.filt==='high') a=a.filter(c=>c.pos>=0.98);
   else if(st.filt==='reb') a=a.filter(c=>c.reb>=0.05);
   else if(st.filt==='acc') a=a.filter(c=>c.acc&&c.acc.score>=45);
+  if(st.stateFilt&&st.stateFilt!=='all') a=a.filter(c=>stateList(stateInputOf(c)).some(x=>x.k===st.stateFilt));
   if(st.sort==='pct') a.sort((x,y)=>y.pct-x.pct);
   else if(st.sort==='rel') a.sort((x,y)=>y.relAdj-x.relAdj);
   else if(st.sort==='acc') a.sort((x,y)=>(y.acc?y.acc.score:0)-(x.acc?x.acc.score:0)||y.score-x.score);
@@ -1393,7 +1975,13 @@ function cardHtml(c,rank){
   const spark=sparkSvg(closes,up,64,30);
   let sigs=candSignals(c);
   if(c.acc&&c.acc.score>=55) sigs=[{t:'🧺 매집 '+c.acc.score,cls:'acc'}].concat(sigs).slice(0,4);
-  const sigHtml=sigs.map(s=>'<span class="sig '+s.cls+'">'+esc(s.t)+'</span>').join('');
+  const stt=stateBadgeHtml(stateInputOf(c),3);
+  const k=c.intra&&c.intra.kick;
+  const kickB=k?'<span class="sig kick">⚡ 킥 '+kstHMS(k.ts)+'</span>':'';
+  const ep=st.halts[c.sym]; const haltB=(ep&&!ep.resumed)?'<span class="sig halt">⏸ 거래정지 중</span>':'<span class="sig halt" hidden></span>';
+  const sq=squeezeOf(c.sym,c.pct,c.vol,c.tv); const sqB=(sq&&sq.score>=60)?'<span class="sig '+(sq.score>=75?'risk':'rtag')+'">🩳 스퀴즈 '+sq.score+'</span>':'';
+  const riskB=riskBadgeHtml(c.sym,c,3);
+  const sigHtml=stt+kickB+(haltB.indexOf('hidden')<0?haltB:'')+sqB+sigs.map(s=>'<span class="sig '+s.cls+'">'+esc(s.t)+'</span>').join('')+riskB;
   const vMult=Math.min(12,Math.max(0.05,c.relAdj)); const vpct=Math.min(100,Math.round(vMult/12*100));
   const country=c.country? countryTxt(c.country) : '';
   return '<article class="card" data-sym="'+esc(c.sym)+'">'
@@ -1440,6 +2028,7 @@ function accCardHtml(c,rank){
     +'<div class="accbar"><i style="width:'+a.score+'%;background:'+col+'"></i><u style="left:65%"></u></div>'
     +'<div class="priceRow"><div class="priceBig">'+usd(c.px)+'</div><div class="priceSub"><span class="won">'+won(c.px)+'</span></div><div class="chgBig '+(c.pct>=0?'u':'d')+'">'+pctTxt(c.pct)+'</div>'+sparkSvg(c.intraCloses,c.pct>=0,64,30)+'</div>'
     +(reasons?'<div class="sigs">'+reasons+'</div>':'')
+    +'<div class="sigs">'+stateBadgeHtml(stateInputOf(c),3)+riskBadgeHtml(c.sym,c,2)+((c.intra&&c.intra.kick)?'<span class="sig kick">⚡ 킥 '+kstHMS(c.intra.kick.ts)+'</span>':'')+'</div>'
     +lvlRow(c.plan)
     +'</article>';
 }
@@ -1467,14 +2056,25 @@ function rankCardHtml(tv,rank,pct,vol){
   if(pct==null) pct=num(tv.change); if(vol==null) vol=num(tv.volume);
   const name=cnbcName(q,tv.sym)||tv.description||tv.sym;
   const up=pct>=0;
+  const avg=num(tv.average_volume_10d_calc)||0; const rel=avg&&vol?vol/avg:null;
+  const sb=stateBadgeHtml({pct:pct,px:px,high:num(tv.high)||px,low:num(tv.low)||px,rel:rel,vwap:num(tv.VWAP)},2);
   return '<article class="card rankcard" data-sym="'+esc(tv.sym)+'">'
     +'<div class="crow"><span class="rank">'+rank+'</span><div class="nm"><b>'+esc(koOf(tv.sym,name))+' <em class="tk">'+esc(tv.sym)+'</em></b><span>'+esc(countryTxt(tv.country))+'</span></div>'
     +'<div class="chgBig '+(up?'u':'d')+'">'+pctTxt(pct)+'</div></div>'
     +'<div class="rankrow"><span class="priceBig" style="font-size:21px">'+usd(px)+'</span><span class="won">'+won(px)+'</span><span class="rkvol">거래량 '+volTxt(vol)+' · 거래대금 '+moneyTxt(vol*px)+(st.krw?' ('+wonBig(vol*px)+')':'')+'</span></div>'
+    +((sb||riskTags(tv.sym).length)?'<div class="sigs">'+sb+riskBadgeHtml(tv.sym,null,2)+'</div>':'')
     +'</article>';
 }
 function renderRank(){
   const el=$('#rankList'); const kind=st.rankKind;
+  if(kind==='now'){
+    const rows=nowRows();
+    if(!rows.length){ el.innerHTML='<div class="empty">지금 오르는 $5 미만 종목이 없어요. 프리·애프터장에는 거래가 얇아 잠시 뒤 다시 찾아볼게요.<br>30초마다 자동으로 다시 찾아요.</div>'; return; }
+    const top=rows.slice(0,25); ensureNews(top.slice(0,10).map(r=>r.sym));
+    el.innerHTML=top.map((r,i)=>nowRowHtml(r,i+1)).join('');
+    koWarm(top.map(r=>({sym:r.sym,name:r.name})));
+    return;
+  }
   const raw=rankSymsOf(kind);
   const rows=[];
   for(const sym of raw){ const tv=st.tvRows.get(sym); if(!tv) continue;
@@ -1513,10 +2113,11 @@ function homeCardHtml(c,rank){
     +'<div class="crow"><span class="rank">'+rank+'</span><div class="nm"><b style="font-size:18px">'+esc(koOf(c.sym,c.name))+' <em class="tk">'+esc(c.sym)+'</em></b><span>'+esc(countryTxt(c.country))+' · 거래대금 '+moneyTxt(c.turnover)+' ('+wonBig(c.turnover)+')</span></div></div>'
     +'<div class="priceRow"><div class="priceBig" style="font-size:29px">'+usd(c.px)+'</div><div class="priceSub"><span class="won">'+won(c.px)+'</span></div><div class="chgBig '+(up?'u':'d')+'" style="font-size:24px">'+pctTxt(c.pct)+'</div>'+spark+'</div>'
     +'<div class="hgauges">'
-    +'<div class="hg"><span>신호 점수</span><div class="gbar"><i style="width:'+c.score+'%;background:#8b5cf6"></i></div><b>'+c.score+'</b></div>'
+    +'<div class="hg"><span>신호 점수</span><div class="gbar"><i style="width:'+c.score+'%;background:#6d675c"></i></div><b>'+c.score+'</b></div>'
     +'<div class="hg"><span>매집 신호</span><div class="gbar"><i style="width:'+(a.score||0)+'%;background:'+accColor(a.score||0)+'"></i></div><b>'+a.score+'</b></div>'
     +'<div class="hg"><span>차트 심리</span><div class="gbar"><i style="width:'+s.score+'%;background:'+(s.score>=50?'#ff5a5f':'#4c8dff')+'"></i></div><b>'+s.score+'</b></div>'
     +'</div>'
+    +'<div class="sigs">'+stateBadgeHtml(stateInputOf(c),3)+((c.intra&&c.intra.kick)?'<span class="sig kick">⚡ 킥 '+kstHMS(c.intra.kick.ts)+'</span>':'')+riskBadgeHtml(c.sym,c,3)+'</div>'
     +lvlRow(p)
     +'<div class="hailine">'+line.i+' '+esc(line.t)+'</div>'
     +'</article>';
@@ -1538,8 +2139,10 @@ function renderHomeSum(){
 }
 function renderHome(){
   if(st.tvRows.size&&st.quotes['SPY']){ if(!NF.rows.length&&!NF.busy&&!NF.at) loadNewsTab(false); if(!AF.busy&&!AF.at) loadAfterTab(false); }
+  renderMood(); renderHomeLive();
   renderHomeSum();
   const el=$('#homeTop'); const top=pickTop();
+  const nw=$('#homeNow'); if(nw) nw.innerHTML=homeNowHtml();
   if(!top.length){ el.innerHTML='<div class="loading">지금 미국 저가주를 살펴보는 중…</div>'; return; }
   let h='';
   h+='<div class="hsec"><span class="hico">⚡</span><b>지금 눈여겨볼 후보 TOP 3</b><span class="hsub">신호점수 + 매집 합산</span></div>';
@@ -1729,6 +2332,8 @@ function openSheet(sym){
   $('#sheet').hidden=false; document.body.classList.add('locked');
   if(!st.histPushed){ try{ history.pushState({sheet:1},''); st.histPushed=true; }catch(e){} }
   if(c){ st.detailPx=c.px; renderDetail(c,null,null,true); }
+  ensureNews([sym]); if(!FIL.at) loadFilings();
+  if(st.halts[sym] && !st.halts[sym].resumed && !st.quotes[sym]) fetchQuotes([sym]).then(()=>{ updateHalts(); refreshDetailIf(sym); });
   loadDetail(sym,c,rec);
 }
 function closeSheet(fromPop){
@@ -1767,7 +2372,116 @@ function tile(label,val,sub,cls){
   return '<div class="mtile"><span>'+esc(label)+'</span><b class="'+(cls||'')+'">'+esc(val)+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</div>';
 }
 function curPos(p,px){ const span=p.target-p.stop; if(!(span>0)||px==null) return 50; return Math.max(3,Math.min(97,Math.round((px-p.stop)/span*100))); }
+/* ── 상세: 실시간 신호·사기 전 체크·공시 요약·스퀴즈 ── */
+function liveSignalHtml(c){
+  const sym=c.sym; const ep=st.halts[sym]; const m=c.intra; let h='';
+  if(st.sess==='pre'||st.sess==='after') h+='<div class="nfnote" style="margin:0 0 6px">프리·애프터장에는 LULD(가격제한 정지)가 적용되지 않아요. 거래정지 표시는 CNBC 시세 기준이에요.</div>';
+  if(ep && !ep.resumed){
+    const el=Math.max(0,Date.now()-ep.haltAt); const n=Math.max(1,Math.ceil(el/300000)); const until=ep.haltAt+n*300000;
+    h+='<div class="chkrow bad" style="margin-bottom:6px"><span class="ci">⏸</span><div class="cb"><b>거래정지 중 (CNBC 실시간 · is_halted=Y)</b>'
+      +'<span>정지 시작 '+kstHMS(ep.haltAt)+' KST(추정) · 오늘 '+(ep.count||1)+'번째 정지 · 재개 예상까지 <span class="cd big" data-cd-until="'+until+'" data-cd-start="'+ep.haltAt+'">'+fmtCd(until-Date.now())+'</span></span>'
+      +'<div class="cdbar" style="margin-top:5px"><i style="width:'+Math.max(0,Math.min(100,((until-Date.now())/Math.max(1000,until-ep.haltAt))*100))+'%"></i></div>'
+      +'<span style="margin-top:4px">LULD 정지는 보통 5분 뒤 재개하고, 계속 밴드를 벗어나면 5분씩 연장돼요. 그래서 재개 시각은 5분 단위로 계산한 <b>추정</b>이에요.</span></div></div>';
+  } else if(ep && ep.resumed){
+    h+='<div class="chkrow ok" style="margin-bottom:6px"><span class="ci">▶</span><div class="cb"><b>'+kstHMS(ep.resumeTs)+' 재개 · '+(ep.dir==='up'?'상방':'하방')+' '+pctTxt(ep.gapPct)+'</b>'
+      +'<span>정지 시작 '+kstHMS(ep.haltAt)+' → 재개가 '+usd(ep.resumePx)+' (정지 전 '+usd(ep.prePx)+')'
+      +(ep.curPx!=null?' · 지금 '+usd(ep.curPx)+' ('+pctTxt((ep.curPx/ep.resumePx-1)*100)+')':'')
+      +(ep.firstBar?' · 재개 첫 1분봉 '+usd(ep.firstBar.o)+'→'+usd(ep.firstBar.c)+' (거래량 '+volTxt(ep.firstBar.v)+')':'')
+      +'</span></div></div>';
+  } else {
+    h+='<p class="dim" style="margin-bottom:6px">지금 이 종목은 거래정지 상태가 아니에요(CNBC 시세 is_halted 기준).</p>';
+  }
+  const k=m&&m.kick;
+  if(k){
+    h+='<div class="chkrow ok" style="margin-bottom:6px"><span class="ci">⚡</span><div class="cb"><b>킥 '+kstHMS(k.ts)+' KST · 상방 +'+k.reb.toFixed(1)+'% · 거래량 '+k.mult.toFixed(1)+'배</b>'
+      +'<span>최근 5분봉 저점 '+usd(k.low)+' → 반등 후 '+usd(k.px)+' (저점 대비 +3%↑, 직전 3개 5분봉 평균 거래량의 2배↑) · 오늘 '+k.count+'회 감지</span></div></div>';
+  } else if(ep && ep.kick){
+    h+='<div class="chkrow ok" style="margin-bottom:6px"><span class="ci">⚡</span><div class="cb"><b>재개 킥 '+kstHMS(ep.kick.ts)+' · '+(ep.kick.dir==='down'?'하방':'상방')+' '+pctTxt(ep.kick.pct)+(ep.kick.mult!=null?' · 거래량 '+ep.kick.mult.toFixed(1)+'배':'')+'</b>'
+      +'<span>거래정지가 풀린 직후 첫 봉이 정지 전 가격 대비 '+(ep.kick.dir==='down'?'내려':'올라')+' 3% 이상 움직였어요(거래량 조건 포함, 추정)</span></div></div>';
+  } else {
+    h+='<p class="dim" style="margin-bottom:6px">최근 5분봉 기준 킥 감지 없음 — (저점 대비 +3%↑ 반등)과 (직전 3개 5분봉 평균 거래량의 2배↑)을 함께 만족해야 해요.</p>';
+  }
+  if(st.sess==='reg'||st.sess==='closed'){
+    const ln=luldNear({px:c.px,open:c.open,prev:c.prev});
+    if(ln){
+      h+='<div class="rrrow"><span>LULD 밴드(추정) <b>'+usd(ln.lower)+' ~ '+usd(ln.upper)+'</b> (±'+Math.round(ln.band*100)+'% · 기준가 시가 '+usd(ln.ref)+')</span><span>상단까지 <b>'+ln.dUp.toFixed(1)+'%</b></span><span>하단까지 <b>'+ln.dDn.toFixed(1)+'%</b></span>'+(ln.near?'<span class="sig risk">'+(ln.near==='up'?'🔺 상한 임박(추정)':'🔻 하한 임박(추정)')+'</span>':'')+'</div>';
+    }
+    if(m&&m.luld&&m.luld.breach) h+='<p class="dim" style="margin-top:5px">오늘 5분 최대 변동 '+pctTxt(m.luld.maxMove)+' — LULD 밴드('+Math.round(m.luld.band*100)+'%)를 넘은 구간 '+m.luld.breachCount+'회(추정)<br>※ 실제 LULD 기준가는 직전 5분 평균가라서 여기선 오늘 시가로 근사했어요. 실제 정지 여부는 토스증권·거래소 공지를 확인하세요.</p>';
+    else h+='<p class="dim" style="margin-top:5px">LULD 밴드 계산은 오늘 시가를 기준가로 근사한 <b>추정</b>이에요(실제 기준가는 직전 5분 평균가).</p>';
+  }
+  return h;
+}
+function riskCheckHtml(sym,c){
+  const m=metaOf(sym); const f=filOf(sym); const fl=(f&&f.flags)||{}; const rows=[];
+  if(m){
+    const rs=m.rs||[];
+    if(rs.length>=2) rows.push(['bad','🔻','역분할(병합) 상습 '+rs.length+'회','최근 3년 '+rs.map(x=>x[0]+' '+x[1]).join(', ')+' · 출처 Yahoo Finance 분할 이력']);
+    else if(rs.length===1) rows.push(['warn','🔻','역분할(병합) 1회','최근 3년 내 '+rs[0][0]+' '+rs[0][1]+' · 출처 Yahoo Finance 분할 이력']);
+    else rows.push(['ok','✔','역분할(병합) 기록 없음','최근 3년 Yahoo Finance 분할 이력 기준']);
+  } else rows.push(['na','❓','역분할(병합)','데이터 없음 — 이 종목은 스냅샷에 없어요']);
+  if(f){
+    if(fl.eloc||fl.atm) rows.push(['bad','💧','ELOC·ATM 진행','SEC 공시 원문 문구 발견 — '+(fl.eloc?'ELOC '+fl.eloc+' ':'')+(fl.atm?'ATM '+fl.atm:'')]);
+    else rows.push(['ok','💧','ELOC·ATM 문구 없음','최근 '+FIL.days+'일 공시 원문 기준(문구가 없어도 발행이 없었다는 뜻은 아님)']);
+    const dil=[]; for(const x of (f.f||[])){ if(daysBetween(x.d)<=120 && (x.form.indexOf('424B')===0||x.form.indexOf('S-1')===0||x.form.indexOf('S-3')===0||x.form.indexOf('F-1')===0||x.form.indexOf('F-3')===0||(x.form.indexOf('8-K')===0&&(x.items||'').indexOf('3.02')>=0))) dil.push(x.d+' '+x.form+' ('+x.k+')'); }
+    if(dil.length) rows.push(['bad','📄','증자·희석 공시',dil.slice(0,3).join(' / ')]);
+    else rows.push(['ok','📄','최근 120일 증자·희석 공시 없음','S-1·S-3·424B·8-K 3.02 기준']);
+    if(fl.delist) rows.push(['bad','⚠️','상장 경고 문구','SEC 공시에 상장 기준 미달·상장폐지 문구 ('+fl.delist+')']);
+    else rows.push(['ok','⚠️','상장 경고 없음','최근 '+FIL.days+'일 공시에서 기준 미달·상장폐지 문구를 찾지 못했어요']);
+    if(fl.going) rows.push(['bad','🚨','계속기업 의문','SEC 공시에 going concern 문구 ('+fl.going+')']);
+  } else rows.push(['na','📄','유상증자·희석·상장 경고',(FIL.err?'SEC 공시를 못 불러왔어요':'데이터 없음 — SEC 공시 스냅샷에 이 종목이 없어요')]);
+  const ep=st.halts[sym];
+  if(ep){
+    if(!ep.resumed) rows.push(['bad','⏸','거래정지 중','CNBC 실시간 is_halted=Y · '+kstHMS(ep.haltAt)+' 시작(추정)']);
+    else rows.push(['warn','⏸','오늘 거래정지 '+(ep.count||1)+'회','오늘 '+kstHMS(ep.haltAt)+' 정지 → '+kstHMS(ep.resumeTs)+' 재개('+(ep.dir==='up'?'상방':'하방')+' '+pctTxt(ep.gapPct)+')']);
+  } else rows.push(['ok','⏸','오늘 거래정지 없음','페이지가 지켜본 활성 저가주 시세 기준(과거 이력 전체는 데이터 없음)']);
+  if(m&&m.fin){
+    const sz=finStress(m);
+    if(sz) rows.push(['bad','💸','차입난(희석 위험)','현금 '+moneyTxt(sz.cash)+' < 부채 '+moneyTxt(sz.debt)+'(2배↑) · 최근 12개월 영업현금흐름 '+moneyTxt(sz.ocf)+' 적자']);
+    else rows.push(['ok','💸','차입난 신호 없음','현금·부채·영업현금흐름 기준(Yahoo financialData)']);
+  } else rows.push(['na','💸','차입난','데이터 없음']);
+  if(m){
+    if((m.dump30||0)>=1) rows.push([(m.dump30>=2?'bad':'warn'),'🪣','설거지 '+m.dump30+'회','최근 30거래일 중 고가 +20%↑ 뒤 종가가 고가 대비 -30%↓ 마감 '+m.dump30+'회(최근 60거래일 '+(m.dump60||0)+'회)']);
+    else rows.push(['ok','🪣','설거지 패턴 없음','최근 30거래일 장중 고가·종가 기준']);
+  }
+  const bad=rows.filter(r=>r[0]==='bad').length;
+  const tags=riskTags(sym,c);
+  let h='<div class="chkverdict">'+(bad?'⚠️ 위험 신호 '+bad+'개 — 사기 전 꼭 확인하세요':'✅ 뚜렷한 위험 신호 없음(확인된 데이터 범위 내)')+'</div><div class="chk">';
+  h+=rows.map(r=>'<div class="chkrow '+r[0]+'"><span class="ci">'+r[1]+'</span><div class="cb"><b>'+esc(r[2])+'</b><span>'+esc(r[3])+'</span></div></div>').join('');
+  h+='</div>';
+  if(tags.length){
+    h+='<div class="sigs" style="margin-top:8px">'+tags.map(t=>'<span class="sig '+t.cls+'">'+esc(t.t)+'</span>').join('')+'</div>';
+    h+='<div class="bubble" style="margin-top:8px">'+tags.map(t=>'<p><b>'+esc(t.t)+'</b> — '+esc(t.why)+'</p>').join('')+'</div>';
+  }
+  h+='<p class="dim" style="margin-top:6px">근거: Yahoo Finance(분할·공매도·재무), SEC EDGAR 공시 원문 키워드, CNBC 시세. 규칙으로 자동 판정한 것이라 놓치는 위험이 있어요. 투자 권유 아님.</p>';
+  return h;
+}
+function filingsHtml(sym){
+  if(!FIL.at) return '<p class="dim">'+(FIL.busy?'공시 자료를 불러오는 중…':'공시 자료를 아직 못 불러왔어요. 잠시 뒤 다시 열어 보세요.')+'</p>';
+  const f=filOf(sym); if(!f||!f.f||!f.f.length) return '<p class="dim">최근 '+FIL.days+'일 안에 이 종목의 주요 SEC 공시(8-K·10-Q·10-K·S-1·424B·6-K 등)가 없거나 데이터가 없어요.</p>';
+  const cik=st.ciks?st.ciks[sym]:null;
+  let h=f.f.map(x=>{
+    const sc=x.sc; const cls=sc>=0.5?'pos':(sc<=-0.5?'neg':'mid'); const scTxt=(sc>0?'+':'')+sc.toFixed(1);
+    let url=null; if(x.acc&&x.doc&&cik) url='https://www.sec.gov/Archives/edgar/data/'+cik+'/'+String(x.acc).replace(/-/g,'')+'/'+encodeURIComponent(x.doc);
+    const idx='https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK='+encodeURIComponent(cik||sym)+'&type='+encodeURIComponent(String(x.form).split(' ')[0])+'&dateb=&owner=include&count=10';
+    return '<a class="fil" href="'+esc(url||idx)+'" target="_blank" rel="noopener">'
+      +'<div class="fhead"><b>'+esc(x.form)+'</b><span class="fdate">'+esc(x.d)+'</span><span class="fscore '+cls+'">'+(sc>=0.5?'호재':(sc<=-0.5?'악재':'중립'))+' '+(sc===0?'0':scTxt)+'</span></div>'
+      +'<div class="fsum"><b>'+esc(x.k)+'</b> — '+esc(x.why)+'</div>'
+      +(x.ex?'<div class="fex">원문 핵심 문장: “'+esc(x.ex)+'”</div>':'')
+      +'<span class="flink">SEC 원문 열기 ↗</span></a>';
+  }).join('');
+  h+='<p class="dim" style="margin-top:7px">점수는 호재 +2 ~ 악재 -2(공시 유형·항목·원문 키워드 규칙) · 요약은 외부 AI가 아닌 규칙 기반 <b>자동 요약</b>이에요. 링크를 누르면 SEC 원문(영어)이 열려요.</p>';
+  return h;
+}
+function squeezeHtml(sym,c){
+  const sq=squeezeOf(sym,c?c.pct:null,c?c.vol:null,c?c.tv:null);
+  if(!sq) return '<p class="dim">데이터 없음 — Yahoo Finance에 이 종목 공매도 잔고(shortPercentOfFloat·shortRatio)가 없어요.</p>';
+  return '<div class="sqz"><b style="color:#6d675c">'+sq.score+'</b><span>/100</span><div class="sqbar"><i style="width:'+sq.score+'%"></i></div><span class="sig '+(sq.score>=70?'risk':(sq.score>=45?'rtag':''))+'">'+sq.label+'</span></div>'
+   +'<div class="rrrow"><span>공매도 비율(유동주식 대비) <b>'+sq.spf.toFixed(1)+'%</b> → +'+sq.p.short+'</span><span>며칠 치 거래량(days-to-cover) <b>'+(sq.dtc!=null?sq.dtc.toFixed(2)+'일':'데이터 없음')+'</b> → +'+sq.p.dtc+'</span><span>당일 상승률 <b>'+(c?pctTxt(c.pct):'-')+'</b> → +'+sq.p.chg+'</span><span>거래량 회전율(거래량/유동주식) <b>'+(sq.rot!=null?(sq.rot*100).toFixed(0)+'%':'데이터 없음')+'</b> → +'+sq.p.rot+'</span></div>'
+   +'<p class="dim" style="margin-top:6px">출처: Yahoo Finance quoteSummary(defaultKeyStatistics) sharesShort·shortPercentOfFloat·shortRatio·floatShares · 잔고 기준일 '+esc(sq.siDate||'-')+' (미국 공매도 잔고는 월 2회 공시라 최대 2주 늦을 수 있어요) · 점수는 규칙으로 계산한 참고값이에요.</p>';
+}
+
 function renderDetail(c,bars,rec,loading){
+  st.detailArgs={c:c,bars:bars,rec:rec};
   const body=$('#shBody'); const up=(c.pct||0)>=0;
   const sigs=candSignals(c).map(s=>'<span class="sig '+s.cls+'">'+esc(s.t)+'</span>').join('');
   const acc=c.acc||accScore(c); const sent=c.sent||sentOf(c); const plan=c.plan||planOf(c);
@@ -1776,7 +2490,15 @@ function renderDetail(c,bars,rec,loading){
   let html='';
   html+='<div class="shPrice"><span class="p">'+usd(c.px)+'</span><span class="w">'+won(c.px)+'</span><span class="c '+(up?'u':'d')+'">'+pctTxt(c.pct)+'</span></div>';
   if(sigs) html+='<div class="shSigs">'+sigs+'</div>';
+  const stHtml=stateBadgeHtml(stateInputOf(c),3); const rtHtml=riskBadgeHtml(c.sym,c,4);
+  if(stHtml||rtHtml) html+='<div class="shSigs">'+stHtml+rtHtml+'</div>';
   if(rec) html+='<div class="banner" style="margin:9px 0 0">📌 오늘 '+fmtKst(rec.ts)+' 포착 ('+usd(rec.px0)+') · 고점 '+usd(rec.peakPx)+' (+'+Math.round((rec.peakPx/rec.px0-1)*100)+'%)</div>';
+
+  // 실시간 신호
+  html+='<div class="sec"><h3>📡 실시간 신호<small>거래정지·재개·킥·LULD</small></h3>'+liveSignalHtml(c)+'</div>';
+
+  // 사기 전 체크
+  html+='<div class="sec"><h3>✅ 사기 전 체크<small>위험 신호 한눈에</small></h3>'+riskCheckHtml(c.sym,c)+'</div>';
 
   // AI 분석
   const lines=aiLines(c);
@@ -1806,6 +2528,9 @@ function renderDetail(c,bars,rec,loading){
   html+=tile('거래대금', wonBig(c.turnover), moneyTxt(c.turnover));
   html+='</div><div class="rangebox"><div class="rlab"><span>저가 '+usd(c.low)+'</span><span>현재 위치 '+Math.round((c.pos||0)*100)+'%</span><span>고가 '+usd(c.high)+'</span></div><div class="rbar"><i style="left:'+Math.max(2,Math.min(98,Math.round((c.pos||0)*100)))+'%"></i></div></div></div>';
 
+  // 공매도 스퀴즈 점수
+  html+='<div class="sec"><h3>🩳 공매도 스퀴즈 점수<small>0~100 · 높을수록 숏 스퀴즈 압력</small></h3>'+squeezeHtml(c.sym,c)+'</div>';
+
   // 매집 신호
   html+='<div class="sec"><h3>🧺 매집 신호 <small>'+acc.level+'</small></h3><div class="accTop"><b style="color:'+accColor(acc.score)+'">'+acc.score+'</b><span>/100</span><div class="gbar"><i style="width:'+acc.score+'%;background:'+accColor(acc.score)+'"></i></div></div>'
     +(acc.reasons.length?'<div class="sigs" style="margin-top:8px">'+acc.reasons.map(r=>'<span class="sig accr">'+esc(r)+'</span>').join('')+'</div>':'<p class="dim" style="margin-top:6px">뚜렷한 매집 신호는 아직 없어요.</p>')+'</div>';
@@ -1823,7 +2548,7 @@ function renderDetail(c,bars,rec,loading){
   html+='<div class="sec"><h3>📈 오늘 1분봉 차트</h3>';
   if(closes&&closes.length>1){
     html+='<div class="chartWrap">'+detailSvg(bars,c.prev!=null?c.prev:null)+'</div>';
-    html+='<div class="legend"><span><i style="background:#ff5a5f"></i>가격</span><span><i style="background:#8b5cf6"></i>5분선</span><span><i style="background:#f59e0b"></i>20분선</span><span>아래 막대 = 1분 거래량</span></div>';
+    html+='<div class="legend"><span><i style="background:#ff5a5f"></i>가격</span><span><i style="background:#6d675c"></i>5분선</span><span><i style="background:#f59e0b"></i>20분선</span><span>아래 막대 = 1분 거래량</span></div>';
     html+='<div class="bubble">'+chartExplain(c,m)+'</div>';
   } else html+='<p style="color:var(--tx3);font-size:12px">'+(loading?'차트를 불러오는 중…':'차트를 못 불러왔어요. 잠시 뒤 다시 열어 보세요.')+'</p>';
   html+='</div>';
@@ -1844,6 +2569,9 @@ function renderDetail(c,bars,rec,loading){
   html+=tile('52주 범위', usd(c.yrlo)+' ~ '+usd(c.yrhi), c.yrhi? '52주 고점 대비 '+pctTxt((c.px/c.yrhi-1)*100):'', '');
   html+=tile('시가총액', c.mcap?wonBig(c.mcap):'-', c.mcap?moneyTxt(c.mcap):'', '');
   html+='</div><div class="bubble" style="margin-top:8px"><b>📶 수급 한 줄</b><p>'+esc(supplyLine(c))+'</p></div></div>';
+
+  // SEC 공시 + 자동 요약
+  html+='<div class="sec"><h3>📑 SEC 공시 · 자동 요약<small>원문 링크 · 호재 +2 ~ 악재 -2</small></h3><div id="filBox">'+filingsHtml(c.sym)+'</div></div>';
 
   // 뉴스
   html+='<div class="sec"><h3>📰 관련 뉴스<small>CNBC 제목 번역</small></h3><div id="newsBox"><p class="dim">관련 뉴스를 찾는 중…</p></div></div>';
@@ -2018,7 +2746,7 @@ function classifyTitle(title){
 /* ── 뉴스 수집·캐시 ── */
 const NF={rows:[], rowsMap:{}, syms:[], meta:{}, ranks:{}, news:{}, at:0, start:0, done:0, busy:false, ready:false, err:null, filt:'all', bars30:{}};
 let nfRenderT=null;
-function scheduleNfRender(){ if(nfRenderT) return; nfRenderT=setTimeout(function(){ nfRenderT=null; if(st.tab==='news') renderNewsTab(); else if(st.tab==='home') renderHomeSum(); },160); }
+function scheduleNfRender(){ if(nfRenderT) return; nfRenderT=setTimeout(function(){ nfRenderT=null; if(st.tab==='news') renderNewsTab(); else if(st.tab==='home'){ renderHomeSum(); if(!$('#sheet').hidden) return; const nw=$('#homeNow'); if(nw) nw.innerHTML=homeNowHtml(); } else if(st.tab==='rank' && st.rankKind==='now') renderRank(); else if(st.detailSym && !$('#sheet').hidden){ refreshDetailIf(st.detailSym); } },160); }
 let nfLastReq=0, nfChain=Promise.resolve();
 function nfFetch(url){
   const run=nfChain.then(async function(){ const wait=Math.max(0,250-(Date.now()-nfLastReq)); if(wait) await new Promise(function(r){ setTimeout(r,wait); }); nfLastReq=Date.now(); return withTimeout(fetch(url),12000); });
@@ -2254,7 +2982,7 @@ function nfKingCard(r,e,rank){
   return '<article class="card kcard '+(rank===1?'first':(rank===2?'second':(rank===3?'third':'')))+'" data-sym="'+esc(r.sym)+'">'
     +'<div class="crow"><span class="medal">'+(rank===1?'👑':(rank===2?'🥈':'🥉'))+'</span><span class="krank'+(rank===1?' big':'')+'">'+rank+'순위</span><span class="cardicon">'+(e.prim?e.prim.e:(r.pct>=50?'🚀':'📈'))+'</span><div class="nm"><b><span class="flagico">'+flagOf(r.country)+'</span><em class="tk">'+esc(r.sym)+'</em> '+esc(koOf(r.sym,r.name))+'</b><span>'+esc(countryTxt(r.country))+' · 거래대금 '+moneyTxt(r.turnover)+(st.krw?' ('+wonBig(r.turnover)+')':'')+'</span></div>'
     +'<div class="scorebox"><div class="sbar"><i style="width:'+e.score+'%"></i></div><em>'+e.score+'</em></div></div>'
-    +'<div class="kbadges"><span class="kingbadge">👑 유력 대장주</span>'+countryBadgeHtml(r.country)+evs+vwBadgeHtml(r.px,r.vwap,false)+'</div>'
+    +'<div class="kbadges"><span class="kingbadge">👑 유력 대장주</span>'+countryBadgeHtml(r.country)+stateBadgeHtml({pct:r.pct,px:r.px,rel:r.rel,vwap:r.vwap},3)+evs+vwBadgeHtml(r.px,r.vwap,false)+riskBadgeHtml(r.sym,null,3)+'</div>'
     +'<div class="priceRow"><div class="priceBig">'+usd(r.px)+'</div><div class="priceSub"><span class="won">'+won(r.px)+'</span></div><div class="chgBig '+(up?'u':'d')+'">'+pctTxt(r.pct)+'</div>'+sparkOf(r.sym)+'</div>'
     +vbarsHtml(r,'news')
     +vwLineHtml(r.px,r.vwap,false)
@@ -2278,6 +3006,8 @@ function nfRowCard(r,e,rank){
   const ccb=countryBadgeHtml(r.country); if(ccb) badges.push(ccb);
   if(r.rel>=1) badges.push('<span class="sig hot">RVOL '+esc(multTxt(r.rel))+'</span>');
   const b30v=b30Of(NF.bars30,r.sym); if(b30v!=null) badges.push('<span class="sig blue">첫30분 '+b30v+'%</span>');
+  const stb=stateBadgeHtml({pct:r.pct,px:r.px,rel:r.rel,vwap:r.vwap},2); if(stb) badges.push(stb);
+  const rkb=riskBadgeHtml(r.sym,null,2); if(rkb) badges.push(rkb);
   const vwb=vwBadgeHtml(r.px,r.vwap,false);
   const sc=e.score!=null?e.score:'–';
   const pwR=Math.max(6,Math.min(100,Math.round(Math.abs(r.pct||0)/100*100)));
@@ -2350,7 +3080,7 @@ function renderNewsTab(){
   const notice=marketNotice();
   const b1=Math.min(8,NF.syms.length);
   let prog='';
-  if(NF.busy) prog=' · <span style="color:#8b5cf6;font-weight:800">뉴스 확인 중 '+Math.min(NF.done,b1)+'/'+b1+(NF.ready&&NF.done<NF.syms.length?' · 나머지 '+(NF.syms.length-NF.done)+'종목 채우는 중':'')+'</span>';
+  if(NF.busy) prog=' · <span style="color:#6d675c;font-weight:800">뉴스 확인 중 '+Math.min(NF.done,b1)+'/'+b1+(NF.ready&&NF.done<NF.syms.length?' · 나머지 '+(NF.syms.length-NF.done)+'종목 채우는 중':'')+'</span>';
   let h='<div class="nfrow1"><b>🔥 오늘의 호재</b><span class="nfsess '+sessCls+'">지금 장 상태: '+sessTxt+'</span><button class="nfref" data-nfref="news">↻ 새로고침</button></div>';
   h+='<div class="nfmeta">기준 시각: 한국 '+kstTimeLabel(now)+' · 미국 '+e.mo+'/'+e.d+' '+pad(e.hh)+':'+pad(e.mm)+' ET · 급등 저가주 '+NF.syms.length+'종목 뉴스 검색(10분 캐시)'+prog+'</div>';
   if(NF.err) h+='<div class="nfnote">뉴스를 일부 못 불러왔어요('+esc(NF.err)+'). 잠시 뒤 새로고침을 눌러 주세요.</div>';
@@ -2465,7 +3195,7 @@ function afKingCard(r,e,rank){
   return '<article class="card kcard '+(rank===1?'first':(rank===2?'second':(rank===3?'third':'')))+'" data-sym="'+esc(r.sym)+'">'
     +'<div class="crow"><span class="medal">'+(rank===1?'👑':(rank===2?'🥈':(rank===3?'🥉':'🏅')))+'</span><span class="krank'+(rank===1?' big':'')+'">'+rank+'순위</span><span class="cardicon">'+(e.pen>0?'⚠️':(r.chg!=null&&r.chg<0?'🔄':'🌙'))+'</span><div class="nm"><b><span class="flagico">'+flagOf(r.country)+'</span><em class="tk">'+esc(r.sym)+'</em> '+esc(koOf(r.sym,r.name))+'</b><span>'+esc(countryTxt(r.country))+' · '+esc(secKo(r.sector))+'</span></div>'
     +'<div class="scorebox"><div class="sbar"><i style="width:'+e.score+'%"></i></div><em>'+e.score+'</em></div></div>'
-    +'<div class="kbadges"><span class="kingbadge">👑 유력 대장주</span>'+countryBadgeHtml(r.country)+evs+vwBadgeHtml(r.afterPx,r.vwap,true)+'</div>'
+    +'<div class="kbadges"><span class="kingbadge">👑 유력 대장주</span>'+countryBadgeHtml(r.country)+stateBadgeHtml({pct:r.afterPct,px:r.afterPx,rel:(r.avg?r.vol/r.avg:null),vwap:r.vwap},3)+evs+vwBadgeHtml(r.afterPx,r.vwap,true)+riskBadgeHtml(r.sym,null,3)+'</div>'
     +'<div class="priceRow"><div class="priceBig">'+usd(r.afterPx)+'</div><div class="priceSub"><span class="won">'+won(r.afterPx)+'</span><span class="won" style="color:#2dd4bf">애프터 가격</span></div><div class="chgBig u">'+pctTxt(r.afterPct)+'</div>'+sparkOf(r.sym)+'</div>'
     +vbarsHtml(r,'after')
     +vwLineHtml(r.afterPx,r.vwap,true)
@@ -2486,6 +3216,7 @@ function afRowCard(r,e,rank){
   if(r.avg&&r.vol/r.avg>=1) evs.push('<span class="sig hot">RVOL '+multTxt(r.vol/r.avg)+'</span>');
   const b30a=b30Of(AF.bars30,r.sym); if(b30a!=null) evs.push('<span class="sig blue">첫30분 '+b30a+'%</span>');
   const vwb=vwBadgeHtml(r.afterPx,r.vwap,true); if(vwb) evs.push(vwb);
+  const stb2=stateBadgeHtml({pct:r.afterPct,px:r.afterPx,rel:(r.avg?r.vol/r.avg:null),vwap:r.vwap},2); if(stb2) evs.push(stb2);
   const pwA=Math.max(6,Math.min(100,Math.round(Math.abs(r.afterPct||0)/50*100)));
   return '<article class="card nrow'+(rank<=3?' top'+rank:'')+'" data-sym="'+esc(r.sym)+'">'
     +'<div class="crow"><span class="rank">'+rank+'</span><span class="iconb">🌙</span><div class="nm"><b><span class="flagico">'+flagOf(r.country)+'</span><em class="tk">'+esc(r.sym)+'</em> '+esc(koOf(r.sym,r.name))+'</b><span>'+esc(countryTxt(r.country))+' · 애프터 거래대금 '+moneyTxt(r.afterVal)+' ('+eokWon(r.afterVal)+') · 애프터 거래량 '+volTxt(r.afterVol)+'</span></div>'
@@ -2645,7 +3376,7 @@ function vbarsHtml(r,mode){
 function brainHtml(){
   return '<div class="brainbox"><div class="hsec" style="margin:0 2px 4px"><span class="hico">🧠</span><b>우뇌형의 강점 살리기 / 좌뇌형 것 빌려오기</b></div>'
    +'<div class="braincard r"><h5>🎨 우뇌형은 이렇게 해요 — 살릴 것</h5><ul>'
-   +'<li><b>패턴·색·모양으로 알아보기</b> — 차트의 파란 5분선, 고점 모양, 거래량 막대만 보고 판단해요.</li>'
+   +'<li><b>패턴·색·모양으로 알아보기</b> — 차트의 5분선(짙은 회색), 고점 모양, 거래량 막대만 보고 판단해요.</li>'
    +'<li><b>순발력</b> — 급등포착기 스캔·랭킹을 열어 빠르게 후보만 훑어요.</li>'
    +'<li><b>이미지 기억</b> — 국기·이모지·색 배지로 종목을 외워요.</li>'
    +'<li><b>3초 결정</b> — 감이 오면 3초 안에 사거나 넘겨요.</li></ul></div>'
@@ -2682,16 +3413,16 @@ function renderNfAcc(){
 }
 
 /* ── 🔔 오늘의 규칙 (ESTJ·ENTJ 모드) ── */
-const ENTJ_RULES=['계획에 없던 종목 안 산다','숫자(손절선·거래량)로만 산다','물타기·복구 매매 금지','손실 나도 감정 표현 대신 다음 룰','하루 손실 한도 넘으면 끝','결정은 3초 안에, 확인은 충분히'];
+const ENTJ_RULES=['계획에 없던 종목 안 산다','숫자(손절선·거래량)로만 산다','물타기·복구 매매 금지','손실 나도 감정 표현 대신 다음 룰','하루 2회·손실 한도 넘으면 끝','결정은 3초 안에, 확인은 충분히'];
 const RULES=[
   {id:'r1',t:'매수 전 뉴스·공시 확인했나'},
   {id:'r2',t:'거래량 2배(RVOL) 이상인가'},
   {id:'r3',t:'첫 30분 고점 추격 안 했나'},
-  {id:'r4',t:'손절선 정하고 샀나'},
-  {id:'r5',t:'시드 3등분, 한 종목 몰빵 안 했나'},
-  {id:'r6',t:'오늘 손실 -10% 넘으면 그날 끝'},
+  {id:'r4',t:'살 가격·익절·손절 3숫자 적고 샀나 (손절은 매수 직후 주문)'},
+  {id:'r5',t:'한 종목 몰빵 안 했나 (시드 1/10 이하 · 룰북은 1회 5만 원)'},
+  {id:'r6',t:'하루 2번·손실 한도(20만 원) 안 넘겼나'},
   {id:'r7',t:'손실 복구하려고 다시 들어가지 않았나'},
-  {id:'r8',t:'6시 전에 정리했나'}
+  {id:'r8',t:'장 마감 전(한국 17~18시)에 정리했나'}
 ];
 const RULE_LS='surge.rules.v1';
 function rulesDayKey(){ const k=kstOf(Date.now()); return ''+k.y+pad(k.mo)+pad(k.d); }
@@ -2738,24 +3469,30 @@ function renderFollow(){
 
 /* ── 💡 실전 팁 (한 줄에 {제목, 본문, 이유} 로 추가/수정) ── */
 const BOOK_TIPS=[
-  {t:'시초 추격 금지 — 뜨 뒤 눌림 확인',body:'장 시작 직후 세게 치솟는 구간은 따라 사지 않는다. 첫 급등이 식은 뒤 시가·VWAP·5분선 부근까지 눌렸다가 다시 올라서는 걸 확인하고 본다. 예: 프리장 +20%로 시작한 종목이 시초 +45% 찍고 +25%까지 밀린 뒤 재돌파하는 식.',why:'시초에 쫓아 사면 그날 최고가에 물린다.'},
-  {t:'한 종목 몰빵 금지, 시드 나누기',body:'시드 전부를 한 종목에 넣지 않고 3~5종목으로 나눠 담는다. 예: 시드 300만원이면 한 종목당 60~100만원씩.',why:'한 번의 실수로 계좌 전체가 무너지지 않게 하려는 것이다.'},
-  {t:'물타기 금지',body:'가격이 떨어질 때 평단을 낮추려고 추가 매수하지 않는다. 손절선을 정했으면 그 선에서 정리한다.',why:'하락 흐름에 물을 더 넣으면 손실이 눈덩이처럼 커진다.'},
-  {t:'뉴스 없는 급등은 세력 놀이로 보고 짧게',body:'공시·뉴스 없이 거래량만으로 급등하면 재료가 없다고 보고 짧게 대응한다. 오래 들고 가지 않는다.',why:'재료가 없으면 큰 손이 파는 순간 가격이 빠르게 식는다.'},
-  {t:'거래량 없는 상승은 안 믿는다',body:'가격만 오르는데 RVOL(평소 대비 거래량)이 1~2배 이하면 신뢰도를 낮춘다. 거래대금도 함께 본다.',why:'사는 사람이 적으면 오른 가격을 지키지 못한다.'},
-  {t:'손절 5~7%는 기계적으로',body:'매수 전에 진입가 아래 5~7% 지점을 손절선으로 정하고, 닿으면 생각하지 않고 기계적으로 누른다. 예: $2.00 매수 → 손절 $1.86~$1.90.',why:'작은 손실을 키우는 게 계좌를 망치는 가장 흔한 이유다.'},
-  {t:'장 마감 전에 정리, 밤새 들고 가지 않는다',body:'단타는 본장 마감 전(한국 시간 동절기 새벽 6시 전)에 정리하는 걸 기본으로 한다.',why:'밤사이 악재·유상증자 공시로 갭 하락이 나온다.'},
-  {t:'고점 대비 30% 빠지면 끝난 판으로 본다',body:'오늘 고점에서 -30% 이상 빠진 종목은 추격하지 않는다. 반등이 와도 힘이 약하다.',why:'주도하는 큰 손이 빠지는 중이다.'}
+  {t:'시초 추격 금지 — 뜬 뒤 눌림 확인',body:'장 시작 직후 세게 치솟는 구간은 따라 사지 않는다. 첫 급등이 식은 뒤 시가·VWAP·5분선 부근까지 눌렸다가 다시 올라서는 걸 확인하고 본다. 예: 프리장 +20%로 시작한 종목이 시초 +45% 찍고 +25%까지 밀린 뒤 재돌파하는 식.',why:'시초에 쫓아 사면 그날 최고가에 물리기 쉽다. (통상 기준)'},
+  {t:'시드 나누기 — 한 종목 1/10 이하, 룰북은 1회 5만 원',body:'카톡방 매매법은 시드를 10등분(연습은 1/100)해서 한 종목에 1/10 이하만 넣는다. 소미 님 20만 원 룰북 기준으로는 1회 5만 원·동시 2종목·하루 2회다.',why:'한 번의 실수로 계좌 전체가 무너지지 않게 하려는 것. (카톡방 매매법 · 단타 룰북)'},
+  {t:'물타기 금지',body:'가격이 떨어질 때 평단을 낮추려고 추가 매수하지 않는다. 다음 큰 지지선 전에는 물을 더 넣지 않고, 손절선을 정했으면 그 선에서 정리한다.',why:'하락 흐름에 물을 더 넣으면 손실이 눈덩이처럼 커진다. (카톡방 매매법 · 룰북)'},
+  {t:'뉴스·공시 없는 급등은 수급성으로 보고 짧게',body:'공시·뉴스 없이 거래량만으로 급등하면 재료가 없다고 보고 짧게 대응한다. 상세의 사기 전 체크에서 병합·유상증자·상장 경고가 있으면 아예 건드리지 않는다.',why:'재료가 없으면 큰 손이 파는 순간 가격이 빠르게 식는다. (통상 기준)'},
+  {t:'거래량 없는 상승은 안 믿는다',body:'가격만 오르는데 RVOL(평소 대비 거래량)이 1~2배 이하면 신뢰도를 낮춘다. 거래대금도 함께 본다.',why:'사는 사람이 적으면 오른 가격을 지키지 못한다. (통상 기준)'},
+  {t:'손절 폭은 변동성에 맞춰 — 보통 -5~7%, 초소형주는 -10~15% + 수량 줄이기',body:'보통 종목은 진입가 아래 5~7%를 손절선으로 정하고 기계적으로 정리한다. 변동성이 큰 초소형 급등주는 -15~20%까지 넓히되 수량을 줄여 최대 손실을 1만 원 이내로 묶는다(룰북). 카톡방 방식은 60선(1·10분봉)을 음봉으로 이탈하면 절반 이상 정리하는 것이다.',why:'작은 손실을 키우는 게 계좌를 망치는 가장 흔한 이유. (카톡방 매매법 · 실전 기록 · 단타 룰북)'},
+  {t:'장 마감 전에 정리, 밤새 들고 가지 않는다',body:'단타는 본장 마감 전(한국 시간 동절기 새벽 6시 전, 서머타임엔 5시 전)에 정리하는 걸 기본으로 한다. 12-31에도 룰북의 6시 전 정리를 그대로 쓴다.',why:'밤사이 악재·유상증자 공시로 갭 하락이 나온다. (단타 룰북 · 통상 기준)'},
+  {t:'고점 대비 30% 빠지면 끝난 판으로 본다',body:'오늘 고점에서 -30% 이상 빠진 종목은 추격하지 않는다. 반등이 와도 힘이 약하다. 다만 실제 매매에선 +15% 익절 뒤 더 오른 경우(DFLI 12-31)처럼 너무 일찍 파는 것도 아쉬움을 남긴다 — 규칙대로 절반만 익절해 보자.',why:'주도하는 큰 손이 빠지는 중이다. (통상 기준 · 실전 기록)'}
 ];
 const BOOK_SECS=[
-  {ico:'🃏',t:'① 카드 읽는 법',html:'<p><b>파란 5분선</b>은 최근 5분 평균 가격이다. 가격이 이 선 위에 있으면 짧은 흐름은 위쪽, 아래면 아래쪽이다.</p><p><b>거래대금</b>은 가격 × 거래량이다. <span class="ex">예: $50M ≈ 약 660억원</span>처럼 클수록 돈이 많이 오갔다.</p><p><b>고점 대비 낙폭</b>은 오늘 고가에서 지금 가격이 얼마나 내려왔는지다. <span class="ex">고가 $2.00 → 지금 $1.40이면 -30%</span>, 이미 힘이 빠진 자리다.</p><p><b>손절선 5~7%</b>는 매수 전에 정하는 선이다. <span class="ex">$2.00에 샀다면 손절 $1.86~$1.90</span>.</p>'},
-  {ico:'🏷️',t:'② 신호 배지 6가지 뜻',html:'<ul><li><b>거래량 2배(RVOL 2)</b> — 오늘 거래량이 10일 평균의 2배.</li><li><b>수급 1.5배</b> — 최근 5분 거래량이 직전 5분의 1.5배.</li><li><b>상승 흐름</b> — 5분선이 20분선 위에 있다.</li><li><b>고점 돌파</b> — 현재가가 오늘 고가의 99.5% 이상.</li><li><b>매수 우세 55%</b> — 오르며 끝난 1분봉 거래량이 55% 이상.</li><li><b>매집 65</b> — 거래량↑ · 변동폭 작음 · 시가/VWAP 위 · 고가 부근을 합산한 점수 65 이상.</li></ul>'},
-  {ico:'📚',t:'③ 용어 사전',html:'<ul><li><b>RVOL</b> — 당일 거래량 ÷ 평균(10일) 거래량. <span class="ex">RVOL 5배 = 평소보다 5배 많이 거래</span>.</li><li><b>VWAP·세력 추정 평단</b> — 당일 거래량 가중 평균가. 정확한 세력 평단이 아닌 <b>짐작값</b>이다. <span class="ex">현재가가 추정 평단의 3배 이상이면 ⚠ 차익 여유 큼</span>.</li><li><b>체결강도</b> — 사려는 체결 ÷ 팔려는 체결 비율. 100%를 넘으면 매수세가 더 강하다.</li><li><b>상킥·하킥</b> — 위로 꺾어 올리는 순간적 급등(상킥), 아래로 꺾어 내리는 급락(하킥).</li><li><b>매집</b> — 거래량은 늘었는데 가격은 조용히 버티며 고가 부근에 머무는 모습.</li><li><b>공매도 잔고</b> — 공매도로 팔린 주식이 남아 있는 비율(월 2회 공개). 이 화면은 무료 데이터 제약으로 못 불러온다.</li><li><b>역분할(감자)·유상증자</b> — 역분할은 주식 수를 줄여 가격을 올리는 병합(보통 상장 유지용). 유상증자는 새 주식을 찍어 돈을 들이는 것이라 물량 부담.</li><li><b>유상증자 신주 발행가</b> — 새 주식을 발행하는 가격. 현재가보다 낮게 정해지는 경우가 많아 가격에 부담으로 작용한다.</li><li><b>다크풀</b> — 장외에서 기관끼리 거래한 물량. 무료로 볼 수 없어 이 화면에서 뺐다.</li><li><b>LULD(상·하한가 정지)</b> — 급등락 시 거래가 잠시 멈추는 제도. 재개 후 방향을 본다.</li><li><b>gap and fade</b> — 시초에 갭으로 뛰었다가 서서히 밀려 첫 갭을 메우는 흐름.</li></ul>'},
-  {ico:'🚀',t:'④ 급등주가 \'한 킥 더\' 갈 조짐 8가지',html:'<ul><li>거래대금이 직전 30분보다 2배 이상으로 늘어난다. <span class="ex">예: 5분 거래대금 $2M → $5M</span></li><li>5분선 위를 유지하면서 오늘 고점을 다시 넘어선다.</li><li>RVOL이 5배 이상으로 유지된다.</li><li>호재 뉴스·공시가 당일(24시간 이내)이고 기사가 추가된다.</li><li>프리장 고점을 본장에서도 지킨다.</li><li>LULD 상한가 근처에서 멈춘 뒤 다시 거래가 붙는다.</li><li>거래량이 줄며 눌렸다가 다시 거래량과 함께 고점을 돌파한다.</li><li>같은 테마(바이오·AI·수소 등) 종목들이 같이 오른다.</li></ul>'},
-  {ico:'🌅',t:'⑤ 프리장 → 본장 이어지는지 체크 4가지',html:'<ul><li>프리장 거래대금이 줄지 않고 본장에서도 늘어난다.</li><li>프리장 고점 위에서 본장이 시작된다(gap 유지).</li><li>시초 5분 거래량이 프리장 5분 평균보다 많다.</li><li>RVOL이 3배 이상 유지된다.</li></ul><p>하나라도 무너지면 추격하지 않고 관망한다.</p>'},
-  {ico:'🌙',t:'⑥ 애프터장 → 다음 프리장 체크 3가지',html:'<ul><li><b>거래량 비교</b> — 애프터 거래량이 정규장 거래량의 10% 이상이면 활발한 편이다.</li><li><b>뉴스 지속성</b> — 애프터에 나온 호재가 다음 날 아침에도 후속 기사·공시로 이어지는지 본다.</li><li><b>애프터 고점 유지</b> — 다음 프리장이 애프터 고점 위에서 시작하는지 본다.</li></ul><p>애프터장은 거래가 얇아 가짜 급등이 많다.</p>'},
-  {ico:'🎯',t:'⑦ 손절·익절 룰',html:'<ul><li>손절은 진입가 아래 <b>5~7%</b>에서 기계적으로 누른다.</li><li>1차 익절은 <b>+100%</b> 도달 시 절반, 2차는 <b>+200%</b>.</li><li>오늘 고점 대비 <b>-30%</b> 빠지면 끝난 판으로 보고 정리한다.</li><li>장 마감 전(한국 시간 동절기 새벽 6시 전) 청산한다.</li></ul>'},
-  {ico:'⚠️',t:'⑧ 꼭 지킬 주의',html:'<ul><li>차트만 보고 사지 말고 뉴스·공시·거래량을 함께 확인한다.</li><li>뉴스가 없는 급등은 재료 없이 수급만 움직이는 것이다.</li><li>유상증자·역분할·상장 경고 같은 악재 공시가 있으면 사지 않는다.</li><li>다크풀 거래와 공매도 잔고는 무료로 볼 수 있는 공개 데이터가 없어 이 화면에서 뺐다.</li><li>이 페이지의 점수·AI 해석·참고가는 모두 참고용이고 <b>투자 권유가 아니다</b>.</li></ul>'}
+  {ico:'🃏',t:'① 카드 읽는 법',html:'<p><b>5분선(짙은 회색)</b>은 최근 5분 평균 가격이다. 가격이 이 선 위에 있으면 짧은 흐름은 위쪽, 아래면 아래쪽이다.</p><p><b>거래대금</b>은 가격 × 거래량이다. <span class="ex">예: $50M ≈ 약 660억원(환율 1,320원 기준)</span>처럼 클수록 돈이 많이 오갔다.</p><p><b>고점 대비 낙폭</b>은 오늘 고가에서 지금 가격이 얼마나 내려왔는지다. <span class="ex">고가 $2.00 → 지금 $1.40이면 -30%</span>, 이미 힘이 빠진 자리다.</p><p><b>손절선 5~7%</b>는 보통 종목에서 매수 전에 정하는 선이다. <span class="ex">$2.00에 샀다면 손절 $1.86~$1.90</span>. 초소형 급등주는 변동성이 커서 -10~15%로 넓히고 수량을 줄인다(룰북). <span class="ex">근거: 통상 기준 · 단타 룰북</span></p>'},
+  {ico:'🏷️',t:'② 배지 읽는 법 (신호·상태·위험·킥)',html:'<p><b>신호 배지</b></p><ul><li><b>거래량 2배(RVOL 2)</b> — 오늘 거래량이 10일 평균의 2배.</li><li><b>수급 1.5배</b> — 최근 5분 거래량이 직전 5분의 1.5배.</li><li><b>상승 흐름</b> — 5분선이 20분선 위에 있다.</li><li><b>고점 돌파</b> — 현재가가 오늘 고가의 99.5% 이상.</li><li><b>매수 우세 55%</b> — 오르며 끝난 1분봉 거래량이 55% 이상.</li><li><b>매집 65</b> — 거래량↑ · 변동폭 작음 · 시가/VWAP 위 · 고가 부근을 합산한 점수 65 이상.</li></ul><p><b>상태 배지(단타맵 참고 · 우리 데이터 규칙)</b> — 규칙은 ⑨ 참고</p><ul><li><b>🔥 급등</b> — +20% 이상, 또는 +8% 이상이면서 RVOL 2배↑나 고점의 90% 위.</li><li><b>↘ 꺾임(추정)</b> — +3% 이상 올랐지만 고점 대비 -12% 이상 밀렸고, 5분 흐름이 약세거나 VWAP 아래.</li><li><b>↗ 반등(추정)</b> — 오늘 저점에서 +5% 이상 올라오고 있고 5분선 위/5분 흐름 상승.</li><li><b>🪣 설거지 의심(추정)</b> — 장중 +30% 이상 갔다가 고점 대비 -25% 이상 밀렸는데 거래량은 3배↑ (물량 털이 의심).</li><li><b>📊 거래량 급증</b> — RVOL 5배 이상.</li><li><b>📉 급락</b> — -10% 이하.</li></ul><p><b>위험 태그</b> — 병합 상습·설거지 N회·차입난(희석 위험)·ELOC·ATM·상장 경고 등. 근거와 산출식은 ⑩ 참고.</p><p><b>⚡ 킥 04:12</b> — 최근 5분봉에서 저점 대비 +3% 이상 반등 + 직전 3개 5분봉 평균 거래량의 2배 이상이 동시에 잡힌 순간(한국시간).</p>'},
+  {ico:'📚',t:'③ 용어 사전',html:'<ul><li><b>RVOL</b> — 당일 거래량 ÷ 평균(10일) 거래량. <span class="ex">RVOL 5배 = 평소보다 5배 많이 거래</span>. 프리·애프터장에서는 그날 거래량을 10일 평균 하루 거래량과 비교한 값이라 실제보다 작게 나올 수 있다.</li><li><b>VWAP·세력 추정 평단</b> — 당일 거래량 가중 평균가. 정확한 세력 평단이 아닌 <b>짐작값</b>이다. <span class="ex">현재가가 추정 평단의 3배 이상이면 ⚠ 차익 여유 큼</span>.</li><li><b>체결강도</b> — 매수 체결량 ÷ 매도 체결량 × 100. 100%를 넘으면 매수세가 더 강하다.</li><li><b>상킥·하킥</b> — 위로 꺾어 올리는 순간적 급등(상킥), 아래로 꺾어 내리는 순간적 급락(하킥). 이 페이지의 <b>킥</b>은 급락 뒤 거래량을 동반한 순간 급반등을 5분봉 규칙으로 잡은 것이다(⑫).</li><li><b>매집</b> — 거래량은 늘었는데 가격은 조용히 버티며 고가 부근에 머무는 모습(추정).</li><li><b>공매도 잔고</b> — 공매도로 팔린 주식이 남아 있는 비율. 미국은 월 2회 공시라 최대 2주 늦다. 이 페이지는 Yahoo Finance 공개 데이터 스냅샷(shortPercentOfFloat·shortRatio)으로 <b>공매도 스퀴즈 점수</b>를 계산한다(⑬). 값이 없으면 데이터 없음으로 표시한다.</li><li><b>역분할(감자)·유상증자</b> — 역분할은 주식 수를 줄여 가격을 올리는 병합(보통 상장 유지용). 유상증자는 새 주식을 찍어 돈을 들이는 것이라 물량 부담.</li><li><b>유상증자 신주 발행가</b> — 새 주식을 발행하는 가격. 현재가보다 낮게 정해지는 경우가 많아 가격에 부담으로 작용한다.</li><li><b>다크풀</b> — 장외에서 기관끼리 거래한 물량. 무료로 볼 수 있는 공개 데이터가 없어 이 화면에서 뺐다.</li><li><b>LULD(상·하한가 정지)</b> — Limit Up-Limit Down. 가격이 5분 동안 정해진 밴드를 벗어나면 5분간 거래가 멈추고(LULD pause), 계속 밴드 밖이면 5분씩 연장된다. 밴드폭은 대체로 $3 초과 5%, $0.75~$3 20%, $0.75 미만은 $0.15와 75% 중 작은 쪽(보통주 Tier 1 기준 · 거래소 규정). 프리·애프터장에는 적용되지 않는다.</li><li><b>gap and fade</b> — 시초에 갭으로 뛰었다가 서서히 밀려 첫 갭을 메우는 흐름.</li><li><b>ELOC</b> — Equity Line of Credit. 필요할 때마다 회사가 시장에 신주를 팔 수 있는 약정으로, 물량 부담(희석)이 크다.</li><li><b>ATM</b> — At-The-Market. 시장 가격으로 수시로 신주를 파는 방식.</li></ul>'},
+  {ico:'🚀',t:'④ 급등주가 한 킥 더 갈 조짐 8가지',html:'<ul><li>거래대금이 직전 30분보다 2배 이상으로 늘어난다. <span class="ex">예: 5분 거래대금 $2M → $5M</span></li><li>5분선 위를 유지하면서 오늘 고점을 다시 넘어선다.</li><li>RVOL이 5배 이상으로 유지된다.</li><li>호재 뉴스·공시가 당일(24시간 이내)이고 기사가 추가된다.</li><li>프리장 고점을 본장에서도 지킨다.</li><li>LULD 상한 부근에서 5분 정지된 뒤 다시 거래가 붙으며 위로 재개된다.</li><li>거래량이 줄며 눌렸다가 다시 거래량과 함께 고점을 돌파한다.</li><li>같은 테마(바이오·AI·수소 등) 종목들이 같이 오른다.</li></ul><p><span class="ex">성격: 카톡방 매매법에서 뽑은 조짐 + 통상 기준(참고용)</span></p>'},
+  {ico:'🌅',t:'⑤ 프리장 → 본장 이어지는지 체크 4가지',html:'<ul><li>프리장 거래대금이 줄지 않고 본장에서도 늘어난다.</li><li>프리장 고점 위에서 본장이 시작된다(gap 유지).</li><li>시초 5분 거래량이 프리장 5분 평균보다 많다.</li><li>RVOL이 3배 이상 유지된다.</li></ul><p>하나라도 무너지면 추격하지 않고 관망한다. <span class="ex">(통상 기준)</span></p>'},
+  {ico:'🌙',t:'⑥ 애프터장 → 다음 프리장 체크 3가지',html:'<ul><li><b>거래량 비교</b> — 애프터 거래량이 정규장 거래량의 10% 이상이면 활발한 편이다.</li><li><b>뉴스 지속성</b> — 애프터에 나온 호재가 다음 날 아침에도 후속 기사·공시로 이어지는지 본다.</li><li><b>애프터 고점 유지</b> — 다음 프리장이 애프터 고점 위에서 시작하는지 본다.</li></ul><p>애프터장은 거래가 얇아 가짜 급등이 많다. <span class="ex">(통상 기준)</span></p>'},
+  {ico:'🎯',t:'⑦ 손절·익절 룰 (현실적인 숫자로)',html:'<ul><li><b>손절 — 진입가 -5~7%</b>(보통 종목). 변동성이 큰 초소형 급등주는 <b>-10~15%까지 넓히되 수량을 줄여 최대 손실 1만 원 이내</b>로 묶는다. <span class="ex">근거: 통상 기준 · 단타 룰북</span></li><li><b>카톡방 방식</b> — 1·10분봉에 5·20·60 이평선을 두고 <b>20선에서 사서 10~20틱에 팔기(스캘핑)</b>, <b>60선을 음봉으로 이탈하면 절반 이상 정리</b>, 물타기 금지. <span class="ex">근거: 카톡방 매매법</span></li><li><b>1차 익절 — +15~20%에서 절반</b>. 소미 님은 12-31 DFLI를 약 +15%에 전량 매도한 뒤 6,353원으로 반등해 아쉬워했다 → 전부 팔지 말고 절반만. <span class="ex">근거: 실전 기록</span></li><li><b>남은 절반 — +30~50% 목표</b>로 두되, <b>고점 대비 -30% 이탈하면 정리</b>(추격 금지). <span class="ex">근거: 통상 기준 · 룰북</span></li><li><b>작은 목표</b> — 3만 원 시드로 2,000원(약 7%) 익절, 1,000원 손절처럼 원 단위로 정해도 된다. <span class="ex">근거: 실전 기록(12-31 22:27)</span></li><li><b>장 마감 전 정리</b> — 한국 시간 동절기 새벽 6시 전(서머타임 5시 전). <span class="ex">근거: 단타 룰북 · 통상 기준</span></li></ul><p>※ 참고용이며 투자 권유가 아니에요. 정한 숫자는 매수 전에 적고, 손절은 매수 직후 주문으로 걸어 두세요.</p>'},
+  {ico:'⚠️',t:'⑧ 꼭 지킬 주의',html:'<ul><li>차트만 보고 사지 말고 뉴스·공시·거래량을 함께 확인한다.</li><li>뉴스가 없는 급등은 재료 없이 수급만 움직이는 것이다.</li><li>유상증자·역분할·상장 경고 같은 악재 공시가 있으면 사지 않는다. 상세의 <b>사기 전 체크</b>를 먼저 본다.</li><li>공매도 잔고는 Yahoo 공개 데이터 스냅샷(월 2회 공시, 최대 2주 지연) 기준이고, 값이 없으면 데이터 없음으로 둔다. 다크풀 거래는 무료 공개 데이터가 없어 이 화면에서 뺐다.</li><li>이 페이지의 점수·자동 해석·자동 요약·참고가는 모두 참고용이고 <b>투자 권유가 아니다</b>.</li><li>무료 데이터라 후보 목록(트레이딩뷰)은 약 15분 늦을 수 있고, 거래정지 표시는 CNBC 시세의 is_halted 값, 재개 시각은 LULD 5분 규칙으로 계산한 추정이다.</li></ul>'},
+  {ico:'🧭',t:'⑨ 상태 분류 규칙 (급등·꺾임·반등·설거지·거래량·급락)',html:'<p>단타맵처럼 상태별로 묶어 보여 주지만, 판정은 이 페이지 데이터(등락률·고점 대비 위치·VWAP·5분선/20분선·RVOL)로 계산한 <b>자체 규칙(추정)</b>이다.</p><ul><li><b>📉 급락</b> — 등락률 -10% 이하.</li><li><b>🪣 설거지 의심(추정)</b> — 고점 대비 -25% 이상 밀림(pos ≤ 0.75) + RVOL 3배 이상 + (장중 고가가 전일 종가보다 +30% 이상이었거나 등락률 +40% 이상).</li><li><b>🔥 급등</b> — 등락률 +20% 이상, 또는 +8% 이상이면서 RVOL 2배 이상이나 고점의 90% 이상.</li><li><b>↘ 꺾임(추정)</b> — 등락률 +3% 이상인데 고점 대비 -12% 이상(pos ≤ 0.88, 0.4 초과) 밀렸고, 최근 5분 하락(chg5&lt;0)이거나 5분선·20분선 약세이거나 VWAP 아래.</li><li><b>↗ 반등(추정)</b> — 오늘 저점에서 +5% 이상 올라왔고, 5분 흐름이 상승 쪽(추세 up · 5분 + · 5분선 위)이거나 1분봉이 없어 방향을 모를 때.</li><li><b>📊 거래량 급증</b> — RVOL(시간 보정) 5배 이상.</li></ul><p>목록에는 여러 상태가 함께 붙을 수 있고, 우선순위는 급락 · 설거지 · 급등 · 꺾임 · 반등 · 거래량 순이다. <b>추정</b> 표시가 붙은 것은 지표로 짐작한 것이라 확정이 아니다.</p>'},
+  {ico:'🏷️',t:'⑩ 위험 태그 · 사기 전 체크 규칙',html:'<ul><li><b>병합 상습 N회</b> — 최근 3년 역분할(주식 병합, 예 1:20)이 2회 이상. 1회면 최근 12개월 안일 때만 병합 1회로 표시. 출처: Yahoo Finance 분할 이력.</li><li><b>설거지 N회</b> — 최근 30거래일 중 장중 고가가 전일 종가보다 +20% 이상 올랐다가, 종가가 그 고가 대비 -30% 이하로 끝난 날의 횟수(최대 60거래일까지 저장). 출처: Yahoo 일봉.</li><li><b>차입난(희석 위험)</b> — 총부채가 현금의 2배 초과 + 최근 12개월 영업현금흐름이 적자 + 현금이 그 적자의 절반 미만. 출처: Yahoo financialData.</li><li><b>ELOC / ATM / 사모·증자 / 상장 경고 / 계속기업 의문</b> — 최근 150일 SEC 공시 원문(앞부분)에서 해당 문구를 찾았을 때. 출처: SEC EDGAR.</li><li><b>희석 공시 424B·S-1·S-3·8-K 3.02</b> — 최근 120일 안에 그런 공시가 있을 때.</li><li><b>거래정지 중 / 오늘 거래정지 N회</b> — CNBC 시세 is_halted가 Y일 때와 오늘 재개된 횟수. 과거 전체 이력은 무료 데이터로 못 구해 데이터 없음.</li><li><b>LULD 급변동</b> — 오늘 1분봉에서 5분 변동이 LULD 밴드(% )를 넘은 구간이 있을 때(추정).</li></ul><p>상세의 <b>사기 전 체크</b>는 위 신호 + 공매도·거래정지를 한 블록에 모은 것이다. 근거가 없는 항목은 억지로 만들지 않고 데이터 없음으로 표시한다.</p>'},
+  {ico:'🌡️',t:'⑪ 시장 온도 · 단타 탐욕 지수 계산식',html:'<p><b>시장 온도</b> — 미국 3대 거래소(나스닥·뉴욕·아멕스) 보통주·ADR의 상승/하락 종목 수, +100% 이상 오른 종목 수, 거래량이 10일 평균의 3배 이상(RVOL≥3, 거래량 10만 주↑)인 종목 수를 트레이딩뷰 스캐너의 전체 개수(totalCount)로 2분마다 셉니다.</p><p><b>단타 탐욕 지수(0~100)</b> = ① 상승 비율(상승÷(상승+하락), 75%를 만점으로 환산) × 30점 + ② +100% 종목 수(0개 0 / 1~2개 5 / 3~5개 9 / 6~10개 14 / 11~20개 20 / 21개↑ 25) + ③ +30% 종목 수(0 / 20 / 50 / 100 / 200개 구간별 0~20점) + ④ 거래량 3배↑ 종목 수(0 / 50 / 100 / 200 / 400 / 800개 구간별 0~25점).</p><p>구간 이름: 0~19 얼음 · 20~39 차분 · 40~59 평온 · 60~74 데워짐 · 75~87 과열 · 88~100 끓음. 등락 수는 정규장 등락 기준이라 프리·애프터장에서는 직전 정규장 값이에요. 참고 지표이며 투자 권유가 아님.</p>'},
+  {ico:'⏸️',t:'⑫ LULD 거래정지 · 재개 · 킥 규칙',html:'<p><b>거래정지 감지</b> — CNBC 시세의 is_halted 값이 Y인 종목을 실시간으로 표시합니다. 정지 시작 시각은 마지막 체결 시각(CNBC last_time)으로 짐작합니다(추정).</p><p><b>카운트다운</b> — LULD 정지는 보통 5분 뒤 재개하고 계속 밴드를 벗어나면 5분씩 연장되므로, 정지 시각 + 5분의 배수로 다음 재개 예상 시각을 계산해 00:00:00 형식으로 1초마다 줄어드는 카운트다운을 보여 줍니다. <b>재개 시각은 추정</b>이고, 실제 정지는 뉴스 대기(T1) 등 다른 사유일 수도 있습니다.</p><p><b>재개 결과</b> — is_halted가 N으로 바뀌면 재개가(마지막 체결가)와 정지 전 가격을 비교해 상방/하방과 등락폭을 붙이고, 이후 가격과 재개 첫 1분봉(시가→종가·거래량)을 따라 붙입니다.</p><p><b>킥(5분봉)</b> — 1분봉을 5분 단위로 묶어, 어떤 5분봉의 종가가 그 봉과 직전 2개 5분봉의 최저가보다 +3% 이상 높고, 그 봉의 거래량이 직전 3개 5분봉 평균 거래량의 2배 이상이면 킥으로 봅니다. 카드에는 걸린 시각(한국시간)을 <b>⚡ 킥 04:12</b>로 표시하고, 상세에는 시각·반등폭·거래량 배수·저점 가격을 보여 줍니다.</p><p><b>재개 직후 킥</b> — 거래정지가 풀린 뒤 첫 1분봉이 정지 전 가격 대비 ±3% 이상 움직이고 거래량이 정지 전 1분봉 평균의 5배(5분 환산 2배) 이상이면 <b>재개 킥</b>으로 상방/하방과 등락폭을 표시합니다.</p><p><b>LULD 밴드 · 상하한 임박(추정)</b> — 밴드폭은 $3 초과 5%, $0.75~$3 20%, $0.75 미만은 $0.15와 75% 중 작은 쪽(보통주 Tier 1 기준). 실제 기준가는 직전 5분 평균가지만 이 화면은 오늘 시가(없으면 전일 종가)를 기준가로 근사합니다. 현재가가 밴드 상단/하단 3% 이내면 <b>상한·하한 임박(추정)</b>으로 모아 보여 줍니다. 프리·애프터장에는 적용되지 않아요. 거래소 공지·토스증권 호가로 꼭 확인하세요.</p>'},
+  {ico:'🩳',t:'⑬ 공매도 스퀴즈 점수 계산식',html:'<p><b>공매도 스퀴즈 점수(0~100)</b> = ① 공매도 비율(유동주식 대비, shortPercentOfFloat) — 20%↑ 40점 / 15%↑ 33 / 10%↑ 26 / 7%↑ 19 / 5%↑ 14 / 3%↑ 9 / 1%↑ 4 / 그 밖 1 + ② days-to-cover(shortRatio) — 5일↑ 25점 / 3일↑ 20 / 2일↑ 14 / 1일↑ 8 / 0.5일↑ 4 / 그 밖 1 + ③ 당일 상승률 — +50%↑ 15점 / +25%↑ 13 / +10%↑ 10 / +5%↑ 6 / +2%↑ 3 / 양봉 1 + ④ 거래량 회전율(당일 거래량 ÷ 유동주식) — 200%↑ 20점 / 100%↑ 17 / 50%↑ 13 / 25%↑ 9 / 10%↑ 5 / 5%↑ 2.</p><p>출처: Yahoo Finance quoteSummary(defaultKeyStatistics)의 sharesShort·shortPercentOfFloat·shortRatio·floatShares와 트레이딩뷰의 유동주식 수·거래량. 공매도 잔고는 월 2회 공시라 기준일(잔고 기준일 표시)보다 최대 2주 늦을 수 있고, 값이 없으면 데이터 없음으로 표시합니다. 70점 이상은 높음(스퀴즈 위험), 45~69 중간, 그 아래 낮음.</p>'},
+  {ico:'📑',t:'⑭ SEC 공시 자동 요약 · 점수 규칙',html:'<p>최근 150일 안의 SEC 공시(8-K, 10-Q, 10-K, 6-K, S-1, S-3, 424B, DEF/PRE 14A, 25-NSE 등)를 data.sec.gov에서 받아, 원문 문서 앞부분에서 키워드를 찾아 <b>규칙 기반 자동 요약</b>과 <b>호재 +2 ~ 악재 -2 점수</b>를 만듭니다. 외부 AI(유료 LLM)는 쓰지 않았어요.</p><ul><li><b>악재 쪽</b> — 424B(증권 발행 예비설명서) -2, S-1/F-1 -1.5, S-3 -1, 8-K 3.02(주식 발행·유상증자) -2, 3.01(상장 통지) -2, 25-NSE -2, 2.05/2.06 -1.5, 1.02/2.03 -1, 5.03 -0.5, NT 10-Q/K -1. 원문에 ELOC·ATM·사모·전환증권·역분할·상장 기준 미달·계속기업 의문 문구가 있으면 -2~-1로 보정.</li><li><b>호재 쪽</b> — 8-K 1.01(중요 계약) +1, 7.01/8.01 +0.5, 2.02(실적) +0.5, SC 13D +0.5.</li><li><b>중립</b> — 10-Q·10-K·6-K·주총 안내서·S-8 등 0.</li></ul><p>요약은 공시 유형과 해당 항목의 뜻을 풀어 쓴 문장 + 원문에서 찾은 핵심 문장(영어) 발췌입니다. 링크를 누르면 SEC 원문이 열려요. 원문 전체를 읽고 요약한 것이 아니라서 중요한 내용을 놓칠 수 있으니 꼭 원문을 확인하세요.</p>'}
 ];
 function dayNumKst(ms){ const k=kstOf(ms); return Math.floor(Date.UTC(k.y,k.mo-1,k.d)/86400000); }
 function renderBook(){
@@ -2798,7 +3535,9 @@ async function refresh(full){
     if(full || Date.now()-st.scanAt>120000){ await tvScan(); st.scanAt=Date.now(); st.pool=pickPool(); }
     const capSyms=Object.keys(todayCaps());
     const rankSyms=(st.rankG||[]).concat(st.rankL||[]).concat(st.rankV||[]).concat(st.rankQ||[]);
-    await fetchQuotes(st.pool.concat(capSyms).concat(rankSyms));
+    const haltSyms=Object.keys(st.halts||{}).filter(s=>st.halts[s]&&!st.halts[s].resumed);
+    await fetchQuotes(st.pool.concat(capSyms).concat(rankSyms).concat(haltSyms));
+    updateHalts();
     let list=buildCandidates();
     const needBars=(full||Date.now()-st.barsAt>60000);
     const topForBars=list.slice(0,14).filter(c=>!st.bars.has(c.sym)||needBars);
@@ -2812,8 +3551,10 @@ async function refresh(full){
     }
     for(const c of st.cands){ const b=st.bars.get(c.sym); if(b&&Date.now()-b.ts<180000){ c.intra=b.intra; c.intraCloses=b.closes; } recalc(c); }
     st.cands.sort((a,b)=>b.score-a.score||b.pct-a.pct);
+    collectKicks(); saveKickLog();
     checkCaptures();
     st.updated=Date.now();
+    fetchMood(false);
     renderAll();
   }catch(err){
     if(!st.cands.length){ const el=$('#candList'); if(el) el.innerHTML='<div class="empty">무료 데이터를 못 불러왔어요.<br>잠시 뒤 ↻ 버튼을 눌러 다시 시도해 주세요.</div>'; }
@@ -2832,7 +3573,7 @@ async function loadBarsFor(cs){
   st.cands.sort((a,b)=>b.score-a.score||b.pct-a.pct);
 }
 function setBusy(b){ st.busy=b; const btn=$('#refBtn'); if(btn) btn.classList.toggle('spin',!!b); }
-function renderAll(){ renderHeader(); if(st.tab==='home') renderHome(); else if(st.tab==='cand') renderCands(); else if(st.tab==='acc') renderAcc(); else if(st.tab==='rank') renderRank(); else if(st.tab==='cap') renderCap(); else if(st.tab==='news') renderNewsTab(); else if(st.tab==='after') renderAfter(); }
+function renderAll(){ renderHeader(); if(st.tab==='home') renderHome(); else if(st.tab==='cand') renderCands(); else if(st.tab==='acc') renderAcc(); else if(st.tab==='rank') renderRank(); else if(st.tab==='cap') renderCap(); else if(st.tab==='news') renderNewsTab(); else if(st.tab==='after') renderAfter(); renderAlertBar(); tickCd(); }
 async function refreshCoins(){
   if(st.coinBusy) return; st.coinBusy=true;
   try{ const d=await getJson(API.cg); if(Array.isArray(d)&&d.length){ st.coins=d; st.coinsAt=Date.now(); renderCoins(); } }
@@ -2850,6 +3591,10 @@ $('#soundBtn').addEventListener('click',()=>{
 $('#sortChips').addEventListener('click',e=>{ const b=e.target.closest('[data-sort]'); if(!b) return; st.sort=b.dataset.sort; $$('#sortChips .chip').forEach(x=>x.classList.toggle('on',x===b)); st.shown=10; renderCands(); });
 $('#filtChips').addEventListener('click',e=>{ const b=e.target.closest('[data-f]'); if(!b) return; st.filt=b.dataset.f; $$('#filtChips .chip').forEach(x=>x.classList.toggle('on',x===b)); st.shown=10; renderCands(); });
 $('#rankChips').addEventListener('click',e=>{ const b=e.target.closest('[data-rk]'); if(!b) return; st.rankKind=b.dataset.rk; $$('#rankChips .chip').forEach(x=>x.classList.toggle('on',x===b)); renderRank(); });
+$('#stateChips').addEventListener('click',e=>{ const b=e.target.closest('[data-sf]'); if(!b) return; st.stateFilt=b.dataset.sf; $$('#stateChips .chip').forEach(x=>x.classList.toggle('on',x===b)); st.shown=10; renderCands(); });
+$('#homeLive').addEventListener('click',e=>{ const c=e.target.closest('[data-sym]'); if(c) openSheet(c.dataset.sym); });
+$('#homeNow').addEventListener('click',e=>{ const b=e.target.closest('[data-gorank]'); if(b){ st.rankKind=b.dataset.gorank; $$('#rankChips .chip').forEach(x=>x.classList.toggle('on',x.dataset.rk===st.rankKind)); switchTab('rank'); return; } const c=e.target.closest('[data-sym]'); if(c) openSheet(c.dataset.sym); });
+$('#alertBar').addEventListener('click',e=>{ const c=e.target.closest('[data-sym]'); if(c) openSheet(c.dataset.sym); });
 $('#moreBtn').addEventListener('click', async ()=>{ const before=st.shown; st.shown=Math.min(120, st.shown+20); renderCands();
   const need=filteredCands().slice(before, st.shown).filter(c=>!c.intra).slice(0,12);
   if(need.length){ await loadBarsFor(need); renderCands(); } });
@@ -2993,9 +3738,11 @@ function init(){
   try{ const c=localStorage.getItem(LS.crit); if(c) st.crit=+c||20; }catch(e){}
   try{ st.sound=localStorage.getItem(LS.sound)==='1'; }catch(e){}
   const sb=$('#soundBtn'); sb.textContent=st.sound?'🔔':'🔕'; sb.classList.toggle('on',st.sound);
-  loadCaps();
+  loadCaps(); loadHalts(); loadKickSeen();
   st.fullBars=new Map();
-  (async()=>{ await loadFx(); await refresh(true); if(st.tab==='home') loadMarketNews(true); if(st.tab==='coin') refreshCoins(); })();
+  loadMeta();
+  (async()=>{ await loadFx(); await refresh(true); if(st.tab==='home') loadMarketNews(true); if(st.tab==='coin') refreshCoins(); setTimeout(()=>{ loadFilings(); }, 1200); })();
+  setInterval(tickCd, 1000);
 }
 init();
 })();
