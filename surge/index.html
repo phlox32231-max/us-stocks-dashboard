@@ -343,7 +343,10 @@ const st={
 /* ───────── helpers ───────── */
 const pad=n=>String(n).padStart(2,'0');
 function num(v){ if(v==null) return null; if(typeof v==='number') return isFinite(v)?v:null;
-  const s=String(v).replace(/[$,%+\s]/g,''); if(!s||s==='--'||s==='N/A') return null; const n=parseFloat(s); return isFinite(n)?n:null; }
+  let s=String(v).trim(); if(!s||s==='--'||s==='N/A') return null; let mult=1;
+  const m=s.match(/^([-+]?[0-9,.]+)\s*([KMBT])$/i); if(m){ s=m[1]; const c=m[2].toUpperCase(); mult=c==='K'?1e3:c==='M'?1e6:c==='B'?1e9:1e12; }
+  s=s.replace(/[$,%+\s]/g,''); const n=parseFloat(s); return isFinite(n)?n*mult:null; }
+function elapsedFrac(sess,mins){ if(sess==='closed') return 1; const em=elapsedMin(sess,mins); return Math.pow(Math.min(1,Math.max(em,10)/390),0.75); }
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function usd(p){ if(p==null) return '-'; if(p>=1000) return '$'+p.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
   if(p>=1) return '$'+p.toFixed(2); if(p>=0.1) return '$'+p.toFixed(3); return '$'+p.toFixed(4); }
@@ -543,7 +546,7 @@ function buildCandidates(){
     const vol=live.vol!=null?live.vol:0;
     const avg=num(q.tendayavgvol)||num(tv.average_volume_10d_calc)||0;
     const rel=avg?vol/avg:0;
-    const relAdj=avg?vol/(avg*Math.min(1,Math.max(elapsed,10)/390)):0;
+    const relAdj=avg?vol/(avg*elapsedFrac(sess,st.minsNow)):0;
     let high=null,low=null,open=null;
     if(sess==='pre'){ high=num(tv.premarket_high)||num(q.high)||px; low=num(tv.premarket_low)||num(q.low)||px; open=num(tv.premarket_open)||num(q.open)||px; }
     else if(sess==='after'){ high=num(tv.postmarket_high)||num(q.high)||px; low=num(tv.postmarket_low)||num(q.low)||px; open=num(tv.postmarket_open)||num(q.open)||px; }
@@ -822,7 +825,7 @@ async function loadDetail(sym,c,rec){
     const live=liveOf(q,st.sess); const tv=st.tvRows.get(sym)||{};
     if(live&&live.px!=null){
       const px=live.px, pct=live.pct!=null?live.pct:0, vol=live.vol||0, avg=num(q.tendayavgvol)||0;
-      const rel=avg?vol/avg:0, relAdj=avg?vol/(avg*Math.min(1,Math.max(elapsedMin(st.sess,st.minsNow),10)/390)):0;
+      const rel=avg?vol/avg:0, relAdj=avg?vol/(avg*elapsedFrac(st.sess,st.minsNow)):0;
       const high=num(q.high)||px, low=num(q.low)||px, open=num(q.open)||px;
       c={sym:sym,name:q.shortName||q.name||tv.description||sym,tv:tv,px:px,pct:pct,vol:vol,rel:rel,relAdj:relAdj,high:high,low:low,open:open,
         pos:high>0?Math.min(1,px/high):0,reb:low>0?px/low-1:0,vsOpen:open>0?px/open-1:0,turnover:vol*px,avg:avg,country:tv.country||'',
