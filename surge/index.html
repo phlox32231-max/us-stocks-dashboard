@@ -328,7 +328,8 @@ const TV_COLS=['name','description','close','change','volume','open','high','low
   'postmarket_open','postmarket_high','postmarket_low','postmarket_close','postmarket_change','postmarket_volume',
   'average_volume_10d_calc','relative_volume_10d_calc','market_cap_basic','SMA20','SMA50',
   'price_52_week_high','price_52_week_low','RSI','country','sector','exchange','type'];
-const LS={caps:'surge.caps.v2',crit:'surge.crit.v2',sound:'surge.sound.v2',fx:'surge.fx.v2'};
+const LS={caps:'surge.caps.v3',crit:'surge.crit.v3',sound:'surge.sound.v3',fx:'surge.fx.v3'};
+const COUNTRY={'United States':['🇺🇸','미국'],'China':['🇨🇳','중국'],'Hong Kong':['🇭🇰','홍콩'],'Canada':['🇨🇦','캐나다'],'Singapore':['🇸🇬','싱가포르'],'Japan':['🇯🇵','일본'],'South Korea':['🇰🇷','한국'],'Australia':['🇦🇺','호주'],'United Kingdom':['🇬🇧','영국'],'Israel':['🇮🇱','이스라엘'],'India':['🇮🇳','인도'],'Indonesia':['🇮🇩','인도네시아'],'Malaysia':['🇲🇾','말레이시아'],'Taiwan':['🇹🇼','대만'],'Cayman Islands':['🇰🇾','케이맨제도'],'Brazil':['🇧🇷','브라질'],'Bermuda':['🇧🇲','버뮤다'],'Ireland':['🇮🇪','아일랜드'],'Netherlands':['🇳🇱','네덜란드'],'Switzerland':['🇨🇭','스위스'],'Germany':['🇩🇪','독일'],'France':['🇫🇷','프랑스'],'Mexico':['🇲🇽','멕시코'],'Chile':['🇨🇱','칠레'],'Greece':['🇬🇷','그리스'],'Turkey':['🇹🇷','튀르키예'],'Thailand':['🇹🇭','태국'],'Philippines':['🇵🇭','필리핀'],'Vietnam':['🇻🇳','베트남'],'New Zealand':['🇳🇿','뉴질랜드'],'Norway':['🇳🇴','노르웨이'],'Sweden':['🇸🇪','스웨덴'],'Finland':['🇫🇮','핀란드'],'Spain':['🇪🇸','스페인'],'Italy':['🇮🇹','이탈리아'],'Belgium':['🇧🇪','벨기에'],'Austria':['🇦🇹','오스트리아'],'Denmark':['🇩🇰','덴마크'],'Poland':['🇵🇱','폴란드'],'Argentina':['🇦🇷','아르헨티나'],'Uruguay':['🇺🇾','우루과이'],'Colombia':['🇨🇴','콜롬비아'],'Peru':['🇵🇪','페루'],'Luxembourg':['🇱🇺','룩셈부르크'],'Panama':['🇵🇦','파나마'],'Cyprus':['🇨🇾','키프로스'],'Malta':['🇲🇹','몰타'],'United Arab Emirates':['🇦🇪','아랍에미리트'],'Russia':['🇷🇺','러시아'],'Kazakhstan':['🇰🇿','카자흐스탄'],'Nigeria':['🇳🇬','나이지리아'],'South Africa':['🇿🇦','남아프리카공화국'],'Egypt':['🇪🇬','이집트'],'Morocco':['🇲🇦','모로코'],'Saudi Arabia':['🇸🇦','사우디아라비아'],'Qatar':['🇶🇦','카타르'],'Kuwait':['🇰🇼','쿠웨이트'],'Jordan':['🇯🇴','요르단'],'Lebanon':['🇱🇧','레바논'],'Pakistan':['🇵🇰','파키스탄'],'Bangladesh':['🇧🇩','방글라데시'],'Sri Lanka':['🇱🇰','스리랑카'],'Nepal':['🇳🇵','네팔'],'Myanmar':['🇲🇲','미얀마'],'Cambodia':['🇰🇭','캄보디아'],'Macau':['🇲🇴','마카오'],'Mongolia':['🇲🇳','몽골'],'Brunei':['🇧🇳','브루나이']};
 const COINS={bitcoin:['BTC','비트코인'],ethereum:['ETH','이더리움'],solana:['SOL','솔라나'],ripple:['XRP','리플'],dogecoin:['DOGE','도지코인']};
 
 const st={
@@ -556,7 +557,7 @@ function buildCandidates(){
     const reb=low>0?(px/low-1):0;
     const vsOpen=open>0?(px/open-1):0;
     const turnover=vol*px;
-    const c={sym:sym,name:q.shortName||q.name||tv.description||sym,desc:tv.description||'',tv:tv,px:px,pct:pct,vol:vol,rel:rel,relAdj:relAdj,
+    const c={sym:sym,name:cnbcName(q,sym)||tv.description||sym,desc:tv.description||'',tv:tv,px:px,pct:pct,vol:vol,rel:rel,relAdj:relAdj,
       high:high,low:low,open:open,pos:pos,reb:reb,vsOpen:vsOpen,turnover:turnover,
       avg:avg,country:tv.country||'',ex:tv.ex||'',sector:tv.sector||'',
       mcap:num(q.mktcapView)!=null?num(q.mktcapView):num(tv.market_cap_basic),
@@ -590,6 +591,7 @@ function candSignals(c){
   if(st.sess!=='pre' && prePct!=null && prePct>=10) s.push({t:'🌙 프리장 '+pctTxt(prePct),cls:'blue'});
   return s.slice(0,4);
 }
+function cnbcName(q,sym){ if(!q) return ''; if(q.onAirName) return q.onAirName; if(q.shortName&&q.shortName!==sym) return q.shortName; if(q.name&&q.name!==sym) return q.name; return ''; }
 function rateOfExt(c,which){
   const tv=c.tv||{}; const v=which==='pre'?num(tv.premarket_change):num(tv.postmarket_change); return v;
 }
@@ -724,7 +726,7 @@ function cardHtml(c,rank){
   const spark=sparkSvg(closes,up,64,30);
   const sigs=candSignals(c).map(s=>'<span class="sig '+s.cls+'">'+esc(s.t)+'</span>').join('');
   const vMult=Math.min(12,Math.max(0.05,c.relAdj)); const vpct=Math.min(100,Math.round(vMult/12*100));
-  const country=c.country? countryFlag(c.country)+' '+c.country : '';
+  const country=c.country? countryTxt(c.country) : '';
   return '<article class="card" data-sym="'+esc(c.sym)+'">'
     +'<div class="crow"><span class="rank">'+rank+'</span><div class="nm"><b>'+esc(c.sym)+'</b><span>'+esc(c.name)+'</span></div>'
     +'<div class="scorebox"><div class="sbar"><i style="width:'+c.score+'%"></i></div><em>'+c.score+'</em></div></div>'
@@ -735,7 +737,7 @@ function cardHtml(c,rank){
     +'<div class="meta">'+esc(country)+'<i>·</i>거래대금 '+moneyTxt(c.turnover)+' ('+wonBig(c.turnover)+')'+(c.intra?'':' · 수급 계산 중')+'</div>'
     +'</article>';
 }
-function countryFlag(cn){ const m={'United States':'🇺🇸','China':'🇨🇳','Hong Kong':'🇭🇰','Canada':'🇨🇦','Singapore':'🇸🇬','Japan':'🇯🇵','South Korea':'🇰🇷','Australia':'🇦🇺','United Kingdom':'🇬🇧','Israel':'🇮🇱','India':'🇮🇳','Indonesia':'🇮🇩','Malaysia':'🇲🇾','Taiwan':'🇹🇼','Cayman Islands':'🇰🇾','Brazil':'🇧🇷','Bermuda':'🇧🇲','Ireland':'🇮🇪','Netherlands':'🇳🇱','Switzerland':'🇨🇭','Germany':'🇩🇪','France':'🇫🇷','Mexico':'🇲🇽','Chile':'🇨🇱','Greece':'🇬🇷','Turkey':'🇹🇷','Thailand':'🇹🇭','Philippines':'🇵🇭','Vietnam':'🇻🇳','New Zealand':'🇳🇿','Norway':'🇳🇴','Sweden':'🇸🇪','Finland':'🇫🇮','Spain':'🇪🇸','Italy':'🇮🇹','Belgium':'🇧🇪','Austria':'🇦🇹','Denmark':'🇩🇰','Poland':'🇵🇱','Argentina':'🇦🇷','Uruguay':'🇺🇾','Colombia':'🇨🇴','Peru':'🇵🇪','Israel ':'🇮🇱'}; return m[cn]||'🌐'; }
+function countryTxt(cn){ const x=COUNTRY[cn]; return x? x[0]+' '+x[1] : (cn? '🌐 '+cn : ''); }
 function renderCands(){
   const wrap=$('#candList'); const all=filteredCands();
   if(!all.length){ wrap.innerHTML='<div class="empty">'+(st.cands.length?'조건에 맞는 종목이 없어요. 필터를 바꿔 보세요.':'지금은 눈에 띄는 저가주 후보가 없어요. 30초마다 다시 찾아볼게요.')+'</div>'; $('#moreBtn').hidden=true; return; }
@@ -827,7 +829,7 @@ async function loadDetail(sym,c,rec){
       const px=live.px, pct=live.pct!=null?live.pct:0, vol=live.vol||0, avg=num(q.tendayavgvol)||0;
       const rel=avg?vol/avg:0, relAdj=avg?vol/(avg*elapsedFrac(st.sess,st.minsNow)):0;
       const high=num(q.high)||px, low=num(q.low)||px, open=num(q.open)||px;
-      c={sym:sym,name:q.shortName||q.name||tv.description||sym,tv:tv,px:px,pct:pct,vol:vol,rel:rel,relAdj:relAdj,high:high,low:low,open:open,
+      c={sym:sym,name:cnbcName(q,sym)||tv.description||sym,tv:tv,px:px,pct:pct,vol:vol,rel:rel,relAdj:relAdj,high:high,low:low,open:open,
         pos:high>0?Math.min(1,px/high):0,reb:low>0?px/low-1:0,vsOpen:open>0?px/open-1:0,turnover:vol*px,avg:avg,country:tv.country||'',
         mcap:num(q.mktcapView),yrhi:num(q.yrhiprice)||num(tv.price_52_week_high),yrlo:num(q.yrloprice)||num(tv.price_52_week_low),intra:null,score:0,base:0,lastTime:q.last_time||'',prev:live.base};
       baseScore(c);
@@ -861,7 +863,8 @@ function renderDetail(c,bars,rec){
   html+='</div>';
   // metrics
   html+='<div class="sec"><h3>💰 수급 지표</h3><div class="mgrid">';
-  html+=tile('오늘 거래량', volTxt(c.vol), '10일 평균의 '+multTxt(c.avg?c.vol/c.avg:0)+' · 시간 보정 '+multTxt(c.relAdj));
+  const relRaw=c.avg?c.vol/c.avg:0;
+  html+=tile('오늘 거래량', volTxt(c.vol), '10일 평균의 '+multTxt(relRaw)+(Math.abs(c.relAdj-relRaw)>relRaw*0.05?' · 시간 보정 '+multTxt(c.relAdj):''));
   html+=tile('거래대금', wonBig(c.turnover), moneyTxt(c.turnover)+' · 지금까지');
   if(m){
     const r5=m.ratio5, r30=m.ratio30;
