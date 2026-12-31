@@ -1,5 +1,25 @@
 [
   {
+    "ticker": "DFLI",
+    "name": "드래곤플라이 에너지 홀딩스",
+    "nameEn": "Dragonfly Energy Holdings Corp.",
+    "country": "🇺🇸 미국",
+    "exchange": "NasdaqCM",
+    "note": "소미 님 보유 · 평단 6,153원",
+    "aliases": ["드래곤플라이", "드래곤플라이 에너지", "Dragonfly"],
+    "added": "2026-12-31"
+  },
+  {
+    "ticker": "VIVK",
+    "name": "비바코어",
+    "nameEn": "Vivakor, Inc.",
+    "country": "🇺🇸 미국",
+    "exchange": "NasdaqCM",
+    "note": "관심 종목",
+    "aliases": ["비바코어", "Vivakor"],
+    "added": "2026-12-31"
+  },
+  {
     "ticker": "CPHI",
     "name": "차이나 파머 홀딩스",
     "nameEn": "China Pharma Holdings, Inc.",
