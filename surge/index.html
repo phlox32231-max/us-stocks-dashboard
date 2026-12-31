@@ -504,12 +504,15 @@ function num(v){ if(v==null) return null; if(typeof v==='number') return isFinit
 function elapsedFrac(sess,mins){ if(sess==='closed') return 1; const em=elapsedMin(sess,mins); return Math.pow(Math.min(1,Math.max(em,10)/390),0.75); }
 let koCache={}; try{ koCache=JSON.parse(localStorage.getItem('surge.ko.v1')||'{}')||{}; }catch(e){}
 const koPending=new Set();
+/* 모든 번역 호출을 한 줄로 세워 0.3초 간격으로 보낸다 (무료 번역 한도 보호) */
+let trQ=Promise.resolve(), trLast=0;
+function trFetch(url){ const run=trQ.then(async()=>{ const wait=Math.max(0, 300-(Date.now()-trLast)); if(wait) await new Promise(r=>setTimeout(r,wait)); trLast=Date.now(); return fetch(url); }); trQ=run.then(()=>{},()=>{}); return run; }
 function koOf(sym,en){ return KO_NAMES[sym]||koCache[sym]||en||sym; }
 function koClean(k){ return String(k||'').replace(/[,.]?\s*(Inc\.?|Incorporated|Corp\.?|Corporation|Company Limited|Co\.,?\s*Ltd\.?|Ltd\.?|Limited|Holdings?|주식회사|컴퍼니 리미티드|리미티드)\s*$/i,'').replace(/^(주식회사|\(주\))\s*/,'').replace(/\s*(주식회사|\(주\))$/,'').trim(); }
 function rerenderCurrent(){ if(st.tab==='cand') renderCands(); else if(st.tab==='acc') renderAcc(); else if(st.tab==='rank') renderRank(); else if(st.tab==='home') renderHome(); }
 function koWarm(cands){ (cands||[]).forEach(c=>{ if(!c.name||KO_NAMES[c.sym]||koCache[c.sym]||koPending.has(c.sym)) return;
   koPending.add(c.sym);
-  fetch(TR+encodeURIComponent(c.name))
+  trFetch(TR+encodeURIComponent(c.name))
     .then(r=>r.json()).then(d=>{ const k=koClean((d&&d[0]||[]).map(x=>x[0]).join('')); if(k&&/[가-힣]/.test(k)){ koCache[c.sym]=k; try{localStorage.setItem('surge.ko.v1',JSON.stringify(koCache));}catch(e){}
       if(st.detailSym===c.sym){ const e=$('#shTk'); if(e) e.innerHTML=esc(k)+' <em class="tk">'+esc(c.sym)+'</em>'; }
       rerenderCurrent(); } } )
@@ -526,7 +529,7 @@ function trKo(txt, retry){
   if(trPending.has(txt)) return trPending.get(txt);
   const p=(async()=>{
     try{
-      const r=await withTimeout(fetch(TR+encodeURIComponent(txt)),9000); const d=await r.json();
+      const r=await withTimeout(trFetch(TR+encodeURIComponent(txt)),12000); const d=await r.json();
       const k=(d&&d[0]||[]).map(x=>x[0]).join('').trim();
       if(k&&/[가-힣]/.test(k)){ trCache[txt]=k; saveTr(); return k; }
     }catch(e){}
@@ -778,7 +781,7 @@ function accScore(c){
   if(c.pos>=0.95) reasons.push('오늘 고점 재돌파 직전');
   if(pen>=15) reasons.push('이미 '+pctTxt(c.pct)+' 급등 — 추격은 위험');
   if(liq>=4) reasons.push('거래대금 '+wonBig(c.turnover)+' — 물량 충분');
-  const level=score>=65?'강':(score>=45?'중':(score>=30?'약':'낮음'));
+  const level=score>=70?'강':(score>=50?'중':(score>=30?'약':'낮음'));
   return {score:score, reasons:reasons.slice(0,4), level:level, parts:{vol:vol,calm:calm,hold:hold,top:top,rise:rise,brk:brk,liq:liq,pen:pen,rv:rv,rangePct:rangePct}};
 }
 /* 차트로 본 심리 0~100 */
@@ -819,7 +822,7 @@ function recalc(c){ baseScore(c); applySupply(c); c.acc=accScore(c); c.plan=plan
 function aiLines(c){
   const out=[]; const a=c.acc||accScore(c); const p=c.plan||planOf(c); const m=c.intra; const s=c.sent||sentOf(c);
   const rv=a.parts?a.parts.rv:0, rp=a.parts?a.parts.rangePct:0;
-  if(a.score>=60) out.push({i:'🧺',t:'거래량이 평소의 '+multTxt(rv)+(rp?'배인데 가격은 '+rp.toFixed(1)+'% 범위에서만 움직여요':'배로 늘었어요')+' → 조용히 담는 매집 신호일 수 있어요.'});
+  if(a.score>=60) out.push({i:'🧺',t:'거래량이 평소의 '+multTxt(rv)+(rp?'인데 가격은 '+rp.toFixed(1)+'% 범위에서만 움직여요':'으로 늘었어요')+' → 조용히 담는 매집 신호일 수 있어요.'});
   else if(c.pct>=25) out.push({i:'🚀',t:'거래량 '+multTxt(rv)+'와 함께 '+pctTxt(c.pct)+' 급등 중이에요. 이미 많이 오른 자리라 뒤늦게 쫓아가면 위험해요.'});
   else if(rv>=2) out.push({i:'🔥',t:'거래량이 평소의 '+multTxt(rv)+'로 늘었어요. '+(c.pct>=3?pctTxt(c.pct)+' 오르며 힘이 붙는 중이에요.':'가격은 아직 조용해요.')});
   else if(rv>=0.3) out.push({i:'👀',t:'거래량은 평소의 '+multTxt(rv)+' 수준이에요. 아직 사람들이 많이 몰리진 않았어요.'});
@@ -1130,7 +1133,7 @@ function rankCardHtml(tv,rank,pct,vol){
   return '<article class="card rankcard" data-sym="'+esc(tv.sym)+'">'
     +'<div class="crow"><span class="rank">'+rank+'</span><div class="nm"><b>'+esc(koOf(tv.sym,name))+' <em class="tk">'+esc(tv.sym)+'</em></b><span>'+esc(countryTxt(tv.country))+'</span></div>'
     +'<div class="chgBig '+(up?'u':'d')+'">'+pctTxt(pct)+'</div></div>'
-    +'<div class="rankrow"><span class="priceBig" style="font-size:21px">'+usd(px)+'</span><span class="won">'+won(px)+'</span><span class="rkvol">거래량 '+volTxt(vol)+' · 거래대금 '+moneyTxt(vol*px)+(st.krw?' ('+wonBig(vol*px)+')':'')+'</span></div>'
+    +'<div class="rankrow"><span class="priceBig" style="font-size:21px">'+usd(px)+'</span><span class="won">'+won(px)+'</span><span class="rkvol">거래량 '+volTxt(vol)+'</span></div>'
     +'</article>';
 }
 function renderRank(){
@@ -1181,7 +1184,7 @@ function renderHome(){
   let h='';
   h+='<div class="hsec"><span class="hico">⚡</span><b>지금 눈여겨볼 후보 TOP 3</b><span class="hsub">신호점수 + 매집 합산</span></div>';
   h+=top.map((c,i)=>homeCardHtml(c,i+1)).join('');
-  const accTop=accList().filter(c=>c.acc.score>=55&&c.pct<=15).slice(0,4);
+  const accTop=accList().filter(c=>c.acc.score>=55&&c.pct<=15&&c.turnover>=1000000).slice(0,4);
   if(accTop.length){
     h+='<div class="hsec"><span class="hico">🧺</span><b>조용히 담는 중?</b><span class="hsub">매집 신호 상위</span></div>';
     h+='<div class="accstrip">'+accTop.map(c=>'<button class="acct" data-sym="'+esc(c.sym)+'"><b>'+esc(koOf(c.sym,c.name))+' <em>'+esc(c.sym)+'</em></b><span>매집 '+c.acc.score+' · '+pctTxt(c.pct)+'</span></button>').join('')+'</div>';
