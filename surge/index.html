@@ -202,7 +202,8 @@
 
   .tabs{overflow-x:auto;scrollbar-width:none}
   .tabs::-webkit-scrollbar{display:none}
-  .tabs button{flex:0 0 auto;padding:9px 10px;font-size:12px}
+  .tabs button{flex:0 0 auto;padding:9px 8px;font-size:11.5px}
+  .lv.p{background:#f1e9ff;color:#5b2fb5}
 
   .nm b .tk{font-style:normal;font-size:10.5px;font-weight:800;color:var(--tx3);background:#eef1f6;border-radius:6px;padding:1px 5px;margin-left:3px;vertical-align:2px;letter-spacing:0}
   .nm b{display:flex;align-items:center;flex-wrap:wrap;gap:2px 0}
@@ -540,7 +541,7 @@ function pctTxt(p){ if(p==null||!isFinite(p)) return '-'; const v=Math.abs(p)>=1
 function volTxt(v){ if(v==null) return '-'; if(v>=1e8) return (v/1e8).toFixed(1)+'억주'; if(v>=1e4) return Math.round(v/1e4).toLocaleString('ko-KR')+'만주'; return Math.round(v).toLocaleString('ko-KR')+'주'; }
 function moneyTxt(v){ if(v==null) return '-'; if(v>=1e12) return '$'+(v/1e12).toFixed(2)+'T'; if(v>=1e9) return '$'+(v/1e9).toFixed(2)+'B'; if(v>=1e6) return '$'+(v/1e6).toFixed(1)+'M'; if(v>=1e3) return '$'+(v/1e3).toFixed(0)+'K'; return '$'+Math.round(v); }
 function wonBig(v){ if(v==null||!st.krw) return '-'; const w=v*st.krw; if(w>=1e12) return (w/1e12).toFixed(1)+'조원'; if(w>=1e8) return Math.round(w/1e8).toLocaleString('ko-KR')+'억원'; if(w>=1e4) return Math.round(w/1e4)+'만원'; return Math.round(w).toLocaleString('ko-KR')+'원'; }
-function multTxt(m){ if(m==null||!isFinite(m)) return '-'; if(m>=100) return Math.round(m)+'배'; if(m>=10) return m.toFixed(0)+'배'; return m.toFixed(1)+'배'; }
+function multTxt(m){ if(m==null||!isFinite(m)) return '-'; if(m>=1000) return '1000배+'; if(m>=100) return '100배+'; if(m>=10) return m.toFixed(0)+'배'; return m.toFixed(1)+'배'; }
 const SESSNAME={pre:'프리마켓',reg:'본장',after:'애프터장',closed:'장 마감'};
 function accColor(s){ return s>=65?'#0b8a51':(s>=45?'#2f6bf0':(s>=30?'#c77700':'#8a94a6')); }
 
@@ -754,7 +755,10 @@ function accScore(c){
   if(c.turnover>=5e6) liq=6; else if(c.turnover>=1e6) liq=4; else if(c.turnover>=3e5) liq=2;
   let pen=0;
   if(c.pct>40) pen=30; else if(c.pct>20) pen=15; else if(c.pct>12) pen=6;
-  const score=Math.max(0,Math.min(100,Math.round(vol+calm+hold+top+rise+brk+liq-pen)));
+  let score=Math.max(0,Math.min(100,Math.round(vol+calm+hold+top+rise+brk+liq-pen)));
+  if(rv<1.5) score=Math.min(score,22);
+  if(c.turnover<200000) score=Math.min(score,20);
+  if(!liq) score=Math.min(score,25);
   const reasons=[];
   if(vol>=20&&calm>=11) reasons.push('거래량 '+multTxt(rv)+'인데 변동폭 '+rangePct.toFixed(1)+'% — 조용히 담는 모양');
   else if(vol>=20) reasons.push('거래량 '+multTxt(rv)+' 폭발');
@@ -797,7 +801,10 @@ function planOf(c){
   if(c.yrhi&&c.yrhi>px*1.03&&c.yrhi<target*1.25) target=c.yrhi;
   if(target<px*1.03) target=px*1.03;
   const rr=(target-entry)/Math.max(entry-stop,0.0001);
+  const pull=(sup<px*0.995)?sup:null;
+  const rrPull=pull?(target-pull)/Math.max(pull-stop,0.0001):null;
   return {entry:entry, stop:stop, target:target, sup:sup, range:range, rr:rr, atHigh:atHigh,
+    pull:pull, rrPull:rrPull, dPull:pull?((pull/px-1)*100):null,
     dEntry:(entry/px-1)*100, dStop:(stop/px-1)*100, dTarget:(target/px-1)*100};
 }
 function recalc(c){ baseScore(c); applySupply(c); c.acc=accScore(c); c.plan=planOf(c); c.sent=sentOf(c); return c; }
@@ -808,11 +815,12 @@ function aiLines(c){
   if(a.score>=60) out.push({i:'🧺',t:'거래량이 평소의 '+multTxt(rv)+(rp?'배인데 가격은 '+rp.toFixed(1)+'% 범위에서만 움직여요':'배로 늘었어요')+' → 조용히 담는 매집 신호일 수 있어요.'});
   else if(c.pct>=25) out.push({i:'🚀',t:'거래량 '+multTxt(rv)+'와 함께 '+pctTxt(c.pct)+' 급등 중이에요. 이미 많이 오른 자리라 뒤늦게 쫓아가면 위험해요.'});
   else if(rv>=2) out.push({i:'🔥',t:'거래량이 평소의 '+multTxt(rv)+'로 늘었어요. '+(c.pct>=3?pctTxt(c.pct)+' 오르며 힘이 붙는 중이에요.':'가격은 아직 조용해요.')});
-  else out.push({i:'👀',t:'거래량은 평소의 '+multTxt(rv)+' 수준이에요. 아직 사람들이 많이 몰리진 않았어요.'});
+  else if(rv>=0.3) out.push({i:'👀',t:'거래량은 평소의 '+multTxt(rv)+' 수준이에요. 아직 사람들이 많이 몰리진 않았어요.'});
+  else out.push({i:'👀',t:'거래량이 평소보다 적거나 비교할 평균 거래량이 없어요. 아직 사람들이 많이 몰리지 않았어요.'});
   const vwap=num(c.tv&&c.tv.VWAP);
   out.push({i:'📊',t:'현재가는 오늘 고점의 '+Math.round(c.pos*100)+'% 지점, 시가 대비 '+pctTxt(c.vsOpen*100)+(vwap?(c.px>=vwap?' · VWAP 위':' · VWAP 아래'):'')+'예요. 차트 심리는 “'+s.label+'”('+s.score+'/100).'});
   if(m) out.push({i:'💰',t:'최근 5분 거래량은 직전의 '+multTxt(m.ratio5)+', 5분선이 20분선 '+(m.trend==='up'?'위':(m.trend==='down'?'아래':'옆'))+'예요. '+(m.upPct!=null?'매수 우세 '+Math.round(m.upPct)+'%.':'')});
-  if(p) out.push({i:'🎯',t:'돌파 참고가 '+usd(p.entry)+' (현재에서 '+pctTxt(p.dEntry)+'), 목표 참고 '+usd(p.target)+' ('+pctTxt(p.dTarget)+'), 손절 참고 '+usd(p.stop)+' ('+pctTxt(p.dStop)+'). 손익비는 약 '+p.rr.toFixed(1)+'배예요.'});
+  if(p) out.push({i:'🎯',t:'돌파 참고가 '+usd(p.entry)+' (현재에서 '+pctTxt(p.dEntry)+')'+(p.pull?' · 눌림 참고 '+usd(p.pull)+' ('+pctTxt(p.dPull)+')':'')+', 목표 참고 '+usd(p.target)+' ('+pctTxt(p.dTarget)+'), 손절 참고 '+usd(p.stop)+' ('+pctTxt(p.dStop)+'). 손익비는 약 '+p.rr.toFixed(1)+'배예요.'});
   return out;
 }
 
@@ -1045,7 +1053,7 @@ function filteredCands(){
 }
 function lvlRow(p){
   if(!p) return '';
-  return '<div class="lvl"><span class="lv e">돌파 '+usd(p.entry)+'</span><span class="lv t">목표 '+usd(p.target)+'</span><span class="lv s">손절 '+usd(p.stop)+'</span></div>';
+  return '<div class="lvl"><span class="lv e">돌파 '+usd(p.entry)+'</span>'+(p.pull?'<span class="lv p">눌림 '+usd(p.pull)+'</span>':'')+'<span class="lv t">목표 '+usd(p.target)+'</span><span class="lv s">손절 '+usd(p.stop)+'</span></div>';
 }
 function cardHtml(c,rank){
   const up=c.pct>=0; const cls=up?'u':'d';
@@ -1106,31 +1114,41 @@ function rankRows(kind){
   for(const sym of syms){ const tv=st.tvRows.get(sym); if(tv) out.push(tv); }
   return out;
 }
-function rankCardHtml(tv,rank){
+function rankCardHtml(tv,rank,pct,vol){
   const q=st.quotes[tv.sym]; const live=q?liveOf(q,st.sess):null;
   const px=(live&&live.px!=null)?live.px:num(tv.close);
-  const pct=(live&&live.pct!=null)?live.pct:num(tv.change);
-  const vol=(live&&live.vol!=null)?live.vol:num(tv.volume);
+  if(pct==null) pct=num(tv.change); if(vol==null) vol=num(tv.volume);
   const name=cnbcName(q,tv.sym)||tv.description||tv.sym;
   const up=pct>=0;
   return '<article class="card rankcard" data-sym="'+esc(tv.sym)+'">'
     +'<div class="crow"><span class="rank">'+rank+'</span><div class="nm"><b>'+esc(koOf(tv.sym,name))+' <em class="tk">'+esc(tv.sym)+'</em></b><span>'+esc(countryTxt(tv.country))+'</span></div>'
     +'<div class="chgBig '+(up?'u':'d')+'">'+pctTxt(pct)+'</div></div>'
-    +'<div class="rankrow"><span class="priceBig" style="font-size:21px">'+usd(px)+'</span><span class="won">'+won(px)+'</span><span class="rkvol">거래량 '+volTxt(vol)+' · 거래대금 '+moneyTxt(vol*px)+(st.krw?' ('+wonBig(vol*px)+')':'')+'</span></div>'
+    +'<div class="rankrow"><span class="priceBig" style="font-size:21px">'+usd(px)+'</span><span class="won">'+won(px)+'</span><span class="rkvol">거래량 '+volTxt(vol)+'</span></div>'
     +'</article>';
 }
 function renderRank(){
-  const el=$('#rankList'); const rows=rankRows(st.rankKind);
+  const el=$('#rankList'); const kind=st.rankKind;
+  const raw=(kind==='gain'?st.rankG:st.rankL)||[];
+  const rows=[];
+  for(const sym of raw){ const tv=st.tvRows.get(sym); if(!tv) continue;
+    const q=st.quotes[sym]; const live=q?liveOf(q,st.sess):null;
+    const pct=(live&&live.pct!=null)?live.pct:num(tv.change);
+    const vol=(live&&live.vol!=null)?live.vol:num(tv.volume);
+    if(pct==null) continue;
+    if(kind==='gain'&&pct<=0) continue; if(kind==='lose'&&pct>=0) continue;
+    if(vol!=null&&vol<300000) continue;
+    rows.push({tv:tv,pct:pct,vol:vol}); }
   if(!rows.length){ el.innerHTML='<div class="empty">순위를 불러오는 중이에요. 잠시만요.</div>'; return; }
+  rows.sort((a,b)=>kind==='gain'?b.pct-a.pct:a.pct-b.pct);
   const shown=rows.slice(0,20);
-  el.innerHTML=shown.map((tv,i)=>rankCardHtml(tv,i+1)).join('');
-  koWarm(shown.map(t=>({sym:t.sym,name:cnbcName(st.quotes[t.sym],t.sym)||t.description||''})));
+  el.innerHTML=shown.map((r,i)=>rankCardHtml(r.tv,i+1,r.pct,r.vol)).join('');
+  koWarm(shown.map(r=>({sym:r.tv.sym,name:cnbcName(st.quotes[r.tv.sym],r.tv.sym)||r.tv.description||''})));
 }
 
 /* ───────── render: 한눈에 ───────── */
 function pickTop(){
   const a=st.cands.slice();
-  a.forEach(c=>{ c._pick=(c.score||0)+(c.acc?Math.min(c.acc.score,80)*0.45:0)-(c.pct>80?15:0); });
+  a.forEach(c=>{ c._pick=(c.score||0)+(c.acc?Math.min(c.acc.score,80)*0.45:0)-(c.pct>80?25:(c.pct>50?15:(c.pct>30?5:0))); });
   a.sort((x,y)=>y._pick-x._pick);
   return a.slice(0,3);
 }
@@ -1185,7 +1203,7 @@ function renderHomeNews(){
   box.innerHTML=st.marketNews.slice(0,5).map(it=>'<a class="nitem" href="'+esc(it.link)+'" target="_blank" rel="noopener"><b>'+esc(it.ko||it.title)+'</b><span>CNBC · '+esc(fmtNewsDate(it.date))+'</span></a>').join('');
 }
 function isRecent(dateStr,days){ const t=Date.parse(dateStr||''); if(!t) return false; return Date.now()-t<=days*864e5; }
-function fmtNewsDate(s){ const t=Date.parse(s||''); if(!t) return ''; const d=new Date(t); const diff=(Date.now()-t)/864e5; if(diff<1) return '오늘'; if(diff<2) return '어제'; return (d.getMonth()+1)+'/'+d.getDate(); }
+function fmtNewsDate(s){ const t=Date.parse(s||''); if(!t) return ''; const d=new Date(t); const diff=(Date.now()-t)/864e5; if(diff<1) return '오늘'; if(diff<2) return '어제'; const ny=new Date(); return (d.getFullYear()!==ny.getFullYear()? d.getFullYear()+'.':'')+(d.getMonth()+1)+'/'+d.getDate(); }
 
 /* ───────── 뉴스 / 커뮤니티 (상세) ───────── */
 function tickerTokens(sym){ return sym.toUpperCase().replace(/[^A-Z0-9]/g,''); }
@@ -1221,7 +1239,7 @@ function renderNews(sym){
   const box=$('#newsBox'); if(!box) return;
   const d=st.news[sym]; if(!d){ box.innerHTML='<p class="dim">관련 뉴스를 찾는 중…</p>'; return; }
   if(!d.items.length){ box.innerHTML='<p class="dim">CNBC에 이 종목 최근 뉴스가 없어요. 작은 종목은 기사가 거의 없어요.</p>'; return; }
-  box.innerHTML=d.items.map(it=>'<a class="nitem" href="'+esc(it.link)+'" target="_blank" rel="noopener"><b>'+esc(it.ko||it.title)+'</b><span>CNBC · '+esc(fmtNewsDate(it.date))+(it.ko?'':' · 원문 그대로')+'</span></a>').join('');
+  box.innerHTML=d.items.map(it=>{ const old=!isRecent(it.date,180); return '<a class="nitem" href="'+esc(it.link)+'" target="_blank" rel="noopener"><b>'+(old?'<span style="font-weight:800;color:var(--tx3);font-size:10.5px">[오래된 기사] </span>':'')+esc(it.ko||it.title)+'</b><span>CNBC · '+esc(fmtNewsDate(it.date))+(it.ko?'':' · 원문 그대로')+'</span></a>'; }).join('');
 }
 async function loadComm(sym){
   const box=$('#commBox'); if(!box) return;
@@ -1354,7 +1372,7 @@ async function loadDetail(sym,c,rec){
   if(!c && q){
     const live=liveOf(q,st.sess); const tv=st.tvRows.get(sym)||{};
     if(live&&live.px!=null){
-      const px=live.px, pct=live.pct!=null?live.pct:0, vol=live.vol||0, avg=num(q.tendayavgvol)||0;
+      const px=live.px, pct=live.pct!=null?live.pct:0, vol=live.vol||0, avg=num(q.tendayavgvol)||num(tv.average_volume_10d_calc)||0;
       const rel=avg?vol/avg:0, relAdj=avg?vol/(avg*elapsedFrac(st.sess,st.minsNow)):0;
       let high=num(q.high)||px, low=num(q.low)||px, open=num(q.open)||px;
       if(high<px) high=px; if(low>px) low=px;
@@ -1401,9 +1419,10 @@ function renderDetail(c,bars,rec,loading){
     html+='<div class="lrow t"><span class="ll">🟢 목표 참고</span><b>'+usd(plan.target)+'</b><em class="'+(plan.dTarget>=0?'u':'d')+'">현재에서 '+pctTxt(plan.dTarget)+'</em></div>';
     html+='<div class="lbar"><i class="cur" style="left:'+curPos(plan,c.px)+'%"></i></div>';
     html+='<div class="lrow e"><span class="ll">🔵 돌파 진입</span><b>'+usd(plan.entry)+'</b><em>현재에서 '+pctTxt(plan.dEntry)+(plan.atHigh?' · 지금 고점 부근':'')+'</em></div>';
+    if(plan.pull) html+='<div class="lrow p"><span class="ll">🟣 눌림 진입</span><b>'+usd(plan.pull)+'</b><em>현재에서 '+pctTxt(plan.dPull)+'</em></div>';
     html+='<div class="lrow s"><span class="ll">🔴 손절 참고</span><b>'+usd(plan.stop)+'</b><em class="d">현재에서 '+pctTxt(plan.dStop)+'</em></div>';
-    html+='</div><div class="rrrow"><span>손익비 <b>'+plan.rr.toFixed(1)+'배</b></span><span>지지선 <b>'+usd(plan.sup)+'</b></span><span>오늘 폭 <b>'+usd(plan.range)+'</b></span></div>'
-      +'<p class="dim" style="margin-top:6px">돌파 진입은 오늘 고점 위에서 버틸 때, 손절은 지지선 아래로 내려갈 때 기준이에요.</p></div>';
+    html+='</div><div class="rrrow"><span>손익비(돌파) <b>'+plan.rr.toFixed(1)+'배</b></span>'+(plan.rrPull!=null?'<span>손익비(눌림) <b>'+plan.rrPull.toFixed(1)+'배</b></span>':'')+'<span>지지선 <b>'+usd(plan.sup)+'</b></span><span>오늘 폭 <b>'+usd(plan.range)+'</b></span></div>'
+      +'<p class="dim" style="margin-top:6px">돌파 진입은 오늘 고점 위에서 버틸 때, 눌림 진입은 지지선까지 내려왔을 때, 손절은 지지선 아래로 내려갈 때 기준이에요.</p></div>';
   }
 
   // 오늘 요약
