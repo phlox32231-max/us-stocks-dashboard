@@ -354,7 +354,7 @@ function usd(p){ if(p==null) return '-'; if(p>=1000) return '$'+p.toLocaleString
 function won(p){ if(p==null||!st.krw) return '-'; const w=p*st.krw; if(w>=1000) return Math.round(w).toLocaleString('ko-KR')+'원'; if(w>=100) return Math.round(w)+'원'; return w.toFixed(1)+'원'; }
 function pctTxt(p){ if(p==null) return '-'; const v=p>=100?p.toFixed(0):(p>=10?p.toFixed(1):p.toFixed(2)); return (p>0?'+':'')+v+'%'; }
 function volTxt(v){ if(v==null) return '-'; if(v>=1e8) return (v/1e8).toFixed(1)+'억주'; if(v>=1e4) return Math.round(v/1e4).toLocaleString('ko-KR')+'만주'; return Math.round(v).toLocaleString('ko-KR')+'주'; }
-function moneyTxt(v){ if(v==null) return '-'; if(v>=1e9) return '$'+(v/1e9).toFixed(2)+'B'; if(v>=1e6) return '$'+(v/1e6).toFixed(1)+'M'; if(v>=1e3) return '$'+(v/1e3).toFixed(0)+'K'; return '$'+Math.round(v); }
+function moneyTxt(v){ if(v==null) return '-'; if(v>=1e12) return '$'+(v/1e12).toFixed(2)+'T'; if(v>=1e9) return '$'+(v/1e9).toFixed(2)+'B'; if(v>=1e6) return '$'+(v/1e6).toFixed(1)+'M'; if(v>=1e3) return '$'+(v/1e3).toFixed(0)+'K'; return '$'+Math.round(v); }
 function wonBig(v){ if(v==null||!st.krw) return '-'; const w=v*st.krw; if(w>=1e12) return (w/1e12).toFixed(1)+'조원'; if(w>=1e8) return Math.round(w/1e8).toLocaleString('ko-KR')+'억원'; if(w>=1e4) return Math.round(w/1e4)+'만원'; return Math.round(w).toLocaleString('ko-KR')+'원'; }
 function multTxt(m){ if(m==null) return '-'; if(m>=100) return Math.round(m)+'배'; if(m>=10) return m.toFixed(0)+'배'; return m.toFixed(1)+'배'; }
 const SESSNAME={pre:'프리마켓',reg:'본장',after:'애프터장',closed:'장 마감'};
@@ -680,6 +680,7 @@ function detailSvg(bars,prevClose){
   const ma5=[],ma20=[]; for(let i=0;i<n;i++){ ma5.push(i>=4?(closes[i]+closes[i-1]+closes[i-2]+closes[i-3]+closes[i-4])/5:null);
     if(i>=19){ let s=0; for(let k=0;k<20;k++) s+=closes[i-k]; ma20.push(s/20); } else ma20.push(null); }
   let min=Infinity,max=-Infinity; for(const c of closes){ if(c<min)min=c; if(c>max)max=c; }
+  const realMin=min, realMax=max;
   if(prevClose!=null&&isFinite(prevClose)){ min=Math.min(min,prevClose); max=Math.max(max,prevClose); }
   const span=(max-min)||(max*0.02)||1; min-=span*0.06; max+=span*0.06;
   const x=i=>2+(i/(n-1))*(W-4);
@@ -700,8 +701,8 @@ function detailSvg(bars,prevClose){
   s+='<polyline points="'+line+'" fill="none" stroke="'+col+'" stroke-width="1.8" stroke-linejoin="round"/>';
   s+='<circle cx="'+lastX+'" cy="'+lastY+'" r="3" fill="'+col+'"/>';
   s+=vb;
-  s+='<text x="3" y="'+(PT+8)+'" font-size="9" fill="#6b7585">'+usd(max)+'</text>';
-  s+='<text x="3" y="'+(PB-2)+'" font-size="9" fill="#6b7585">'+usd(min)+'</text>';
+  s+='<text x="3" y="'+(PT+8)+'" font-size="9" fill="#6b7585">'+usd(realMax)+'</text>';
+  s+='<text x="3" y="'+(PB-2)+'" font-size="9" fill="#6b7585">'+usd(realMin)+'</text>';
   s+='</svg>';
   return s;
 }
@@ -944,7 +945,7 @@ async function refresh(full){
     let newSess = mk || ts.sess;
     if(newSess!==st.sess){ st.sess=newSess; st.scanAt=0; }
     // 2) TV 스캔 (60초마다)
-    if(full || Date.now()-st.scanAt>60000){ await tvScan(); st.scanAt=Date.now(); st.pool=pickPool(); }
+    if(full || Date.now()-st.scanAt>120000){ await tvScan(); st.scanAt=Date.now(); st.pool=pickPool(); }
     // 3) 시세: 풀 + 오늘 포착 종목
     const capSyms=Object.keys(todayCaps());
     await fetchQuotes(st.pool.concat(capSyms));
