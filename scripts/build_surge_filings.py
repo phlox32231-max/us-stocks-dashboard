@@ -144,8 +144,10 @@ def find_excerpt(txt):
     return ""
 
 
-KEY_FORMS = ("8-K", "8-K/A", "424B5", "424B4", "424B3", "424B1", "S-1", "S-1/A", "S-3", "S-3/A",
-             "F-1", "F-3", "6-K", "6-K/A", "25-NSE")
+KEY_FORMS = ("8-K", "8-K/A", "6-K", "6-K/A", "25-NSE")          # 수시 공시: 모든 키워드 검사
+KEY_OFFER_FORMS = ("424B5", "424B4", "424B3", "424B1", "S-1", "S-1/A", "S-3", "S-3/A", "F-1", "F-3")  # 증권신고서: ATM·ELOC·사모만
+OFFER_KEYS = ("atm", "eloc", "rso")
+ANNUAL_FORMS = ("10-K", "10-K/A", "10-Q", "10-Q/A")             # 정기보고서: going concern 만
 NO_EXCERPT = ("10-Q", "10-K", "10-Q/A", "10-K/A", "DEF 14A", "PRE 14A", "S-8", "SC 13G", "SC 13G/A", "4", "3", "5")
 
 
@@ -173,8 +175,12 @@ def analyze_filing(form, items, date, txt):
     # (10-K/10-Q·주총안내서는 위험요인 문구가 늘 들어 있어 오탐이 많다. 'going concern' 만 예외로 플래그.)
     hit_notes = []
     if txt:
-        if form in KEY_FORMS:
+        if form in KEY_FORMS or form in KEY_OFFER_FORMS:
+            # 증권신고서(424B·S-1·S-3)는 위험요인 보일러플레이트가 많아 ATM·ELOC·사모 문구만 본다.
+            allow = None if form in KEY_FORMS else OFFER_KEYS
             for key, rx, sc, lb, why in KEY_RULES:
+                if allow is not None and key not in allow:
+                    continue
                 if rx.search(txt):
                     flags.append(key)
                     if sc < score:  # 점수는 더 나쁜 쪽으로만 보정
@@ -182,7 +188,7 @@ def analyze_filing(form, items, date, txt):
                         kind = lb
                         reason = why
                     hit_notes.append(lb)
-        elif re.search(r"going\s+concern", txt, re.I):
+        elif form in ANNUAL_FORMS and re.search(r"going\s+concern", txt, re.I):
             flags.append("going")
 
     score = max(-2.0, min(2.0, round(score * 2) / 2.0))
@@ -287,7 +293,7 @@ def main():
                 json.dump(prog, open(PROG, "w", encoding="utf-8"), ensure_ascii=False)
                 print("   … %d/%d (%.0fs)" % (cnt["n"], len(todo), time.time() - t0), flush=True)
 
-    with cf.ThreadPoolExecutor(max_workers=4) as ex:
+    with cf.ThreadPoolExecutor(max_workers=5) as ex:
         list(ex.map(work, todo))
 
     prog["ts"] = time.time()
