@@ -1169,14 +1169,19 @@ function bandLineHtml(o){
   if(st.sess!=='reg') return '';
   const lv=luldLevels(o); const px=o&&o.px; if(!lv||!(px>0)) return '';
   const up=(lv.upper/px-1)*100, dn=(lv.lower/px-1)*100;
-  return '<div class="bandline">데이마켓 상한 <b>'+usd(lv.upper)+'</b> ('+(up>=0?'+':'')+up.toFixed(0)+'%) · 하한 <b>'+usd(lv.lower)+'</b> ('+dn.toFixed(0)+'%) · 전일 종가 ±'+(Math.round(lv.pct*1000)/10)+'% 추정</div>';
+  const upTxt=(up>=0)?'('+(up>=0?'+':'')+up.toFixed(0)+'%)':'(이미 상한 위)';
+  const dnTxt=(dn<=0)?'('+dn.toFixed(0)+'%)':'(이미 하한 아래)';
+  return '<div class="bandline">데이마켓 상한 <b>'+usd(lv.upper)+'</b> '+upTxt+' · 하한 <b>'+usd(lv.lower)+'</b> '+dnTxt+' · 전일 종가 ±'+(Math.round(lv.pct*1000)/10)+'% 추정</div>';
 }
 function bandDetailHtml(c){
   if(st.sess!=='reg') return '<p class="dim">상한가·하한가는 데이마켓(정규장) 시간에만 표시해요.</p>';
   const lv=luldLevels({prev:c.prev,mcap:c.mcap}); if(!lv) return '<p class="dim">상한가·하한가: 데이터 없음(전일 정규장 종가가 없어요).</p>';
   const px=c.px; if(!(px>0)) return '<p class="dim">상한가·하한가: 데이터 없음(현재가가 없어요).</p>';
   const up=(lv.upper/px-1)*100, dn=(lv.lower/px-1)*100;
-  return '<div class="bandline" style="font-size:12px">데이마켓 상한가 <b>'+usd(lv.upper)+'</b>'+(st.krw?' ('+won(lv.upper)+')':'')+' · 지금 '+usd(px)+' · 남은 거리 <b>'+(up>=0?'+':'')+up.toFixed(1)+'%</b><br>데이마켓 하한가 <b>'+usd(lv.lower)+'</b>'+(st.krw?' ('+won(lv.lower)+')':'')+' · 남은 거리 <b>'+dn.toFixed(1)+'%</b> <span>기준가(전일 정규장 종가) '+usd(lv.ref)+' · ±'+(Math.round(lv.pct*1000)/10)+'% ('+lv.tier+' 추정 · '+lv.phaseName+')</span></div>';
+  const upTxt=(up>=0)?('남은 거리 <b>+'+up.toFixed(1)+'%</b>'):'<b>이미 상한 위</b>(밴드 이탈)';
+  const dnTxt=(dn<=0)?('남은 거리 <b>'+dn.toFixed(1)+'%</b>'):'<b>이미 하한 아래</b>(밴드 이탈)';
+  return '<div class="bandline" style="font-size:12px">데이마켓 상한가 <b>'+usd(lv.upper)+'</b>'+(st.krw?' ('+won(lv.upper)+')':'')+' · 지금 '+usd(px)+' · '+upTxt+'<br>데이마켓 하한가 <b>'+usd(lv.lower)+'</b>'+(st.krw?' ('+won(lv.lower)+')':'')+' · '+dnTxt+' <span>기준가(전일 정규장 종가) '+usd(lv.ref)+' · ±'+(Math.round(lv.pct*1000)/10)+'% ('+lv.tier+' 추정 · '+lv.phaseName+')</span></div>'
+    +(up<0?'<p class="dim" style="margin-top:4px">※ 전일 종가 기준 밴드를 이미 넘어선 종목이에요. 실제 LULD 기준가(직전 5분 평균가)는 가격을 따라 올라가서, 실제 상한은 이보다 높을 수 있어요.</p>':'');
 }
 function haltUntil(ep){ const el=Math.max(0,Date.now()-ep.haltAt); const n=Math.max(1,Math.ceil(el/300000)); return ep.haltAt+n*300000; }
 
