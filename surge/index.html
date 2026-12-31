@@ -519,17 +519,23 @@ function koWarm(cands){ (cands||[]).forEach(c=>{ if(!c.name||KO_NAMES[c.sym]||ko
 let trCache={}; try{ trCache=JSON.parse(localStorage.getItem(LS.tr)||'{}')||{}; }catch(e){}
 function saveTr(){ try{ const ks=Object.keys(trCache); if(ks.length>400){ ks.slice(0,ks.length-400).forEach(k=>delete trCache[k]); } localStorage.setItem(LS.tr,JSON.stringify(trCache)); }catch(e){} }
 const trPending=new Map();
-function trKo(txt){
+function trKo(txt, retry){
   txt=String(txt||'').replace(/\s+/g,' ').trim(); if(!txt) return Promise.resolve('');
   if(trCache[txt]) return Promise.resolve(trCache[txt]);
   if(!/[A-Za-z]/.test(txt)) return Promise.resolve(txt);
   if(trPending.has(txt)) return trPending.get(txt);
-  const p=withTimeout(fetch(TR+encodeURIComponent(txt)),9000).then(r=>r.json()).then(d=>{
-    const k=(d&&d[0]||[]).map(x=>x[0]).join('').trim();
-    if(k&&/[가-힣]/.test(k)){ trCache[txt]=k; saveTr(); return k; }
+  const p=(async()=>{
+    try{
+      const r=await withTimeout(fetch(TR+encodeURIComponent(txt)),9000); const d=await r.json();
+      const k=(d&&d[0]||[]).map(x=>x[0]).join('').trim();
+      if(k&&/[가-힣]/.test(k)){ trCache[txt]=k; saveTr(); return k; }
+    }catch(e){}
+    trPending.delete(txt);
+    if(!retry){ await new Promise(res=>setTimeout(res,900)); return trKo(txt,true); }
     return txt;
-  }).catch(()=>txt).finally(()=>trPending.delete(txt));
-  trPending.set(txt,p); return p;
+  })();
+  trPending.set(txt,p); p.finally(()=>trPending.delete(txt));
+  return p;
 }
 
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -756,6 +762,7 @@ function accScore(c){
   let pen=0;
   if(c.pct>40) pen=30; else if(c.pct>20) pen=15; else if(c.pct>12) pen=6;
   let score=Math.max(0,Math.min(100,Math.round(vol+calm+hold+top+rise+brk+liq-pen)));
+  if(rv<2) score=Math.min(score,38);
   if(rv<1.5) score=Math.min(score,22);
   if(c.turnover<200000) score=Math.min(score,20);
   if(!liq) score=Math.min(score,25);
@@ -1194,7 +1201,7 @@ async function loadMarketNews(force){
       date:((it.querySelector('pubDate')||{}).textContent||'').trim()
     })).filter(x=>x.title&&x.link);
     st.marketNews=items; st.homeNewsAt=Date.now(); renderHomeNews();
-    for(const it of st.marketNews){ it.ko=await trKo(it.title); renderHomeNews(); }
+    for(const it of st.marketNews){ await new Promise(z=>setTimeout(z,200)); it.ko=await trKo(it.title); renderHomeNews(); }
   }catch(e){ box.innerHTML='<p class="dim">시장 뉴스를 불러오지 못했어요. 잠시 뒤 다시 시도할게요.</p>'; }
 }
 function renderHomeNews(){
@@ -1203,7 +1210,7 @@ function renderHomeNews(){
   box.innerHTML=st.marketNews.slice(0,5).map(it=>'<a class="nitem" href="'+esc(it.link)+'" target="_blank" rel="noopener"><b>'+esc(it.ko||it.title)+'</b><span>CNBC · '+esc(fmtNewsDate(it.date))+'</span></a>').join('');
 }
 function isRecent(dateStr,days){ const t=Date.parse(dateStr||''); if(!t) return false; return Date.now()-t<=days*864e5; }
-function fmtNewsDate(s){ const t=Date.parse(s||''); if(!t) return ''; const d=new Date(t); const diff=(Date.now()-t)/864e5; if(diff<1) return '오늘'; if(diff<2) return '어제'; const ny=new Date(); return (d.getFullYear()!==ny.getFullYear()? d.getFullYear()+'.':'')+(d.getMonth()+1)+'/'+d.getDate(); }
+function fmtNewsDate(s){ const t=Date.parse(s||''); if(!t) return ''; const d=new Date(t); const diff=(Date.now()-t)/864e5; if(diff<1) return '오늘'; if(diff<2) return '어제'; const ny=new Date(); return (d.getFullYear()!==ny.getFullYear()? d.getFullYear()+'.':'')+pad(d.getMonth()+1)+'.'+pad(d.getDate()); }
 
 /* ───────── 뉴스 / 커뮤니티 (상세) ───────── */
 function tickerTokens(sym){ return sym.toUpperCase().replace(/[^A-Z0-9]/g,''); }
@@ -1231,7 +1238,7 @@ async function loadNews(sym,c){
     let rec=items.filter(x=>isRecent(x.date,90)); if(!rec.length) rec=items.slice(0,3);
     st.news[sym]={ts:Date.now(),items:rec.slice(0,5)};
     if(st.detailSym===sym) renderNews(sym);
-    for(const it of st.news[sym].items){ it.ko=await trKo(it.title); if(st.detailSym===sym) renderNews(sym); }
+    for(const it of st.news[sym].items){ await new Promise(z=>setTimeout(z,250)); it.ko=await trKo(it.title); if(st.detailSym===sym) renderNews(sym); }
   }catch(e){ st.news[sym]={ts:Date.now(),items:[]}; if(st.detailSym===sym) renderNews(sym); }
   finally{ st.newsBusy[sym]=false; }
 }
