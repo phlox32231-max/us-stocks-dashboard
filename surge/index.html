@@ -310,6 +310,9 @@
 <div id="toast" class="toast" hidden></div>
 
 <script>
+window.__surgeErr=null;
+window.addEventListener('error',function(e){ window.__surgeErr=(e.message||'')+' @'+(e.lineno||''); });
+window.addEventListener('unhandledrejection',function(e){ window.__surgeErr='rej:'+((e.reason&&e.reason.message)||e.reason||''); });
 (function(){
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
@@ -523,7 +526,7 @@ function preScoreTv(tv){
   return {pct:pct==null?-99:pct, rel:avg?vol/avg:0, vol:vol, px:px};
 }
 function pickPool(){
-  const arr=[]; for(const [sym,tv] of st.tvRows){ if(tv.country==='Israel') continue; const p=preScoreTv(tv); if(p.pct<=0) continue; if(p.px!=null&&(p.px<0.3||p.px>10)) continue; arr.push({sym:tv:tv,p:p,key:p.rel*10+Math.min(p.pct,100)}); }
+  const arr=[]; for(const [sym,tv] of st.tvRows){ if(tv.country==='Israel') continue; const p=preScoreTv(tv); if(p.pct<=0) continue; if(p.px!=null&&(p.px<0.3||p.px>10)) continue; arr.push({sym:sym,tv:tv,p:p,key:p.rel*10+Math.min(p.pct,100)}); }
   arr.sort((a,b)=>b.key-a.key);
   st.pool=arr.slice(0,46).map(x=>x.sym);
   return st.pool;
