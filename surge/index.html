@@ -291,7 +291,7 @@
         </details>
         <details>
           <summary><span class="ico">⚠️</span>꼭 알아두세요<span class="chev">▾</span></summary>
-          <div class="body">이 페이지는 무료 시세로 <b>보여주기만</b> 해요. 매수·매도 추천이 아니고, 뉴스·공시 재료는 다루지 않아요. 무료 데이터는 <b>약 15분 늦게</b> 반영될 수 있어요(후보 목록은 트레이딩뷰, 가격은 CNBC 기준). 실제 가격은 토스증권에서 확인하세요.</div>
+          <div class="body">이 페이지는 무료 시세로 <b>보여주기만</b> 해요. 매수·매도 추천이 아니고, 뉴스·공시 재료는 다루지 않아요. 무료 데이터는 <b>약 15분 늦게</b> 반영될 수 있어요(후보 목록은 트레이딩뷰, 가격은 CNBC 기준). 이미 하루 <b>150% 넘게 오른 종목</b>과 <b>이스라엘 기업</b>은 후보에서 빼요. 실제 가격은 토스증권에서 확인하세요.</div>
         </details>
       </div>
     </section>
@@ -543,7 +543,7 @@ function buildCandidates(){
     const q=st.quotes[sym]; if(!q) continue; const code=q.code; if(!(code===0||code==='0'||code===undefined)) continue;
     const live=liveOf(q,sess); if(!live||live.px==null) continue;
     const px=live.px; if(px<0.3||px>10.01) continue;
-    const pct=live.pct; if(pct==null||pct<=0) continue;
+    const pct=live.pct; if(pct==null||pct<=0||pct>150) continue;
     const vol=live.vol!=null?live.vol:0;
     const avg=num(q.tendayavgvol)||num(tv.average_volume_10d_calc)||0;
     const rel=avg?vol/avg:0;
@@ -811,7 +811,7 @@ function openSheet(sym){
   body.innerHTML='<div class="loading">차트와 수급을 불러오는 중…</div>';
   $('#sheet').hidden=false; document.body.classList.add('locked');
   if(!st.histPushed){ try{ history.pushState({sheet:1},''); st.histPushed=true; }catch(e){} }
-  if(c){ renderDetail(c,null); } // quick render from cache
+  if(c){ renderDetail(c,null,null,true); } // quick render from cache
   loadDetail(sym,c,rec);
 }
 function closeSheet(fromPop){
@@ -843,7 +843,7 @@ async function loadDetail(sym,c,rec){
   if(c){ c.intra=intraday(bars,c.px,c.avg,elapsedMin(st.sess,st.minsNow)); applySupply(c); }
   renderDetail(c||{sym:sym,name:name,px:rec?rec.px0:null,pct:rec?rec.pct0:null,vol:0,relAdj:0,turnover:0,pos:0,reb:0,vsOpen:0,intra:bars?intraday(bars,rec?rec.px0:null,0,390):null,score:rec?rec.score:0,base:0,pts:{},tv:{}},bars,rec);
 }
-function renderDetail(c,bars,rec){
+function renderDetail(c,bars,rec,loading){
   const body=$('#shBody'); const up=(c.pct||0)>=0;
   const sigs=candSignals(c).map(s=>'<span class="sig '+s.cls+'">'+esc(s.t)+'</span>').join('');
   const m=c.intra;
@@ -859,7 +859,7 @@ function renderDetail(c,bars,rec){
     html+='<div class="chartWrap">'+detailSvg(bars,c.prev!=null?c.prev:null)+'</div>';
     html+='<div class="legend"><span><i style="background:#0b8a51"></i>가격</span><span><i style="background:#2f6bf0"></i>5분선</span><span><i style="background:#e08a00"></i>20분선</span><span>아래 막대 = 1분 거래량</span></div>';
     html+='<div class="bubble">'+chartExplain(c,m)+'</div>';
-  } else html+='<p style="color:var(--tx3);font-size:12px">차트를 못 불러왔어요. 잠시 뒤 다시 열어 보세요.</p>';
+  } else html+='<p style="color:var(--tx3);font-size:12px">'+(loading?'차트를 불러오는 중…':'차트를 못 불러왔어요. 잠시 뒤 다시 열어 보세요.')+'</p>';
   html+='</div>';
   // metrics
   html+='<div class="sec"><h3>💰 수급 지표</h3><div class="mgrid">';
