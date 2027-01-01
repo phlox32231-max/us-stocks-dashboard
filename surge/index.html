@@ -402,7 +402,7 @@
   .tabs button[data-tab="brief"]{flex-grow:1.7}
   .tabs button i{font-style:normal;font-size:13px;line-height:1.1}
   .tabs button.on{background:rgba(109,103,92,.12);color:#6d675c;box-shadow:inset 0 2px 0 0 #6d675c}
-  .tabs .cnt{color:#0d9488;font-size:2.2vw}
+  .tabs .cnt{color:#0d9488;font-size:clamp(7px,2.2vw,10.5px)}
   .card{border:1px solid var(--line);border-radius:20px}
   .card:active{background:#f2f4f8}
   .card.first,.kcard.first{border:1.5px solid #eab308;box-shadow:0 0 0 3px rgba(234,179,8,.14),0 8px 22px rgba(234,179,8,.18)}
@@ -1236,6 +1236,18 @@ function luldPct(prev,tier1,phase){
   return tier1?(dbl?0.10:0.05):(dbl?0.20:0.10);
 }
 function luldBand(px){ return luldPct(px,false,'reg'); } // 5분 변동 감지용(보통 Tier2 가정)
+function luldScan(bars){
+  if(!bars||bars.length<6) return null;
+  let maxAbs=0, breach=false, breachTs=null, bandAt=0, count=0, last=-99;
+  for(let i=5;i<bars.length;i++){
+    const ref=bars[i-5].c, c=bars[i].c; if(!(ref>0)||!(c>0)) continue;
+    const band=luldBand(ref); if(!band) continue;
+    const mv=(c/ref-1)*100;
+    if(Math.abs(mv)>maxAbs){ maxAbs=Math.abs(mv); bandAt=band; }
+    if(Math.abs(mv)>=band*100-0.05){ if(i-last>5) count++; last=i; breach=true; breachTs=bars[i].ms; }
+  }
+  return {maxMove:maxAbs,breach:breach,breachTs:breachTs,breachCount:count,band:bandAt||luldBand(bars[bars.length-1].c),lastBarMs:bars[bars.length-1].ms};
+}
 function luldPhaseNow(){ if(st.sess!=='reg') return null; const e=st.et||etParts(new Date()); const m=e.hh*60+e.mm; if(m>=570&&m<585) return 'open'; if(m>=935&&m<960) return 'close'; return 'reg'; }
 /* 데이마켓(정규장) 상한가·하한가 — 기준가 = 전일 정규장 종가. Tier1(S&P500·러셀1000)은 시총 20억 달러 이상으로 근사(추정). */
 function luldLevels(o){
