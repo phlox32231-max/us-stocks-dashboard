@@ -684,7 +684,6 @@
     <button data-tab="home" class="on"><i>⚡</i>한눈에</button>
     <button data-tab="news"><i>👑</i>호재</button>
     <button data-tab="after"><i>🌙</i>애프터</button>
-    <button data-tab="cand"><i>🔥</i>후보</button>
     <button data-tab="acc"><i>🧺</i>매집</button>
     <button data-tab="rank"><i>🏆</i>랭킹</button>
     <button data-tab="cap"><i>📡</i>포착<b class="cnt" id="tabCapCnt"></b></button>
@@ -750,37 +749,6 @@
       <p class="foot">미국 애프터장(정규장 종료 16:00~20:00 ET, 한국 시간 동절기 06:00~10:00)의 저가주($0.30~$10, 나스닥·뉴욕·아멕스) 등락 기준이에요. 트레이딩뷰 무료 데이터라 약 15분 늦을 수 있고, 투자 권유가 아니에요.<br>🧺 세력 추정 평단은 애프터장 거래가 얇아서 정규장 거래량 가중 평균가(VWAP)로 짐작한 값이며, 정확한 매집 평단이 아니에요. 현재가가 추정 평단의 3배 이상이면 '⚠ 차익 여유 큼' 배지를 붙여요.<br>다크풀 거래·공매도 잔고는 Yahoo 공개 데이터 스냅샷(월 2회 공시, 최대 2주 지연) 기준이고 값이 없으면 데이터 없음으로 표시해요. 다크풀 거래는 무료 공개 데이터가 없어 뺐어요.</p>
     </section>
 
-    <section id="tab-cand" hidden>
-      <div class="banner" id="closedBanner" hidden></div>
-      <div class="filters">
-        <div class="chips" id="sortChips">
-          <button class="chip on" data-sort="pct">급등순</button>
-          <button class="chip" data-sort="score">점수순</button>
-          <button class="chip" data-sort="acc">매집순</button>
-          <button class="chip" data-sort="rel">거래량순</button>
-        </div>
-        <div class="chips" id="filtChips">
-          <button class="chip on" data-f="all">전체</button>
-          <button class="chip" data-f="vol">거래량 5배↑</button>
-          <button class="chip" data-f="high">고점 임박</button>
-          <button class="chip" data-f="reb">저점 반등</button>
-          <button class="chip" data-f="acc">🧺 매집</button>
-        </div>
-        <div class="chips" id="stateChips">
-          <button class="chip on" data-sf="all">상태 전체</button>
-          <button class="chip" data-sf="gn">🔥 급등</button>
-          <button class="chip" data-sf="turn">↘ 꺾임</button>
-          <button class="chip" data-sf="reb">↗ 반등</button>
-          <button class="chip" data-sf="dump">🪣 설거지</button>
-          <button class="chip" data-sf="vol">📊 거래량 급증</button>
-          <button class="chip" data-sf="drop">📉 급락</button>
-        </div>
-      </div>
-      <div id="candList" class="cards"><div class="loading">지금 미국 저가주를 살펴보는 중…</div></div>
-      <button id="moreBtn" class="more" hidden></button>
-      <p class="foot" id="candFoot">무료 시세(CNBC·트레이딩뷰) 기준이에요. 실제 거래 전 토스증권에서 현재가를 꼭 확인하세요. 투자 권유가 아니에요.</p>
-    </section>
-
     <section id="tab-acc" hidden>
       <div class="banner" style="background:rgba(255,90,95,.14);color:#b42318">🧺 <b>매집 신호</b>는 거래량은 크게 늘었는데 가격은 조용히 버티는 종목을 찾아요. 조용히 물량을 모으는 흔적일 수 있어요. 투자 권유가 아니에요.</div>
       <div id="accList" class="cards"></div>
@@ -794,6 +762,8 @@
           <button class="chip" data-rk="lose">📉 급하락</button>
           <button class="chip" data-rk="val">💰 거래대금</button>
           <button class="chip" data-rk="vol">📊 거래량</button>
+          <button class="chip" data-rk="vol5">📊 거래량 5배↑</button>
+          <button class="chip" data-rk="reb">↗ 저점 반등</button>
           <button class="chip" data-rk="now">⚡ 지금 오르는</button>
         </div>
       </div>
@@ -863,7 +833,7 @@
       </div>
         <details>
           <summary><span class="ico">🧭</span>상태 배지(급등·꺾임·반등·설거지·거래량·급락)는 어떻게 정해요?<span class="chev">▾</span></summary>
-          <div class="body">단타맵처럼 상태별로 묶어 보여 주지만, 판정은 이 페이지 데이터(등락률·고점 대비 위치·VWAP·5분선/20분선·RVOL)로 계산한 <b>자체 규칙(추정)</b>이에요.<br>• <b>📉 급락</b>: 등락률 -10% 이하<br>• <b>🪣 설거지 의심(추정)</b>: 고점 대비 -25% 이상 밀림 + RVOL 3배↑ + 장중 고점이 전일 종가보다 +30%↑(또는 등락률 +40%↑)<br>• <b>🔥 급등</b>: +20% 이상, 또는 +8% 이상이면서 RVOL 2배↑나 고점의 90% 위<br>• <b>↘ 꺾임(추정)</b>: +3% 이상 올랐는데 고점 대비 -12% 이상 밀렸고 5분 흐름이 약세거나 VWAP 아래<br>• <b>↗ 반등(추정)</b>: 오늘 저점에서 +5% 이상 올라오고 5분 흐름이 위쪽<br>• <b>📊 거래량 급증</b>: RVOL 5배 이상<br>후보 탭의 <b>상태 전체</b> 칩으로 상태별 필터를 할 수 있어요.</div>
+          <div class="body">단타맵처럼 상태별로 묶어 보여 주지만, 판정은 이 페이지 데이터(등락률·고점 대비 위치·VWAP·5분선/20분선·RVOL)로 계산한 <b>자체 규칙(추정)</b>이에요.<br>• <b>📉 급락</b>: 등락률 -10% 이하<br>• <b>🪣 설거지 의심(추정)</b>: 고점 대비 -25% 이상 밀림 + RVOL 3배↑ + 장중 고점이 전일 종가보다 +30%↑(또는 등락률 +40%↑)<br>• <b>🔥 급등</b>: +20% 이상, 또는 +8% 이상이면서 RVOL 2배↑나 고점의 90% 위<br>• <b>↘ 꺾임(추정)</b>: +3% 이상 올랐는데 고점 대비 -12% 이상 밀렸고 5분 흐름이 약세거나 VWAP 아래<br>• <b>↗ 반등(추정)</b>: 오늘 저점에서 +5% 이상 올라오고 5분 흐름이 위쪽<br>• <b>📊 거래량 급증</b>: RVOL 5배 이상<br>상태 배지는 종목 카드·상세에 표시되고, 랭킹 탭의 거래량 5배↑·저점 반등 칩으로도 걸러 볼 수 있어요.</div>
         </details>
         <details>
           <summary><span class="ico">🏷️</span>위험 태그·사기 전 체크는 무슨 뜻이에요?<span class="chev">▾</span></summary>
@@ -972,7 +942,7 @@ let trQ=Promise.resolve(), trLast=0;
 function trFetch(url){ const run=trQ.then(async()=>{ const wait=Math.max(0, 300-(Date.now()-trLast)); if(wait) await new Promise(r=>setTimeout(r,wait)); trLast=Date.now(); return fetch(url); }); trQ=run.then(()=>{},()=>{}); return run; }
 function koOf(sym,en){ return KO_NAMES[sym]||koCache[sym]||en||sym; }
 function koClean(k){ return String(k||'').replace(/[,.]?\s*(Inc\.?|Incorporated|Corp\.?|Corporation|Company Limited|Co\.,?\s*Ltd\.?|Ltd\.?|Limited|Holdings?|주식회사|컴퍼니 리미티드|리미티드)\s*$/i,'').replace(/^(주식회사|\(주\))\s*/,'').replace(/\s*(주식회사|\(주\))$/,'').trim(); }
-function rerenderCurrent(){ if(st.tab==='cand') renderCands(); else if(st.tab==='acc') renderAcc(); else if(st.tab==='rank') renderRank(); else if(st.tab==='home') renderHome(); else if(st.tab==='news') renderNewsTab(); else if(st.tab==='after') renderAfter(); }
+function rerenderCurrent(){ if(st.tab==='acc') renderAcc(); else if(st.tab==='rank') renderRank(); else if(st.tab==='home') renderHome(); else if(st.tab==='news') renderNewsTab(); else if(st.tab==='after') renderAfter(); }
 function koWarm(cands){ (cands||[]).forEach(c=>{ if(!c.name||KO_NAMES[c.sym]||koCache[c.sym]||koPending.has(c.sym)) return;
   koPending.add(c.sym);
   trFetch(TR+encodeURIComponent(c.name))
@@ -1939,12 +1909,12 @@ function renderHeader(){
   $('#stCand').textContent=st.cands.length?st.cands.length:'-';
   const cap=todayCaps(); const n=Object.keys(cap).length; $('#stCap').textContent=n; $('#tabCapCnt').textContent=n?n:'';
   const cb=$('#closedBanner');
-  if(st.sess==='closed'){
+  if(cb && st.sess==='closed'){
     const td=lastTradingDate(st.et||etParts(new Date()));
     let ds=(st.lastSessionDate||''+td.y+pad(td.mo)+pad(td.d));
     const dd=(+ds.slice(4,6))+'/'+(+ds.slice(6,8));
     cb.hidden=false; cb.innerHTML='🌙 <b>지금은 미국 장이 쉬는 시간이에요.</b> 마지막 장('+dd+') 결과를 보여주고 있어요. 다음 프리마켓은 한국 시간 18:00에 다시 열어요(서머타임 땐 17:00).';
-  } else cb.hidden=true;
+  } else if(cb) cb.hidden=true;
   $('#updTxt').textContent = st.updated? kstHMS(st.updated)+' 갱신 · 30초마다 자동' : '불러오는 중…';
   // 환율
   const fv=$('#fxVal');
@@ -2021,16 +1991,6 @@ function countryBadgeHtml(cn){
   const x=COUNTRY[cn]; const lb=x?(x[0]+' '+x[1]):('🌐 '+cn);
   return '<span class="sig ccb" title="미국 기업이 아니에요">비미국 · '+esc(lb)+'</span>';
 }
-function renderCands(){
-  const wrap=$('#candList'); const all=filteredCands();
-  if(!all.length){ wrap.innerHTML='<div class="empty">'+(st.cands.length?'조건에 맞는 종목이 없어요. 필터를 바꿔 보세요.':'지금은 눈에 띄는 저가주 후보가 없어요. 30초마다 다시 찾아볼게요.')+'</div>'; $('#moreBtn').hidden=true; return; }
-  const shown=all.slice(0,st.shown);
-  wrap.innerHTML=shown.map((c,i)=>cardHtml(c,i+1)).join('');
-  koWarm(shown);
-  const more=$('#moreBtn');
-  if(all.length>st.shown){ more.hidden=false; more.textContent='더 보기 ('+(all.length-st.shown)+'개)'; } else more.hidden=true;
-}
-
 /* ───────── render: 매집 ───────── */
 function accList(){ return st.cands.filter(c=>c.acc&&c.acc.score>=30).slice().sort((a,b)=>b.acc.score-a.acc.score||b.score-a.score); }
 function accCardHtml(c,rank){
@@ -2083,6 +2043,16 @@ function rankCardHtml(tv,rank,pct,vol){
 }
 function renderRank(){
   const el=$('#rankList'); const kind=st.rankKind;
+  if(kind==='vol5'||kind==='reb'){
+    let list=st.cands.slice();
+    if(kind==='vol5') list=list.filter(c=>c.relAdj>=5).sort((a,b)=>b.relAdj-a.relAdj||b.pct-a.pct);
+    else list=list.filter(c=>c.reb>=0.05).sort((a,b)=>b.reb-a.reb||b.pct-a.pct);
+    if(!list.length){ el.innerHTML='<div class="empty">'+(kind==='vol5'?'지금 거래량이 평소의 5배 넘는 종목이 없어요.':'지금 저점에서 반등 중인 종목이 없어요.')+'<br>30초마다 자동으로 다시 찾아요.</div>'; return; }
+    const top=list.slice(0,25);
+    el.innerHTML=top.map((c,i)=>cardHtml(c,i+1)).join('');
+    koWarm(top);
+    return;
+  }
   if(kind==='now'){
     const rows=nowRows();
     if(!rows.length){ el.innerHTML='<div class="empty">지금 오르는 $5 미만 종목이 없어요. 프리·애프터장에는 거래가 얇아 잠시 뒤 다시 찾아볼게요.<br>30초마다 자동으로 다시 찾아요.</div>'; return; }
@@ -3582,7 +3552,6 @@ async function refresh(full){
     fetchMood(false);
     renderAll();
   }catch(err){
-    if(!st.cands.length){ const el=$('#candList'); if(el) el.innerHTML='<div class="empty">무료 데이터를 못 불러왔어요.<br>잠시 뒤 ↻ 버튼을 눌러 다시 시도해 주세요.</div>'; }
     console.warn('refresh error',err);
   }finally{ refreshing=false; setBusy(false); renderHeader(); }
 }
@@ -3598,7 +3567,7 @@ async function loadBarsFor(cs){
   st.cands.sort((a,b)=>b.score-a.score||b.pct-a.pct);
 }
 function setBusy(b){ st.busy=b; const btn=$('#refBtn'); if(btn) btn.classList.toggle('spin',!!b); }
-function renderAll(){ renderHeader(); if(st.tab==='home') renderHome(); else if(st.tab==='cand') renderCands(); else if(st.tab==='acc') renderAcc(); else if(st.tab==='rank') renderRank(); else if(st.tab==='cap') renderCap(); else if(st.tab==='news') renderNewsTab(); else if(st.tab==='after') renderAfter(); renderAlertBar(); tickCd(); }
+function renderAll(){ renderHeader(); if(st.tab==='home') renderHome(); else if(st.tab==='acc') renderAcc(); else if(st.tab==='rank') renderRank(); else if(st.tab==='cap') renderCap(); else if(st.tab==='news') renderNewsTab(); else if(st.tab==='after') renderAfter(); renderAlertBar(); tickCd(); }
 async function refreshCoins(){
   if(st.coinBusy) return; st.coinBusy=true;
   try{ const d=await getJson(API.cg); if(Array.isArray(d)&&d.length){ st.coins=d; st.coinsAt=Date.now(); renderCoins(); } }
@@ -3613,24 +3582,17 @@ $('#soundBtn').addEventListener('click',()=>{
   const b=$('#soundBtn'); b.textContent=st.sound?'🔔':'🔕'; b.classList.toggle('on',st.sound);
   if(st.sound){ try{ if(!ac) ac=new (window.AudioContext||window.webkitAudioContext)(); if(ac&&ac.state==='suspended') ac.resume(); }catch(e){} toast('🔔 새 종목이 포착되면 소리로 알려드려요'); }
 });
-$('#sortChips').addEventListener('click',e=>{ const b=e.target.closest('[data-sort]'); if(!b) return; st.sort=b.dataset.sort; $$('#sortChips .chip').forEach(x=>x.classList.toggle('on',x===b)); st.shown=10; renderCands(); });
-$('#filtChips').addEventListener('click',e=>{ const b=e.target.closest('[data-f]'); if(!b) return; st.filt=b.dataset.f; $$('#filtChips .chip').forEach(x=>x.classList.toggle('on',x===b)); st.shown=10; renderCands(); });
 $('#rankChips').addEventListener('click',e=>{ const b=e.target.closest('[data-rk]'); if(!b) return; st.rankKind=b.dataset.rk; $$('#rankChips .chip').forEach(x=>x.classList.toggle('on',x===b)); renderRank(); });
-$('#stateChips').addEventListener('click',e=>{ const b=e.target.closest('[data-sf]'); if(!b) return; st.stateFilt=b.dataset.sf; $$('#stateChips .chip').forEach(x=>x.classList.toggle('on',x===b)); st.shown=10; renderCands(); });
 $('#homeLive').addEventListener('click',e=>{ const c=e.target.closest('[data-sym]'); if(c) openSheet(c.dataset.sym); });
 $('#homeNow').addEventListener('click',e=>{ const b=e.target.closest('[data-gorank]'); if(b){ st.rankKind=b.dataset.gorank; $$('#rankChips .chip').forEach(x=>x.classList.toggle('on',x.dataset.rk===st.rankKind)); switchTab('rank'); return; } const c=e.target.closest('[data-sym]'); if(c) openSheet(c.dataset.sym); });
 $('#alertBar').addEventListener('click',e=>{ const c=e.target.closest('[data-sym]'); if(c) openSheet(c.dataset.sym); });
-$('#moreBtn').addEventListener('click', async ()=>{ const before=st.shown; st.shown=Math.min(120, st.shown+20); renderCands();
-  const need=filteredCands().slice(before, st.shown).filter(c=>!c.intra).slice(0,12);
-  if(need.length){ await loadBarsFor(need); renderCands(); } });
 $('#tabs').addEventListener('click',e=>{ const b=e.target.closest('[data-tab]'); if(!b) return; switchTab(b.dataset.tab); });
 function switchTab(t){ st.tab=t; $$('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.tab===t));
-  ['home','news','after','cand','acc','rank','cap','coin','guide','book'].forEach(k=>{ const s=$('#tab-'+k); if(s) s.hidden=(k!==t); });
+  ['home','news','after','acc','rank','cap','coin','guide','book'].forEach(k=>{ const s=$('#tab-'+k); if(s) s.hidden=(k!==t); });
   const tb=$('#tabs'), onb=$('#tabs button.on'); if(tb&&onb){ try{ tb.scrollLeft=Math.max(0,onb.offsetLeft-(tb.clientWidth-onb.offsetWidth)/2); }catch(e){} }
   if(t==='home'){ renderHome(); loadMarketNews(false); }
   else if(t==='news'){ renderNewsTab(); loadNewsTab(false); }
   else if(t==='after'){ renderAfter(); loadAfterTab(false); }
-  else if(t==='cand') renderCands();
   else if(t==='acc') renderAcc();
   else if(t==='rank') renderRank();
   else if(t==='cap') renderCap();
@@ -3641,7 +3603,6 @@ function switchTab(t){ st.tab=t; $$('#tabs button').forEach(x=>x.classList.toggl
 $('#capSum').addEventListener('click',e=>{ const b=e.target.closest('[data-crit]'); if(!b) return; st.crit=+b.dataset.crit; try{localStorage.setItem(LS.crit,st.crit);}catch(e){} renderCap(); renderHeader(); });
 $('#capDateChips').addEventListener('click',e=>{ const b=e.target.closest('[data-cd]'); if(!b) return; st.capDate=b.dataset.cd; renderCap(); });
 $('#capSessChips').addEventListener('click',e=>{ const b=e.target.closest('[data-cs]'); if(!b) return; st.capSess=b.dataset.cs; $$('#capSessChips .chip').forEach(x=>x.classList.toggle('on',x===b)); renderCap(); });
-$('#candList').addEventListener('click',e=>{ const card=e.target.closest('[data-sym]'); if(card) openSheet(card.dataset.sym); });
 $('#capList').addEventListener('click',e=>{ const card=e.target.closest('[data-sym]'); if(card) openSheet(card.dataset.sym); });
 $('#accList').addEventListener('click',e=>{ const card=e.target.closest('[data-sym]'); if(card) openSheet(card.dataset.sym); });
 $('#rankList').addEventListener('click',e=>{ const card=e.target.closest('[data-sym]'); if(card) openSheet(card.dataset.sym); });
