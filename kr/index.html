@@ -850,12 +850,11 @@
 #tab-journal .big .unit{font-size:.6em;font-weight:600;color:var(--ink-soft);margin-left:2px}
 #tab-journal .big.up{color:var(--red)}
 #tab-journal .big.down{color:var(--blue)}
-#tab-journal .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px;margin-top:14px}
+#tab-journal .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px;margin-top:14px}
 #tab-journal .sl{font-size:12px;color:var(--ink-soft)}
 #tab-journal .sv{font-size:16.5px;font-weight:700;margin-top:1px;letter-spacing:-.01em;white-space:nowrap}
 #tab-journal .sv.up{color:var(--red)}
 #tab-journal .sv.down{color:var(--blue)}
-#tab-journal .sv.warn{color:var(--amber)}
 #tab-journal .chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
 #tab-journal .chip{appearance:none;border:0;background:var(--paper-2);color:var(--ink-soft); font:inherit;font-size:13px;font-weight:600;border-radius:999px; min-height:44px;padding:0 11px;cursor:pointer;transition:transform .12s ease-out;white-space:nowrap;}
 #tab-journal .chip:active{transform:scale(.97)}
@@ -882,7 +881,6 @@
 #tab-journal .tbadges{margin-left:auto;display:flex;gap:5px;flex:0 0 auto;flex-wrap:wrap;justify-content:flex-end}
 #tab-journal .bd{font-size:11.5px;font-weight:600;border-radius:6px;padding:2px 6px;color:var(--ink-soft);background:var(--fill);white-space:nowrap}
 #tab-journal .bd.rev{color:var(--green)}
-#tab-journal .bd.vio{color:var(--amber)}
 #tab-journal .up{color:var(--red)}
 #tab-journal .down{color:var(--blue)}
 #tab-journal .tdetail{padding:0 16px 14px}
@@ -893,9 +891,6 @@
 #tab-journal .dtl{flex:0 0 52px;font-size:12px;color:var(--ink-soft);padding-top:3px}
 #tab-journal .dtags{display:flex;flex-wrap:wrap;gap:5px;min-width:0}
 #tab-journal .tg{font-size:12px;font-weight:600;background:var(--fill);color:var(--ink);border-radius:6px;padding:2px 7px}
-#tab-journal .drule{font-size:12.5px;font-weight:600;margin-top:10px}
-#tab-journal .drule.miss{color:var(--amber)}
-#tab-journal .drule.ok{color:var(--green)}
 #tab-journal .dmemo{margin-top:10px;font-size:14.5px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
 #tab-journal .rv{margin-top:14px}
 #tab-journal .rvh{font-family:Jua,-apple-system,sans-serif;font-size:17px;display:flex;align-items:baseline;gap:6px}
@@ -982,11 +977,9 @@
 #tab-journal .scap + .srow{border-top:0}
 #tab-journal .srow:first-of-type{border-top:0}
 #tab-journal .warn{margin-top:0;font-size:inherit;line-height:inherit}
-#tab-journal .sv.warn{color:var(--amber)}
 #tab-journal .btn-primary,#tab-journal .btn-ink,#tab-journal .chip.on,#tab-journal .tjtab.on,#tab-journal .seg button.on,#tab-journal .tgchip.on{background:linear-gradient(135deg,#6d675c,#0d9488);color:#ffffff;font-weight:900}
 #tab-journal .btn-2.danger{background:var(--red);color:#ffffff;font-weight:800}
 #tab-journal .bd.rev{color:var(--green)}
-#tab-journal .bd.vio{color:var(--amber)}
 #tab-journal .up,#tab-journal .big.up,#tab-journal .sv.up,#tab-journal .sval.up,#tab-journal .cval.up{color:var(--red)}
 #tab-journal .down,#tab-journal .big.down,#tab-journal .sv.down,#tab-journal .sval.down,#tab-journal .cval.down{color:var(--blue)}
 #tab-journal .tg{color:var(--tx)}
@@ -1225,7 +1218,6 @@
           <div class="stat"><div class="sl">총 거래</div><div class="sv" id="sCount">0건</div></div>
           <div class="stat"><div class="sl">승률</div><div class="sv" id="sWin">—</div></div>
           <div class="stat"><div class="sl">평균 수익률</div><div class="sv" id="sAvg">—</div></div>
-          <div class="stat"><div class="sl">규칙 위반</div><div class="sv" id="sViol">0건</div></div>
           <div class="stat"><div class="sl">복기 완료</div><div class="sv" id="sReview">0건</div></div>
         </div>
       </section>
@@ -1235,7 +1227,6 @@
         <button type="button" class="chip" data-f="profit">수익</button>
         <button type="button" class="chip" data-f="loss">손실</button>
         <button type="button" class="chip" data-f="noreview">복기 전</button>
-        <button type="button" class="chip" data-f="viol">규칙 위반</button>
       </div>
 
       <div class="tjtabs" role="tablist" aria-label="보기">
@@ -1309,13 +1300,6 @@
 
         <div class="fl">감정 · 실수 <small>여러 개 고를 수 있어요</small></div>
         <div class="tagset" id="fEmotions"></div>
-
-        <div class="fl">룰북 3가지 <small>체크 안 하면 규칙 위반으로 셈</small></div>
-        <div id="fRules">
-          <label class="check"><input type="checkbox" data-r="three"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ctext">3숫자 적었다</span></label>
-          <label class="check"><input type="checkbox" data-r="stop"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ctext">손절 걸었다</span></label>
-          <label class="check"><input type="checkbox" data-r="twice"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ctext">하루 2회 안에</span></label>
-        </div>
 
         <label class="fl" for="fMemo">메모</label>
         <textarea class="fi ta" id="fMemo" rows="3" placeholder="매수 이유 한 줄, 그때 생각…"></textarea>
@@ -2392,7 +2376,6 @@ document.addEventListener('visibilitychange',function(){ if(document.hidden) ret
   var PREFIX = 'tj:trade:';
   var REASONS = ['급등주', '설거지', '매집', '관찰', '뉴스', '호재', '급락 반등'];
   var EMOTIONS = ['계획대로', '충동매수', '늦은손절', '욕심', '조기익절'];
-  var RULE_KEYS = ['three', 'stop', 'twice'];
 
   var state = { filter: 'all', tab: 'list', expanded: null, editing: null, pendingDel: null, delTimer: null, lastFx: '' };
   var records = [];
@@ -2406,7 +2389,7 @@ document.addEventListener('visibilitychange',function(){ if(document.hidden) ret
   var fName = $('fName'), fHold = $('fHold'), fBuyDate = $('fBuyDate'), fSellDate = $('fSellDate');
   var fBuy = $('fBuy'), fSell = $('fSell'), fQty = $('fQty'), fFx = $('fFx');
   var fMemo = $('fMemo'), fErr = $('fErr'), fCalc = $('fCalc');
-  var fReasons = $('fReasons'), fEmotions = $('fEmotions'), fRules = $('fRules');
+  var fReasons = $('fReasons'), fEmotions = $('fEmotions');
   var fMarket = $('fMarket');
 
   /* ---------- helpers ---------- */
@@ -2481,7 +2464,6 @@ document.addEventListener('visibilitychange',function(){ if(document.hidden) ret
   }
   function normalize(r){
     var rv = (r.review && typeof r.review === 'object') ? r.review : {};
-    var ru = (r.rules && typeof r.rules === 'object') ? r.rules : {};
     var sell = (r.sell === null || r.sell === undefined || r.sell === '') ? null : num(r.sell);
     var fx = (r.fx === null || r.fx === undefined || r.fx === '') ? null : num(r.fx);
     return {
@@ -2497,7 +2479,6 @@ document.addEventListener('visibilitychange',function(){ if(document.hidden) ret
       fx: fx,
       reasons: Array.isArray(r.reasons) ? r.reasons.map(String) : [],
       emotions: Array.isArray(r.emotions) ? r.emotions.map(String) : [],
-      rules: { three: !!ru.three, stop: !!ru.stop, twice: !!ru.twice },
       memo: String(r.memo == null ? '' : r.memo),
       review: { good: String(rv.good == null ? '' : rv.good), regret: String(rv.regret == null ? '' : rv.regret), next: String(rv.next == null ? '' : rv.next) },
       createdAt: num(r.createdAt) || 0,
@@ -2555,33 +2536,23 @@ document.addEventListener('visibilitychange',function(){ if(document.hidden) ret
     }
     return (r.sell - r.buy) * r.qty;
   }
-  function isViol(r){ return !(r.rules.three && r.rules.stop && r.rules.twice); }
   function isReviewed(r){
     var v = r.review;
     return !!(v.good.trim() || v.regret.trim() || v.next.trim());
-  }
-  function missedRules(r){
-    var out = [];
-    if (!r.rules.three) out.push('3숫자 적었다');
-    if (!r.rules.stop) out.push('손절 걸었다');
-    if (!r.rules.twice) out.push('하루 2회 안에');
-    return out;
   }
   function filtered(){
     return records.filter(function(r){
       if (state.filter === 'profit'){ var p = pnlOf(r); return p !== null && p > 0; }
       if (state.filter === 'loss'){ var q = pnlOf(r); return q !== null && q < 0; }
       if (state.filter === 'noreview') return !isReviewed(r);
-      if (state.filter === 'viol') return isViol(r);
       return true;
     });
   }
 
   /* ---------- summary ---------- */
   function renderSummary(){
-    var total = 0, closed = 0, wins = 0, pctSum = 0, pctN = 0, viol = 0, rev = 0;
+    var total = 0, closed = 0, wins = 0, pctSum = 0, pctN = 0, rev = 0;
     records.forEach(function(r){
-      if (isViol(r)) viol++;
       if (isReviewed(r)) rev++;
       var p = pnlOf(r), pc = pctOf(r);
       if (p !== null){ total += p; closed++; if (p > 0) wins++; }
@@ -2602,9 +2573,6 @@ document.addEventListener('visibilitychange',function(){ if(document.hidden) ret
       avgEl.textContent = '—';
       avgEl.className = 'sv';
     }
-    var vEl = $('sViol');
-    vEl.textContent = viol + '건';
-    vEl.className = 'sv' + (viol > 0 ? ' warn' : '');
     $('sReview').textContent = rev + '건';
   }
 
@@ -2635,7 +2603,6 @@ document.addEventListener('visibilitychange',function(){ if(document.hidden) ret
     var badges = isReviewed(r)
       ? '<span class="bd rev">복기 완료</span>'
       : '<span class="bd">복기 전</span>';
-    if (isViol(r)) badges += '<span class="bd vio">규칙 위반</span>';
 
     var html = '<article class="trade" data-id="' + esc(r.id) + '">' +
       '<button type="button" class="trow" aria-expanded="' + (open ? 'true' : 'false') + '">' +
@@ -2668,11 +2635,6 @@ document.addEventListener('visibilitychange',function(){ if(document.hidden) ret
       html += '<div class="dtagline"><span class="dtl">감정·실수</span><span class="dtags">' +
         r.emotions.map(function(t){ return '<span class="tg">' + esc(t) + '</span>'; }).join('') + '</span></div>';
     }
-
-    var miss = missedRules(r);
-    html += miss.length
-      ? '<div class="drule miss">빠진 룰 · ' + esc(miss.join(', ')) + '</div>'
-      : '<div class="drule ok">룰북 3가지 모두 체크</div>';
 
     if (r.memo.trim()){
       html += '<div class="dmemo">' + esc(r.memo) + '</div>';
@@ -2939,19 +2901,6 @@ document.addEventListener('visibilitychange',function(){ if(document.hidden) ret
       return '<button type="button" class="tgchip' + (form.emotions.indexOf(t) >= 0 ? ' on' : '') + '" data-e="' + esc(t) + '">' + esc(t) + '</button>';
     }).join('');
   }
-  function setRuleChecks(rules){
-    var ins = fRules.querySelectorAll('input');
-    for (var i = 0; i < ins.length; i++){
-      var k = ins[i].getAttribute('data-r');
-      ins[i].checked = !!(rules && rules[k]);
-    }
-  }
-  function getRuleChecks(){
-    var out = { three: false, stop: false, twice: false };
-    var ins = fRules.querySelectorAll('input');
-    for (var i = 0; i < ins.length; i++) out[ins[i].getAttribute('data-r')] = ins[i].checked;
-    return out;
-  }
 
   function updateFormUI(){
     var us = form.market === 'us';
@@ -3011,7 +2960,6 @@ document.addEventListener('visibilitychange',function(){ if(document.hidden) ret
     fFx.value = r ? (r.fx ? String(r.fx) : '') : (state.lastFx && form.market === 'us' ? state.lastFx : '');
     fMemo.value = r ? r.memo : '';
     fErr.textContent = '';
-    setRuleChecks(r ? r.rules : null);
     renderTagChips();
     updateFormUI();
     updateCalc();
@@ -3058,7 +3006,7 @@ document.addEventListener('visibilitychange',function(){ if(document.hidden) ret
         id: old.id, name: name, market: form.market, buyDate: buyDate, sellDate: sellDate, hold: form.hold,
         buy: b, sell: s, qty: q, fx: (us && fx > 0) ? fx : null,
         reasons: form.reasons.slice(), emotions: form.emotions.slice(),
-        rules: getRuleChecks(), memo: fMemo.value.replace(/\s+$/, ''),
+        memo: fMemo.value.replace(/\s+$/, ''),
         review: old.review, createdAt: old.createdAt || now, updatedAt: now
       });
     } else {
@@ -3066,7 +3014,7 @@ document.addEventListener('visibilitychange',function(){ if(document.hidden) ret
         id: newId(), name: name, market: form.market, buyDate: buyDate, sellDate: sellDate, hold: form.hold,
         buy: b, sell: s, qty: q, fx: (us && fx > 0) ? fx : null,
         reasons: form.reasons.slice(), emotions: form.emotions.slice(),
-        rules: getRuleChecks(), memo: fMemo.value.replace(/\s+$/, ''),
+        memo: fMemo.value.replace(/\s+$/, ''),
         review: { good: '', regret: '', next: '' }, createdAt: now, updatedAt: now
       });
     }
