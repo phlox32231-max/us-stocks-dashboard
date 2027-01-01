@@ -728,6 +728,43 @@
   .clcBtns{display:flex;gap:7px;margin-top:10px}
   .clcBtns button{flex:1;height:42px;border:0;border-radius:12px;background:var(--blue);color:#fff;font:inherit;font-size:13px;font-weight:900;cursor:pointer}
   .clcBtns button.ghost{background:#eef1f6;color:var(--tx2)}
+
+  /* ══════ 🔎 스크리닝 (단타맵식 6분류) ══════ */
+  .scrHead{display:flex;align-items:center;gap:8px;padding:11px 14px 0}
+  .scrHead .ttl{display:flex;align-items:baseline;gap:7px;min-width:0;flex:1}
+  .scrHead h2{margin:0;font-size:17px;font-weight:900;letter-spacing:-.02em;white-space:nowrap}
+  .scrSum{font-size:11px;color:var(--tx3);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .scrCopyBtn{flex:0 0 auto;border:0;border-radius:10px;background:rgba(109,103,92,.12);color:#5b554a;font:inherit;font-size:11.5px;font-weight:900;padding:7px 10px;cursor:pointer;white-space:nowrap}
+  .scrCopyBtn:active{background:rgba(109,103,92,.22)}
+  .scrCats{display:flex;gap:5px;overflow-x:auto;padding:9px 14px 2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .scrCats::-webkit-scrollbar{display:none}
+  .scrCat{flex:0 0 auto;border:0;background:#eef1f6;color:#344054;font:inherit;font-size:12.5px;font-weight:900;border-radius:999px;padding:8px 13px;cursor:pointer;white-space:nowrap}
+  .scrCat.on{background:linear-gradient(135deg,#6d675c,#0d9488);color:#fff}
+  .scrRow2{display:flex;gap:5px;overflow-x:auto;padding:7px 14px 0;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .scrRow2::-webkit-scrollbar{display:none}
+  .scrChip{flex:0 0 auto;border:0;border-radius:999px;background:#eef1f6;color:#344054;font:inherit;font-size:11px;font-weight:800;padding:5px 9px;cursor:pointer;white-space:nowrap}
+  .scrChip.on{background:#1f2937;color:#fff}
+  .scrChip .n{font-weight:800;opacity:.65;margin-left:3px}
+  .scrList{padding:8px 14px 0;display:flex;flex-direction:column;gap:5px}
+  .scrRow{display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 11px;cursor:pointer;box-shadow:0 1px 0 rgba(16,24,40,.02)}
+  .scrRow:active{background:#f2f4f8}
+  .scrBadge{flex:0 0 auto;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;letter-spacing:-.02em}
+  .scrMid{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px}
+  .scrName{font-size:14px;font-weight:900;letter-spacing:-.01em;line-height:1.25;display:flex;align-items:center;gap:5px;min-width:0}
+  .scrName .nmT{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+  .scrName .tk{flex:0 0 auto;font-style:normal;font-size:10px;font-weight:800;color:var(--tx3);background:#eef1f6;border-radius:6px;padding:1px 5px}
+  .scrTags{display:flex;gap:4px;flex-wrap:nowrap;overflow:hidden}
+  .scrTag{font-size:10px;font-weight:800;padding:1px 6px;border-radius:6px;background:#eef1f6;color:#475467;white-space:nowrap;line-height:1.5;margin:0}
+  .scrTag.wn{background:rgba(224,43,43,.11);color:#b42318}
+  .scrTag.ht{background:rgba(180,83,9,.11);color:#b45309}
+  .scrTag.pu{background:rgba(224,43,43,.10);color:#b42318}
+  .scrTag.dn{background:rgba(37,99,235,.10);color:#2563eb}
+  .scrTag.sp{background:rgba(109,103,92,.14);color:#6d675c}
+  .scrTag.kk{background:rgba(13,148,136,.11);color:#0f766e}
+  .scrRight{flex:0 0 auto;text-align:right;display:flex;flex-direction:column;align-items:flex-end;line-height:1.2;gap:1px}
+  .scrPx{font-size:12.5px;font-weight:900;letter-spacing:-.01em;color:var(--tx);font-variant-numeric:tabular-nums}
+  .scrPct{font-size:13.5px;font-weight:900;font-variant-numeric:tabular-nums}
+  .scrCopyBox{margin:8px 14px 0;background:#f8fafc;border:1px dashed rgba(109,103,92,.35);border-radius:12px;padding:8px 10px;font-size:12px;color:#1d2939;line-height:1.5;word-break:break-word;user-select:text;-webkit-user-select:text}
 </style>
 </head>
 <body>
@@ -860,23 +897,24 @@
     </section>
 
     <section id="tab-scre" hidden>
-      <div class="filters">
-        <div class="chips" id="screFilt">
-          <button class="chip on" data-sf="all">전체</button>
-          <button class="chip" data-sf="surge">🔥 급등 +20%↑</button>
-          <button class="chip" data-sf="vol5">📊 거래량 5배↑</button>
-          <button class="chip" data-sf="sq">🩳 공매도 위험</button>
-          <button class="chip" data-sf="news">📰 호재 뉴스</button>
-          <button class="chip" data-sf="risk">⚠️ 위험 태그</button>
-        </div>
-        <div class="chips" id="screSort">
-          <button class="chip on" data-ss="sup">💰 수급 점수순</button>
-          <button class="chip" data-ss="pct">🚀 등락률순</button>
-          <button class="chip" data-ss="turn">💵 거래대금순</button>
-        </div>
+      <div class="scrHead">
+        <div class="ttl"><h2>스크리닝</h2><span class="scrSum" id="scrSum">오늘 등락률 순 · 페니주 전체</span></div>
+        <button type="button" id="scrCopy" class="scrCopyBtn">조건 가져가기</button>
       </div>
-      <div id="screList" class="cards"></div>
-      <p class="foot">오늘 오르는 미국 저가주($0.30~$10)를 <b>일봉 수급 점수</b>로 거른 스크리너예요. 수급 점수 = 거래량 축적(10일/60일 평균 거래량 비) 30 · 자금 흐름(MoneyFlow 0~100) 25 · 주간 흐름 20 · 월간 흐름 15 · 52주 고점 대비 자리 10. 공매도 위험은 공매도 잔고·상환일수 기준 점수예요. 30초마다 갱신되고, 트레이딩뷰 무료 데이터라 약 15분 늦을 수 있어요.</p>
+      <div class="scrCopyBox" id="scrCopyBox" hidden></div>
+      <div class="scrCats" id="scrCats">
+        <button type="button" class="scrCat on" data-sc="surge">급등</button>
+        <button type="button" class="scrCat" data-sc="money">돈 들어온</button>
+        <button type="button" class="scrCat" data-sc="short">공매도</button>
+        <button type="button" class="scrCat" data-sc="risk">위험</button>
+        <button type="button" class="scrCat" data-sc="news">뉴스·공시</button>
+        <button type="button" class="scrCat" data-sc="scre">스크리너</button>
+      </div>
+      <div class="scrRow2" id="scrSubs" hidden></div>
+      <div class="scrRow2" id="scrSorts"></div>
+      <div id="scrNews"></div>
+      <div id="screList" class="scrList"></div>
+      <p class="foot" id="scrFoot">미국 저가주($0.30~$10) 기준이에요. <b>급등</b>은 오늘 오르는 종목, <b>돈 들어온</b>은 RVOL(거래량 10일 평균 대비) 2배↑ · 거래대금 $30만↑, <b>공매도</b>는 공매도 잔고·상환일수·상승률·회전율을 합산한 스퀴즈 점수 45↑(Yahoo 공개 데이터, 월 2회 공시라 값이 없으면 확인 불가), <b>위험</b>은 병합·설거지·희석·상장 경고 등 위험 태그, <b>뉴스·공시</b>는 최근 뉴스·SEC 공시 이벤트, <b>스크리너</b>는 일봉 수급 점수 기준이에요. 수급 점수 = 거래량 축적(10일/60일 평균 거래량 비) 30 · 자금 흐름(MoneyFlow 0~100) 25 · 주간 흐름 20 · 월간 흐름 15 · 52주 고점 대비 자리 10. 30초마다 갱신되고, 트레이딩뷰·CNBC 무료 데이터라 약 15분 늦을 수 있어요. 투자 권유가 아니에요.</p>
     </section>
 
     <section id="tab-rank" hidden>
@@ -2233,8 +2271,30 @@ function rankRows(kind){
   for(const sym of syms){ const tv=st.tvRows.get(sym); if(tv) out.push(tv); }
   return out;
 }
-/* ───────── 🔎 스크리너 ───────── */
-const SC={filt:'all', sort:'sup'};
+/* ───────── 🔎 스크리닝 (단타맵식 6분류) ───────── */
+const SC={cat:'surge', sort:'up', sub:{surge:'gain', scre:'all'}, date:null, q:''};
+const SCR_CATS=[
+  {k:'surge', label:'급등', sort:'up'},
+  {k:'money', label:'돈 들어온', sort:'turn'},
+  {k:'short', label:'공매도', sort:'score'},
+  {k:'risk', label:'위험', sort:'up'},
+  {k:'news', label:'뉴스·공시', sort:'up'},
+  {k:'scre', label:'스크리너', sort:'score'}
+];
+const SCR_SORTS=[{k:'detect',label:'감지순'},{k:'up',label:'오른 순'},{k:'down',label:'내린 순'},{k:'turn',label:'거래대금'},{k:'vol',label:'거래량'}];
+const SCR_SORT_SUM={detect:'감지순',up:'오늘 등락률 순',down:'오늘 내린 순',turn:'거래대금 순',vol:'거래량 순'};
+const SCR_SUBS={
+  surge:[['gain','급등'],['date','날짜별 순위']],
+  scre:[['all','전체'],['surge20','급등 +20%↑'],['vol5','거래량 5배↑'],['hi','고점 임박'],['sup60','수급 60↑']]
+};
+const SCR_SUB_SUM={gain:'페니주 전체', date:'포착 기록', all:'페니주 전체', surge20:'급등 +20%↑', vol5:'거래량 5배↑', hi:'고점 임박', sup60:'수급 60↑'};
+const SCR_PAL=[['#e8f0fe','#1d4ed8'],['#fde8e8','#b42318'],['#e6f7f1','#0f766e'],['#fef3c7','#92400e'],['#ede9fe','#5b21b6'],['#e0f2fe','#0369a1'],['#fce7f3','#9d174d'],['#ecfccb','#3f6212'],['#f1f5f9','#334155'],['#ffedd5','#9a3412'],['#dbeafe','#1e40af'],['#dcfce7','#166534']];
+function scrHash(s){ let h=0; const str=String(s||''); for(let i=0;i<str.length;i++) h=(h*31+str.charCodeAt(i))>>>0; return h; }
+function scrBadgeHtml(sym){
+  const t=String(sym||'').replace(/[^A-Za-z0-9]/g,'').slice(0,2).toUpperCase()||'?';
+  const p=SCR_PAL[scrHash(sym)%SCR_PAL.length];
+  return '<span class="scrBadge" style="background:'+p[0]+';color:'+p[1]+'">'+esc(t)+'</span>';
+}
 function supplyOf(c){
   const tv=c.tv||{};
   const a10=num(tv.average_volume_10d_calc), a60=num(tv.average_volume_60d_calc);
@@ -2248,41 +2308,243 @@ function supplyOf(c){
   if(c.yrhi>0){ const pos=c.px/c.yrhi; s+= pos>=0.9?10:pos>=0.7?8:pos>=0.5?6:pos>=0.3?4:2; }
   return {score:Math.max(0,Math.min(100,Math.round(s))), ratio:ratio, mf:mf, pw:pw, pm:pm, why:why};
 }
-function screCardHtml(r,rank){
-  const c=r.c; const up=c.pct>=0; const sp=r.sp;
-  const badges=[];
-  if(r.ne){ if(r.ne.pos) badges.push('<span class="sig up">📰 '+esc(r.ne.pos.e+' '+r.ne.pos.label)+'</span>'); if(r.ne.neg) badges.push('<span class="sig hot">📰 '+esc(r.ne.neg.e+' '+r.ne.neg.label)+'</span>'); }
-  if(r.sq&&r.sq.score>=45) badges.push('<span class="sig '+(r.sq.score>=70?'risk':'rtag')+'">🩳 공매도 '+r.sq.score+'</span>');
-  if(r.rt&&r.rt.length) badges.push(r.rt.slice(0,2).map(t=>'<span class="sig '+t.cls+'">⚠️ '+esc(t.t)+'</span>').join(''));
-  const momB=momBadgeHtml(c.intra&&c.intra.mom);
-  const stt=stateBadgeHtml(stateInputOf(c),2);
-  const why=sp.why.slice(0,3).map(x=>'<span class="sig accr">'+esc(x)+'</span>').join('');
-  return '<article class="card screcard" data-sym="'+esc(c.sym)+'">'
-    +'<div class="crow"><span class="rank">'+rank+'</span><div class="nm"><b>'+esc(koOf(c.sym,c.name))+' <em class="tk">'+esc(c.sym)+'</em></b><span>'+esc(countryTxt(c.country))+' · 거래대금 '+moneyTxt(c.turnover)+'</span></div>'
-    +'<div class="accbox"><b>'+sp.score+'</b><span>수급 점수</span></div></div>'
-    +'<div class="priceRow"><div class="priceBig">'+usd(c.px)+'</div><div class="priceSub"><span class="won">'+won(c.px)+'</span></div><div class="chgBig '+(up?'u':'d')+'">'+pctTxt(c.pct)+'</div><span class="rkvol">RVOL '+multTxt(c.relAdj)+'</span></div>'
-    +(why||momB||stt||badges.length?'<div class="sigs">'+momB+stt+why+badges.join('')+'</div>':'')
-    +'</article>';
+/* 최근 14일 안 의미 있는 SEC 공시 하나 (포착 기록·위험 태그와 같은 기준) */
+function scrFilEvent(sym){
+  const f=filOf(sym); if(!f||!f.f||!f.f.length) return null;
+  const us=f.f.filter(x=>x.form!=='PRE 14A'&&x.form!=='DEF 14A'&&x.form!=='S-8'&&daysBetween(x.d)<=14);
+  if(!us.length) return null;
+  return us.find(x=>Math.abs(x.sc)>=0.5)||us[0];
 }
-function screRowOf(c){
-  const sp=supplyOf(c); const sq=squeezeOf(c.sym,c.pct,c.vol,c.tv); const rt=riskTags(c.sym,c);
-  let ne=null; try{ const rr=NF.rowsMap[c.sym]; if(rr&&NF.news[c.sym]) ne=newsEval(rr); }catch(e){}
-  return {c:c, sp:sp, sq:sq, rt:rt, ne:ne};
+function scrRowFromC(c){
+  const sp=supplyOf(c);
+  const sq=squeezeOf(c.sym,c.pct,c.vol,c.tv);
+  const rt=riskTags(c.sym,c);
+  let ne=null; try{ const rr=NF.rowsMap[c.sym]; const ns=NF.news[c.sym]; if(rr&&ns&&ns.items&&ns.items.length) ne=newsEval(rr); }catch(e){}
+  const m=metaOf(c.sym);
+  const rvol=(c.relAdj!=null?c.relAdj:(c.rel!=null?c.rel:0));
+  return {c:c, sp:sp, sq:sq, rt:rt, ne:ne, rvol:rvol, lowFloat:!!(m&&m.fl!=null&&m.fl>0&&m.fl<=20e6), fil:scrFilEvent(c.sym)};
+}
+/* 스크리닝 후보 전체: 오늘 후보(st.cands, CNBC 실시간 시세) + 트레이딩뷰 스캔 저가주(하락 종목 포함) */
+function screUniverse(){
+  const out=[]; const seen={};
+  for(const c of st.cands){ if(!c||!c.sym||seen[c.sym]) continue; seen[c.sym]=1; out.push(scrRowFromC(c)); }
+  const sess=st.sess; const ef=elapsedFrac(sess,st.minsNow);
+  for(const [sym,tv] of st.tvRows){
+    if(seen[sym]) continue; if(tv.country==='Israel') continue;
+    let px=num(tv.close), pct=num(tv.change), vol=num(tv.volume);
+    if(px==null||pct==null) continue;
+    const q=st.quotes[sym]; const live=q?liveOf(q,sess):null;
+    if(live&&live.px!=null&&live.pct!=null){ px=live.px; pct=live.pct; if(live.vol!=null) vol=live.vol; }
+    else if(sess==='pre'&&(num(tv.premarket_volume)||0)>0&&num(tv.premarket_change)!=null){ px=num(tv.premarket_close)||px; pct=num(tv.premarket_change); vol=num(tv.premarket_volume)||vol; }
+    else if(sess==='after'&&(num(tv.postmarket_volume)||0)>0&&num(tv.postmarket_change)!=null){ px=num(tv.postmarket_close)||px; pct=num(tv.postmarket_change); vol=num(tv.postmarket_volume)||vol; }
+    if(px==null||pct==null||px<0.3||px>10.01) continue;
+    vol=vol||0;
+    const avg=num(tv.average_volume_10d_calc)||0; const rel=avg?vol/avg:0; const relAdj=avg?vol/(avg*ef):0;
+    const hi=num(tv.high)||px, lo=num(tv.low)||px, op=num(tv.open)||px;
+    const c={sym:sym,name:tv.description||sym,desc:tv.description||'',tv:tv,px:px,pct:pct,vol:vol,rel:rel,relAdj:relAdj,
+      high:Math.max(hi,px),low:Math.min(lo,px),open:op,pos:(hi>0?Math.min(1,px/hi):0),reb:(lo>0?px/lo-1:0),vsOpen:(op>0?px/op-1:0),
+      turnover:vol*px,avg:avg,country:tv.country||'',ex:tv.ex||'',sector:tv.sector||'',mcap:num(tv.market_cap_basic),
+      yrhi:num(tv.price_52_week_high),yrlo:num(tv.price_52_week_low),intra:null,intraCloses:null,score:0,base:0,tvOnly:true,updated:Date.now()};
+    seen[sym]=1; out.push(scrRowFromC(c));
+  }
+  return out;
+}
+/* 감지순: 오늘(없으면 최신) 포착 기록 ts → 1분봉 순간 포착(mom) 최신 ts → 맨 뒤 */
+function scrCapsLatest(){
+  const today=st.capsAll[st.dateKey];
+  if(today&&Object.keys(today).length) return today;
+  const ds=Object.keys(st.capsAll).filter(d=>st.capsAll[d]&&Object.keys(st.capsAll[d]).length).sort().reverse();
+  return ds.length?st.capsAll[ds[0]]:null;
+}
+function scrDetectTs(r){
+  const sym=r.c.sym;
+  const cap=scrCapsNow&&scrCapsNow[sym]?scrCapsNow[sym]:null;
+  if(cap&&cap.ts) return cap.ts;
+  const b=st.bars.get(sym); const intra=(b&&b.intra)||r.c.intra||null;
+  if(intra&&intra.mom&&intra.mom.length){ let mx=0; for(const m of intra.mom){ if(m.ts>mx) mx=m.ts; } if(mx) return mx; }
+  return 0;
+}
+let scrCapsNow=null;
+function scrSortRows(rows, sort, cat){
+  const key=r=>{
+    if(sort==='up') return r.c.pct;
+    if(sort==='down') return -r.c.pct;
+    if(sort==='turn') return r.c.turnover||0;
+    if(sort==='vol') return r.c.vol||0;
+    if(sort==='detect') return r._det||0;
+    if(sort==='score') return (cat==='short'?(r.sq?r.sq.score:-1):r.sp.score);
+    return 0;
+  };
+  if(sort==='detect'){ rows.forEach(r=>{ r._det=scrDetectTs(r); }); }
+  return rows.sort((a,b)=>key(b)-key(a)||b.c.pct-a.c.pct||((b.c.vol||0)-(a.c.vol||0)));
+}
+function scrTagList(r, cat){
+  const c=r.c, t=[]; const add=(s,cls)=>{ if(s&&t.length<4) t.push({t:s,cls:cls||''}); };
+  if(cat==='short'){ if(r.sq) add('스퀴즈 '+r.sq.score, r.sq.score>=70?'wn':'kk'); }
+  if(cat==='scre'){ add('수급 '+r.sp.score, 'sp'); }
+  if(cat==='news'){ if(r.ne){ if(r.ne.pos) add('뉴스 호재','pu'); if(r.ne.neg) add('뉴스 악재','dn'); } if(r.fil) add('공시 '+r.fil.form, r.fil.sc>=0.5?'pu':(r.fil.sc<=-0.5?'dn':'')); }
+  if(cat==='money'){ add('거래대금 '+moneyTxt(c.turnover), ''); add('거래량 '+multTxt(r.rvol), r.rvol>=5?'ht':''); }
+  if(cat==='risk'){ for(const x of r.rt.slice(0,2)) add(x.t, 'wn'); }
+  if(r.sq && r.sq.score>=45 && cat!=='short') add('공매도 '+r.sq.score, r.sq.score>=70?'wn':'kk');
+  const k=c.intra&&c.intra.kick; if(k) add('킥 '+(k.count||1)+'회', 'kk');
+  if(r.lowFloat) add('저유통','');
+  if(r.rvol>=2 && cat!=='money') add('거래량 '+multTxt(r.rvol), r.rvol>=5?'ht':'');
+  if(r.rt&&r.rt.length && cat!=='risk') add(r.rt[0].t, 'wn');
+  if(r.ne && cat!=='news'){ if(r.ne.pos) add('뉴스 호재','pu'); else if(r.ne.neg) add('뉴스 악재','dn'); }
+  if(r.fil && cat!=='news') add('공시 '+r.fil.form, r.fil.sc>=0.5?'pu':(r.fil.sc<=-0.5?'dn':''));
+  return t.slice(0,2);
+}
+function scrRowHtml(r){
+  const c=r.c; const up=c.pct>=0;
+  const name=koOf(c.sym,c.name||c.sym);
+  const tags=(r.tags||[]).map(x=>'<span class="scrTag '+x.cls+'">'+esc(x.t)+'</span>').join('');
+  return '<div class="scrRow" data-sym="'+esc(c.sym)+'">'
+    +scrBadgeHtml(c.sym)
+    +'<div class="scrMid"><div class="scrName"><span class="nmT">'+esc(name)+'</span><em class="tk">'+esc(c.sym)+'</em></div>'
+    +(tags?'<div class="scrTags">'+tags+'</div>':'')
+    +'</div>'
+    +'<div class="scrRight"><b class="scrPx">'+usd(c.px)+'</b><b class="scrPct '+(up?'u':'d')+'">'+pctTxt(c.pct)+'</b></div>'
+    +'</div>';
+}
+function scrRecRowHtml(rec){
+  const sym=rec.sym; const px=(rec.cur!=null?rec.cur:rec.px0);
+  const pct=(rec.curPct!=null?rec.curPct:rec.pct0);
+  const up=(pct==null||pct>=0);
+  const pk=(rec.px0>0)?Math.round((rec.peakPx/rec.px0-1)*100):null;
+  const tags=[];
+  tags.push({t:'포착 '+fmtKst(rec.ts),cls:''});
+  if(rec.score!=null) tags.push({t:'점수 '+rec.score,cls:'sp'});
+  if(rec.relAdj!=null) tags.push({t:'거래량 '+multTxt(rec.relAdj),cls:(rec.relAdj>=5?'ht':'')});
+  if(pk!=null) tags.push({t:'고점 +'+pk+'%',cls:(pk>=st.crit?'pu':'')});
+  const nm=koOf(sym, rec.name||sym);
+  return '<div class="scrRow" data-sym="'+esc(sym)+'">'+scrBadgeHtml(sym)
+    +'<div class="scrMid"><div class="scrName"><span class="nmT">'+esc(nm)+'</span><em class="tk">'+esc(sym)+'</em></div>'
+    +'<div class="scrTags">'+tags.slice(0,2).map(x=>'<span class="scrTag '+x.cls+'">'+esc(x.t)+'</span>').join('')+'</div></div>'
+    +'<div class="scrRight"><b class="scrPx">'+usd(px)+'</b><b class="scrPct '+(up?'u':'d')+'">'+pctTxt(pct)+'</b></div></div>';
+}
+function scrSortList(){
+  const extra=[];
+  if(SC.cat==='short') extra.push({k:'score',label:'스퀴즈 점수'});
+  if(SC.cat==='scre') extra.push({k:'score',label:'수급 점수'});
+  return extra.concat(SCR_SORTS);
+}
+function scrSortLabel(k){
+  if(k==='score') return (SC.cat==='short'?'스퀴즈 점수 순':'수급 점수 순');
+  if(SC.cat==='surge'&&SC.sub.surge==='date'){
+    if(k==='up') return '그날 등락률 순';
+    if(k==='down') return '그날 내린 순';
+    if(k==='turn') return '감지순(기록에 거래대금 없음)';
+  }
+  return SCR_SORT_SUM[k]||k;
+}
+function scrCondSum(){
+  const cat=SC.cat;
+  if(cat==='surge'){ if(SC.sub.surge==='date'){ const d=SC.date||''; return (d?d.slice(5).replace('-','/'):'')+' 포착 기록'; } return SCR_SUB_SUM.gain; }
+  if(cat==='money') return '거래량 2배↑ · 거래대금 $30만↑';
+  if(cat==='short') return '스퀴즈 45점↑';
+  if(cat==='risk') return '위험 태그';
+  if(cat==='news') return '뉴스·공시';
+  if(cat==='scre') return SCR_SUB_SUM[SC.sub.scre]||'페니주 전체';
+  return '';
+}
+function scrCapDates(){
+  return Object.keys(st.capsAll).filter(d=>st.capsAll[d]&&Object.keys(st.capsAll[d]).length).sort().reverse();
+}
+function renderScreChrome(capDates){
+  $$('#scrCats .scrCat').forEach(b=>b.classList.toggle('on', b.dataset.sc===SC.cat));
+  const sum=$('#scrSum'); if(sum) sum.textContent=scrSortLabel(SC.sort)+' · '+scrCondSum();
+  const subEl=$('#scrSubs');
+  if(subEl){
+    let h='';
+    if(SC.cat==='surge'){
+      h+=SCR_SUBS.surge.map(([k,lb])=>'<button type="button" class="scrChip'+(SC.sub.surge===k?' on':'')+'" data-sb="'+k+'">'+esc(lb)+'</button>').join('');
+      if(SC.sub.surge==='date'){
+        h+=(capDates||[]).map(d=>'<button type="button" class="scrChip'+(SC.date===d?' on':'')+'" data-sd="'+esc(d)+'">'+esc(d.slice(5).replace('-','/'))+'</button>').join('');
+      }
+    } else if(SC.cat==='scre'){
+      h+=SCR_SUBS.scre.map(([k,lb])=>'<button type="button" class="scrChip'+(SC.sub.scre===k?' on':'')+'" data-sb="'+k+'">'+esc(lb)+'</button>').join('');
+    }
+    subEl.innerHTML=h; subEl.hidden=!h;
+  }
+  const so=$('#scrSorts');
+  if(so) so.innerHTML=scrSortList().map(x=>'<button type="button" class="scrChip'+(SC.sort===x.k?' on':'')+'" data-ss="'+x.k+'">'+esc(x.label)+'</button>').join('');
+}
+function scrEmptyMsg(){
+  const cat=SC.cat;
+  if(cat==='surge') return '지금 오르는 저가주가 없어요.<br>30초마다 다시 찾아요.';
+  if(cat==='money') return '거래량이 평소의 2배 이상이고 거래대금 $30만 이상인 종목이 없어요.<br>30초마다 다시 찾아요.';
+  if(cat==='short') return '공매도 스퀴즈 점수 45 이상인 종목이 없거나 공매도 잔고 데이터가 없어 <b>확인 불가</b>예요.';
+  if(cat==='risk') return '위험 태그(병합·설거지·희석·상장 경고 등)가 붙은 종목이 없어요.';
+  if(cat==='news') return '최근 뉴스(NF)나 14일 안 SEC 공시 이벤트가 잡힌 종목이 없어요.';
+  return '조건에 맞는 종목이 없어요.<br>30초마다 다시 찾아요.';
+}
+function renderScreDates(capDates){
+  const el=$('#screList'); if(!el) return;
+  if(!capDates.length){ el.innerHTML='<div class="empty">아직 포착 기록이 없어요.<br>장중에 신호가 잡히면 날짜별로 여기에 쌓여요. (📡 포착 탭과 같은 기록)</div>'; return; }
+  if(!SC.date||capDates.indexOf(SC.date)<0) SC.date=capDates[0];
+  const recs=Object.values(st.capsAll[SC.date]||{});
+  if(!recs.length){ el.innerHTML='<div class="empty">이 날짜에는 포착 기록이 없어요.</div>'; return; }
+  const pctOf=r=>(r.curPct!=null?r.curPct:(r.pct0!=null?r.pct0:0));
+  const arr=recs.slice();
+  if(SC.sort==='up') arr.sort((a,b)=>pctOf(b)-pctOf(a)||b.ts-a.ts);
+  else if(SC.sort==='down') arr.sort((a,b)=>pctOf(a)-pctOf(b)||b.ts-a.ts);
+  else if(SC.sort==='vol') arr.sort((a,b)=>(b.relAdj||0)-(a.relAdj||0)||b.ts-a.ts);
+  else arr.sort((a,b)=>b.ts-a.ts);
+  const shown=arr.slice(0,40);
+  el.innerHTML=shown.map(scrRecRowHtml).join('');
+  koWarm(shown.map(r=>({sym:r.sym,name:r.name||''})));
 }
 function renderScre(){
   const el=$('#screList'); if(!el) return;
-  let rows=st.cands.map(screRowOf);
-  if(SC.filt==='surge') rows=rows.filter(r=>r.c.pct>=20);
-  else if(SC.filt==='vol5') rows=rows.filter(r=>r.c.relAdj>=5);
-  else if(SC.filt==='sq') rows=rows.filter(r=>r.sq&&r.sq.score>=45);
-  else if(SC.filt==='news') rows=rows.filter(r=>r.ne&&r.ne.pos);
-  else if(SC.filt==='risk') rows=rows.filter(r=>r.rt&&r.rt.length);
-  if(SC.sort==='pct') rows.sort((a,b)=>b.c.pct-a.c.pct);
-  else if(SC.sort==='turn') rows.sort((a,b)=>b.c.turnover-a.c.turnover);
-  else rows.sort((a,b)=>b.sp.score-a.sp.score||b.c.pct-a.c.pct);
-  if(!rows.length){ el.innerHTML='<div class="empty">조건에 맞는 종목이 없어요.<br>30초마다 다시 찾아요.</div>'; return; }
+  const capDates=scrCapDates();
+  if(SC.cat==='surge' && SC.sub.surge==='date' && (!SC.date||capDates.indexOf(SC.date)<0)) SC.date=capDates[0]||null;
+  renderScreChrome(capDates);
+  if(SC.cat==='surge' && SC.sub.surge==='date'){ renderScreDates(capDates); return; }
+  const cat=SC.cat;
+  let rows=screUniverse();
+  if(cat==='surge') rows=rows.filter(r=>r.c.pct>0);
+  else if(cat==='money') rows=rows.filter(r=>r.rvol>=2&&r.c.turnover>=300000);
+  else if(cat==='short') rows=rows.filter(r=>r.sq&&r.sq.score>=45);
+  else if(cat==='risk') rows=rows.filter(r=>r.rt&&r.rt.length);
+  else if(cat==='news') rows=rows.filter(r=>(r.ne&&(r.ne.pos||r.ne.neg))||r.fil);
+  else if(cat==='scre'){
+    const f=SC.sub.scre;
+    if(f==='surge20') rows=rows.filter(r=>r.c.pct>=20);
+    else if(f==='vol5') rows=rows.filter(r=>r.rvol>=5);
+    else if(f==='hi') rows=rows.filter(r=>r.c.pos>=0.98);
+    else if(f==='sup60') rows=rows.filter(r=>r.sp.score>=60);
+  }
+  if(!rows.length){ el.innerHTML='<div class="empty">'+scrEmptyMsg()+'</div>'; return; }
+  scrCapsNow=scrCapsLatest();
+  rows=scrSortRows(rows, SC.sort, cat);
   const shown=rows.slice(0,40);
-  el.innerHTML=shown.map((r,i)=>screCardHtml(r,i+1)).join('');
+  shown.forEach(r=>{ r.tags=scrTagList(r,cat); });
+  el.innerHTML=shown.map(scrRowHtml).join('');
+  koWarm(shown.map(r=>({sym:r.c.sym,name:r.c.name})));
+}
+function scrCopyText(){
+  const catLabel=(SCR_CATS.find(x=>x.k===SC.cat)||{}).label||'';
+  let cond='';
+  if(SC.cat==='surge') cond=(SC.sub.surge==='date'?((SC.date||'')+' 포착 기록(포착 탭 기록)'):'미국 저가주($0.30~$10) 중 오늘 오르는 종목');
+  else if(SC.cat==='money') cond='거래량이 평소의 2배 이상(RVOL 2배↑)이고 거래대금 $30만 이상인 종목';
+  else if(SC.cat==='short') cond='공매도 스퀴즈 점수 45점 이상 종목(점수 = 공매도 비율·상환일수·당일 상승률·거래량 회전율)';
+  else if(SC.cat==='risk') cond='위험 태그(병합·설거지·차입난·ELOC/ATM·희석 공시·상장 경고·거래정지 등)가 붙은 종목';
+  else if(SC.cat==='news') cond='최근 뉴스·SEC 공시 이벤트가 있는 종목';
+  else if(SC.cat==='scre') cond='일봉 수급 점수 기준 · 조건: '+(SCR_SUB_SUM[SC.sub.scre]||'페니주 전체');
+  return '🔎 스크리닝 — '+catLabel+' · '+scrSortLabel(SC.sort)+' | 조건: '+cond+' | 정렬: '+scrSortLabel(SC.sort)+' | 기준: TradingView·CNBC 무료 데이터(약 15분 지연) · 투자 권유 아님';
+}
+function scrLegacyCopy(txt){
+  const ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.top='-1000px'; ta.style.left='0'; ta.setAttribute('readonly','');
+  document.body.appendChild(ta); ta.focus(); ta.select(); let ok=false;
+  try{ ok=document.execCommand('copy'); }catch(e){}
+  document.body.removeChild(ta); return ok;
+}
+function scrCopyNow(){
+  const txt=scrCopyText(); const box=$('#scrCopyBox');
+  const done=()=>{ if(box) box.hidden=true; toast('📋 복사했어요'); };
+  const fail=()=>{ if(scrLegacyCopy(txt)) done(); else { if(box){ box.textContent=txt; box.hidden=false; } toast('복사가 안 됐어요 — 아래 문구를 길게 눌러 복사해 주세요'); } };
+  try{ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done, fail); return; } }catch(e){}
+  fail();
 }
 function rankCardHtml(tv,rank,pct,vol){
   const q=st.quotes[tv.sym]; const live=q?liveOf(q,st.sess):null;
@@ -3979,7 +4241,7 @@ const BOOK_TIPS=[
 const BOOK_SECS=[
   {ico:'🃏',t:'① 카드 읽는 법',html:'<p><b>5분선(짙은 회색)</b>은 최근 5분 평균 가격이다. 가격이 이 선 위에 있으면 짧은 흐름은 위쪽, 아래면 아래쪽이다.</p><p><b>거래대금</b>은 가격 × 거래량이다. <span class="ex">예: $50M ≈ 약 660억원(환율 1,320원 기준)</span>처럼 클수록 돈이 많이 오갔다.</p><p><b>고점 대비 낙폭</b>은 오늘 고가에서 지금 가격이 얼마나 내려왔는지다. <span class="ex">고가 $2.00 → 지금 $1.40이면 -30%</span>, 이미 힘이 빠진 자리다.</p><p><b>손절선 5~7%</b>는 보통 종목에서 매수 전에 정하는 선이다. <span class="ex">$2.00에 샀다면 손절 $1.86~$1.90</span>. 초소형 급등주는 변동성이 커서 -10~15%로 넓히고 수량을 줄인다(룰북). <span class="ex">근거: 통상 기준 · 단타 룰북</span></p>'},
   {ico:'🏷️',t:'② 배지 읽는 법 (신호·상태·위험·킥)',html:'<p><b>신호 배지</b></p><ul><li><b>거래량 2배(RVOL 2)</b> — 오늘 거래량이 10일 평균의 2배.</li><li><b>수급 1.5배</b> — 최근 5분 거래량이 직전 5분의 1.5배.</li><li><b>상승 흐름</b> — 5분선이 20분선 위에 있다.</li><li><b>고점 돌파</b> — 현재가가 오늘 고가의 99.5% 이상.</li><li><b>매수 우세 55%</b> — 오르며 끝난 1분봉 거래량이 55% 이상.</li><li><b>매집 65</b> — 거래량↑ · 변동폭 작음 · 시가/VWAP 위 · 고가 부근을 합산한 점수 65 이상.</li></ul><p><b>상태 배지(단타맵 참고 · 우리 데이터 규칙)</b> — 규칙은 ⑨ 참고</p><ul><li><b>🔥 급등</b> — +20% 이상, 또는 +8% 이상이면서 RVOL 2배↑나 고점의 90% 위.</li><li><b>↘ 꺾임(추정)</b> — +3% 이상 올랐지만 고점 대비 -12% 이상 밀렸고, 5분 흐름이 약세거나 VWAP 아래.</li><li><b>↗ 반등(추정)</b> — 오늘 저점에서 +5% 이상 올라오고 있고 5분선 위/5분 흐름 상승.</li><li><b>🪣 설거지 의심(추정)</b> — 장중 +30% 이상 갔다가 고점 대비 -25% 이상 밀렸는데 거래량은 3배↑ (물량 털이 의심).</li><li><b>📊 거래량 급증</b> — RVOL 5배 이상.</li><li><b>📉 급락</b> — -10% 이하.</li></ul><p><b>위험 태그</b> — 병합 상습·설거지 N회·차입난(희석 위험)·ELOC·ATM·상장 경고 등. 근거와 산출식은 ⑩ 참고.</p><p><b>🏷 순간 포착 태그</b> — 1분봉으로 잡은 최근 15분 안의 순간을 <b>시각(한국시간) · 이유</b>와 함께 붙인다(단타맵 참고). <b>급등 시작</b>(1분 새 +3%↑) · <b>거래량 폭발</b>(직전 5봉 평균의 3배↑ · 5,000주↑) · <b>꺾임</b>(+3%↑ 올랐다 고점 대비 -8%↓) · <b>반등</b>(저점 대비 +3%↑) · <b>하락 2연속</b>(2봉 연속 음봉 + 3분 거래량 2배↑) · <b>설거지</b>(장중 +30%↑ 뒤 고점 대비 -25%↓). 가장 최근 것 2개만 표시한다.</p><p><b>⚡ 킥 04:12</b> — 직전 2개 5분봉 저점에서 +3% 이상 반등했는데, 그 저점이 그 전 5분봉 종가보다 -3% 이상 낮았던(급락 뒤) 자리이고 거래량이 직전 3개 5분봉 평균의 2배 이상인 순간(한국시간).</p>'},
-  {ico:'🔎',t:' 스크리너 · 수급 점수 규칙',html:'<ul><li><b>수급 점수(0~100)</b> — 일봉 데이터로 계산: 거래량 축적(10일 평균 ÷ 60일 평균 거래량) 최대 30점 · 자금 흐름(TradingView MoneyFlow 0~100, 60 이상 유입) 최대 25점 · 주간 흐름(Perf.W) 최대 20점 · 월간 흐름(Perf.1M) 최대 15점 · 52주 고점 대비 현재 자리 최대 10점.</li><li><b>거르기 칩</b> — 🔥 급등(+20%↑) · 📊 거래량 5배↑(RVOL) · 🩳 공매도 위험(스퀴즈 점수 45↑) · 📰 호재 뉴스(제목에 호재 유형이 잡힌 종목) · ⚠️ 위험 태그(병합·설거지·희석·상장 경고 등).</li><li><b>정렬</b> — 수급 점수순(기본) · 등락률순 · 거래대금순. 카드를 탭하면 상세를 봅니다. 30초마다 갱신되고, 트레이딩뷰 무료 데이터라 약 15분 늦을 수 있어요.</li></ul>'},
+  {ico:'🔎',t:' 스크리너 · 스크리닝 규칙',html:'<ul><li><b>수급 점수(0~100)</b> — 일봉 데이터로 계산: 거래량 축적(10일 평균 ÷ 60일 평균 거래량) 최대 30점 · 자금 흐름(TradingView MoneyFlow 0~100, 60 이상 유입) 최대 25점 · 주간 흐름(Perf.W) 최대 20점 · 월간 흐름(Perf.1M) 최대 15점 · 52주 고점 대비 현재 자리 최대 10점.</li><li><b>대분류 6개</b> — 급등(오늘 오르는 저가주, 소분류: 급등 · 날짜별 순위=📡 포착 기록 날짜별) · 돈 들어온(RVOL 2배↑ · 거래대금 $30만↑) · 공매도(스퀴즈 점수 45↑, 값이 없으면 확인 불가) · 위험(병합·설거지·차입난·ELOC/ATM·희석 공시·상장 경고·거래정지 태그) · 뉴스·공시(최근 뉴스·14일 안 SEC 공시) · 스크리너(수급 점수 기준 + 조건 칩: 전체 · 급등 +20%↑ · 거래량 5배↑ · 고점 임박 · 수급 60↑).</li><li><b>정렬</b> — 감지순(오늘 포착 기록 시각 늦은 순, 없으면 1분봉 순간 포착 시각) · 오른 순 · 내린 순 · 거래대금 · 거래량(공매도는 스퀴즈 점수순, 스크리너는 수급 점수순이 기본).</li><li><b>조건 가져가기</b> — 지금 고른 분류·조건·정렬을 한 줄 문장으로 복사합니다. 줄을 탭하면 상세를 봅니다. 30초마다 갱신되고, 트레이딩뷰·CNBC 무료 데이터라 약 15분 늦을 수 있어요. 투자 권유 아님.</li></ul>'},
   {ico:'📚',t:'③ 용어 사전',html:'<ul><li><b>RVOL</b> — 당일 거래량 ÷ 평균(10일) 거래량. <span class="ex">RVOL 5배 = 평소보다 5배 많이 거래</span>. 프리·애프터장에서는 그날 거래량을 10일 평균 하루 거래량과 비교한 값이라 실제보다 작게 나올 수 있다.</li><li><b>VWAP·세력 추정 평단</b> — 당일 거래량 가중 평균가. 정확한 세력 평단이 아닌 <b>짐작값</b>이다. <span class="ex">현재가가 추정 평단의 3배 이상이면 ⚠ 차익 여유 큼</span>.</li><li><b>체결강도</b> — 매수 체결량 ÷ 매도 체결량 × 100. 100%를 넘으면 매수세가 더 강하다.</li><li><b>상킥·하킥</b> — 위로 꺾어 올리는 순간적 급등(상킥), 아래로 꺾어 내리는 순간적 급락(하킥). 이 페이지의 <b>킥</b>은 급락 뒤 거래량을 동반한 순간 급반등을 5분봉 규칙으로 잡은 것이다(⑫).</li><li><b>매집</b> — 거래량은 늘었는데 가격은 조용히 버티며 고가 부근에 머무는 모습(추정).</li><li><b>공매도 잔고</b> — 공매도로 팔린 주식이 남아 있는 비율. 미국은 월 2회 공시라 최대 2주 늦다. 이 페이지는 Yahoo Finance 공개 데이터 스냅샷(shortPercentOfFloat·shortRatio)으로 <b>공매도 스퀴즈 점수</b>를 계산한다(⑬). 값이 없으면 데이터 없음으로 표시한다.</li><li><b>역분할(감자)·유상증자</b> — 역분할은 주식 수를 줄여 가격을 올리는 병합(보통 상장 유지용). 유상증자는 새 주식을 찍어 돈을 들이는 것이라 물량 부담.</li><li><b>유상증자 신주 발행가</b> — 새 주식을 발행하는 가격. 현재가보다 낮게 정해지는 경우가 많아 가격에 부담으로 작용한다.</li><li><b>다크풀</b> — 장외에서 기관끼리 거래한 물량. 무료로 볼 수 있는 공개 데이터가 없어 이 화면에서 뺐다.</li><li><b>LULD(상·하한가 정지)</b> — Limit Up-Limit Down. 가격이 5분 동안 정해진 밴드를 벗어나면 5분간 거래가 멈추고(LULD pause), 계속 밴드 밖이면 5분씩 연장된다. 밴드폭은 대체로 $3 초과 5%, $0.75~$3 20%, $0.75 미만은 $0.15와 75% 중 작은 쪽(보통주 Tier 1 기준 · 거래소 규정). 프리·애프터장에는 적용되지 않는다.</li><li><b>gap and fade</b> — 시초에 갭으로 뛰었다가 서서히 밀려 첫 갭을 메우는 흐름.</li><li><b>ELOC</b> — Equity Line of Credit. 필요할 때마다 회사가 시장에 신주를 팔 수 있는 약정으로, 물량 부담(희석)이 크다.</li><li><b>ATM</b> — At-The-Market. 시장 가격으로 수시로 신주를 파는 방식.</li></ul>'},
   {ico:'🚀',t:'④ 급등주가 한 킥 더 갈 조짐 8가지',html:'<ul><li>거래대금이 직전 30분보다 2배 이상으로 늘어난다. <span class="ex">예: 5분 거래대금 $2M → $5M</span></li><li>5분선 위를 유지하면서 오늘 고점을 다시 넘어선다.</li><li>RVOL이 5배 이상으로 유지된다.</li><li>호재 뉴스·공시가 당일(24시간 이내)이고 기사가 추가된다.</li><li>프리장 고점을 본장에서도 지킨다.</li><li>LULD 상한 부근에서 5분 정지된 뒤 다시 거래가 붙으며 위로 재개된다.</li><li>거래량이 줄며 눌렸다가 다시 거래량과 함께 고점을 돌파한다.</li><li>같은 테마(바이오·AI·수소 등) 종목들이 같이 오른다.</li></ul><p><span class="ex">성격: 카톡방 매매법에서 뽑은 조짐 + 통상 기준(참고용)</span></p>'},
   {ico:'🌅',t:'⑤ 프리장 → 본장 이어지는지 체크 4가지',html:'<ul><li>프리장 거래대금이 줄지 않고 본장에서도 늘어난다.</li><li>프리장 고점 위에서 본장이 시작된다(gap 유지).</li><li>시초 5분 거래량이 프리장 5분 평균보다 많다.</li><li>RVOL이 3배 이상 유지된다.</li></ul><p>하나라도 무너지면 추격하지 않고 관망한다. <span class="ex">(통상 기준)</span></p>'},
@@ -4114,8 +4376,10 @@ $('#capSessChips').addEventListener('click',e=>{ const b=e.target.closest('[data
 $('#capList').addEventListener('click',e=>{ const card=e.target.closest('[data-sym]'); if(card) openSheet(card.dataset.sym); });
 $('#accList').addEventListener('click',e=>{ const card=e.target.closest('[data-sym]'); if(card) openSheet(card.dataset.sym); });
 $('#screList').addEventListener('click',e=>{ const card=e.target.closest('[data-sym]'); if(card) openSheet(card.dataset.sym); });
-$('#screFilt').addEventListener('click',e=>{ const b=e.target.closest('[data-sf]'); if(!b) return; SC.filt=b.dataset.sf; $$('#screFilt .chip').forEach(x=>x.classList.toggle('on',x===b)); renderScre(); });
-$('#screSort').addEventListener('click',e=>{ const b=e.target.closest('[data-ss]'); if(!b) return; SC.sort=b.dataset.ss; $$('#screSort .chip').forEach(x=>x.classList.toggle('on',x===b)); renderScre(); });
+$('#scrCats').addEventListener('click',e=>{ const b=e.target.closest('[data-sc]'); if(!b) return; const k=b.dataset.sc; if(k===SC.cat) return; SC.cat=k; const cd=SCR_CATS.find(x=>x.k===k); SC.sort=cd?cd.sort:'up'; renderScre(); });
+$('#scrSubs').addEventListener('click',e=>{ const b=e.target.closest('[data-sb]'); if(b){ if(SC.cat==='surge'){ if(SC.sub.surge!==b.dataset.sb){ SC.sub.surge=b.dataset.sb; SC.sort=(b.dataset.sb==='date'?'detect':'up'); } } else if(SC.cat==='scre') SC.sub.scre=b.dataset.sb; renderScre(); return; } const d=e.target.closest('[data-sd]'); if(d){ SC.date=d.dataset.sd; renderScre(); } });
+$('#scrSorts').addEventListener('click',e=>{ const b=e.target.closest('[data-ss]'); if(!b) return; SC.sort=b.dataset.ss; renderScre(); });
+$('#scrCopy').addEventListener('click',scrCopyNow);
 $('#rankList').addEventListener('click',e=>{ const card=e.target.closest('[data-sym]'); if(card) openSheet(card.dataset.sym); });
 $('#homeTop').addEventListener('click',e=>{ const card=e.target.closest('[data-sym]'); if(card) openSheet(card.dataset.sym); });
 $('#homeSum').addEventListener('click',e=>{ const c=e.target.closest('[data-go]'); if(c) switchTab(c.dataset.go); });
