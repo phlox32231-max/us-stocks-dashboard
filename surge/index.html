@@ -689,6 +689,7 @@
     <button data-tab="news"><i>👑</i>실시간</button>
     <button data-tab="after"><i>🌙</i>애프터</button>
     <button data-tab="acc"><i>🧺</i>매집</button>
+    <button data-tab="scre"><i>🔎</i>스크리너</button>
     <button data-tab="rank"><i>🏆</i>랭킹</button>
     <button data-tab="cap"><i>📡</i>포착<b class="cnt" id="tabCapCnt"></b></button>
     <button data-tab="coin"><i>🪙</i>코인</button>
@@ -757,6 +758,26 @@
       <div class="banner" style="background:rgba(255,90,95,.14);color:#b42318">🧺 <b>매집 신호</b>는 거래량은 크게 늘었는데 가격은 조용히 버티는 종목을 찾아요. 조용히 물량을 모으는 흔적일 수 있어요. 투자 권유가 아니에요.</div>
       <div id="accList" class="cards"></div>
       <p class="foot">점수는 거래량 배수 · 변동폭 · 시가/VWAP 위 유지 · 고점 부근 · 저점 상승을 계산한 참고값이에요. 아래 카드를 누르면 근거와 차트를 볼 수 있어요.</p>
+    </section>
+
+    <section id="tab-scre" hidden>
+      <div class="filters">
+        <div class="chips" id="screFilt">
+          <button class="chip on" data-sf="all">전체</button>
+          <button class="chip" data-sf="surge">🔥 급등 +20%↑</button>
+          <button class="chip" data-sf="vol5">📊 거래량 5배↑</button>
+          <button class="chip" data-sf="sq">🩳 공매도 위험</button>
+          <button class="chip" data-sf="news">📰 호재 뉴스</button>
+          <button class="chip" data-sf="risk">⚠️ 위험 태그</button>
+        </div>
+        <div class="chips" id="screSort">
+          <button class="chip on" data-ss="sup">💰 수급 점수순</button>
+          <button class="chip" data-ss="pct">🚀 등락률순</button>
+          <button class="chip" data-ss="turn">💵 거래대금순</button>
+        </div>
+      </div>
+      <div id="screList" class="cards"></div>
+      <p class="foot">오늘 오르는 미국 저가주($0.30~$10)를 <b>일봉 수급 점수</b>로 거른 스크리너예요. 수급 점수 = 거래량 축적(10일/60일 평균 거래량 비) 30 · 자금 흐름(MoneyFlow 0~100) 25 · 주간 흐름 20 · 월간 흐름 15 · 52주 고점 대비 자리 10. 공매도 위험은 공매도 잔고·상환일수 기준 점수예요. 30초마다 갱신되고, 트레이딩뷰 무료 데이터라 약 15분 늦을 수 있어요.</p>
     </section>
 
     <section id="tab-rank" hidden>
@@ -914,7 +935,8 @@ const TV_COLS=['name','description','close','change','volume','open','high','low
   'premarket_open','premarket_high','premarket_low','premarket_close','premarket_change','premarket_volume',
   'postmarket_open','postmarket_high','postmarket_low','postmarket_close','postmarket_change','postmarket_volume',
   'average_volume_10d_calc','relative_volume_10d_calc','market_cap_basic','SMA20','SMA50',
-  'price_52_week_high','price_52_week_low','RSI','VWAP','country','sector','exchange','type'];
+  'price_52_week_high','price_52_week_low','RSI','VWAP','country','sector','exchange','type',
+  'average_volume_60d_calc','Perf.W','Perf.1M','MoneyFlow'];
 const LS={caps:'surge.caps.v3',crit:'surge.crit.v3',sound:'surge.sound.v3',fx:'surge.fx.v3',tr:'surge.tr.v1'};
 const COUNTRY={'United States':['🇺🇸','미국'],'China':['🇨🇳','중국'],'Hong Kong':['🇭🇰','홍콩'],'Canada':['🇨🇦','캐나다'],'Singapore':['🇸🇬','싱가포르'],'Japan':['🇯🇵','일본'],'South Korea':['🇰🇷','한국'],'Australia':['🇦🇺','호주'],'United Kingdom':['🇬🇧','영국'],'Israel':['🇮🇱','이스라엘'],'India':['🇮🇳','인도'],'Indonesia':['🇮🇩','인도네시아'],'Malaysia':['🇲🇾','말레이시아'],'Taiwan':['🇹🇼','대만'],'Cayman Islands':['🇰🇾','케이맨제도'],'Brazil':['🇧🇷','브라질'],'Bermuda':['🇧🇲','버뮤다'],'Ireland':['🇮🇪','아일랜드'],'Netherlands':['🇳🇱','네덜란드'],'Switzerland':['🇨🇭','스위스'],'Germany':['🇩🇪','독일'],'France':['🇫🇷','프랑스'],'Mexico':['🇲🇽','멕시코'],'Chile':['🇨🇱','칠레'],'Greece':['🇬🇷','그리스'],'Turkey':['🇹🇷','튀르키예'],'Thailand':['🇹🇭','태국'],'Philippines':['🇵🇭','필리핀'],'Vietnam':['🇻🇳','베트남'],'New Zealand':['🇳🇿','뉴질랜드'],'Norway':['🇳🇴','노르웨이'],'Sweden':['🇸🇪','스웨덴'],'Finland':['🇫🇮','핀란드'],'Spain':['🇪🇸','스페인'],'Italy':['🇮🇹','이탈리아'],'Belgium':['🇧🇪','벨기에'],'Austria':['🇦🇹','오스트리아'],'Denmark':['🇩🇰','덴마크'],'Poland':['🇵🇱','폴란드'],'Argentina':['🇦🇷','아르헨티나'],'Uruguay':['🇺🇾','우루과이'],'Colombia':['🇨🇴','콜롬비아'],'Peru':['🇵🇪','페루'],'Luxembourg':['🇱🇺','룩셈부르크'],'Panama':['🇵🇦','파나마'],'Cyprus':['🇨🇾','키프로스'],'Malta':['🇲🇹','몰타'],'United Arab Emirates':['🇦🇪','아랍에미리트'],'Russia':['🇷🇺','러시아'],'Kazakhstan':['🇰🇿','카자흐스탄'],'Nigeria':['🇳🇬','나이지리아'],'South Africa':['🇿🇦','남아프리카공화국'],'Egypt':['🇪🇬','이집트'],'Morocco':['🇲🇦','모로코'],'Saudi Arabia':['🇸🇦','사우디아라비아'],'Qatar':['🇶🇦','카타르'],'Kuwait':['🇰🇼','쿠웨이트'],'Jordan':['🇯🇴','요르단'],'Lebanon':['🇱🇧','레바논'],'Pakistan':['🇵🇰','파키스탄'],'Bangladesh':['🇧🇩','방글라데시'],'Sri Lanka':['🇱🇰','스리랑카'],'Nepal':['🇳🇵','네팔'],'Myanmar':['🇲🇲','미얀마'],'Cambodia':['🇰🇭','캄보디아'],'Macau':['🇲🇴','마카오'],'Mongolia':['🇲🇳','몽골'],'Brunei':['🇧🇳','브루나이']};
 const KO_NAMES={"SLXN":"Silexion Therapeutics Corp","YMT":"이무티안","COPR":"아이다호 코퍼","RCON":"리콘 테크놀로지","APVO":"앱테보 테라퓨틱스","INBS":"인텔리전트바이오솔루션즈","ORKT":"오렌지클라우드테크놀로지","VIVK":"비바코르","ISNR":"스노우 로스차일드 인수","CPOP":"대중문화그룹","LICN":"리첸 인터내셔널","VEEA":"비아","NAMI":"진신 테크놀로지","TONX":"TON 스트래티지","JEM":"707 케이맨 홀딩스","DLXY":"딜릭시 홀딩스","POAS":"Phaos Technology Holdings (Cayman) Limited","ANPA":"리치 스파클 홀딩스","GUNN":"거니슨 구리","INDO":"인도네시아 에너지 공사 제한","FRMM":"포럼 마켓, 통합","KMRK":"K-Tech 솔루션 회사 제한","MNTK":"Montauk Renewables, Inc.","TGB":"타세코 마인스","MTNB":"마티나스 바이오파마 홀딩스","STRRP":"Star Equity Holdings, Inc. - 시리즈 A 누적 영구 우선주 10%","GWAV":"Greenwave 기술 솔루션","WNW":"메이우 테크놀로지","FJDI":"ARC그룹 증권 인수Ⅰ","AGRZ":"아그로즈","BRTM":"B&R Technology 합병","WAFU":"와푸 교육 및 기술 그룹 유한회사","CAAS":"중국 자동차 시스템","ATGL":"알파 테크놀로지 그룹","STFS":"스타 패션 컬처 홀딩스","NEUP":"뉴포리아 테라퓨틱스(Neuphoria Therapeutics Inc.)","CHOW":"차우차우 클라우드 인터내셔널 홀딩스","ZDAI":"다이렉트부킹테크놀로지","WYHG":"윙 입 푸드 홀딩스 그룹","PLRZ":"폴리리존","TP":"티켓플러스","SFWL":"성펑 개발 유한회사","FCHL":"피트니스 챔프스 홀딩스","OXBR":"옥스브리지 리 홀딩스","SAMO":"사모스 에너지 인수 공사","RMTI":"록웰 메디컬","YICC":"요크빌 인터내셔널 캐피털 코퍼레이션","RTB":"RTB 디지털","CAPS":"캡스톤홀딩","LGPS":"로그프로스타일","AMIX":"오토노믹스 메디컬","KFFB":"켄터키 퍼스트 페더럴 뱅코프(Kentucky First Federal Bancorp)","THH":"TryHard 홀딩스 제한","ABLV":"에이블뷰글로벌","SQNS":"시퀀스 커뮤니케이션즈 S.A","UZX":"링키지 글로벌","CHWM":"Chilwa Minerals Limited - 미국 예탁 주식","MPU":"메가매트릭스","DFLI":"드래곤플라이 에너지 홀딩스","NTRB":"뉴트리밴드","JCTC":"Jewett-Cameron 무역 회사","GEG":"그레이트 엘름 그룹","BLIV":"비라이브 홀딩스","CCC":"CCC 지능형 솔루션 홀딩스","IPW":"아이파워","AWRE":"어웨어","MSS":"메종솔루션즈","FLYE":"플라이-E 그룹","SRXH":"SRX글로벌","HUIZ":"Huize Holding Limited","NEGG":"뉴에그 커머스","PLCI":"펠리칸 인수 II 공사","GAUZ":"가우지","BATL":"대대석유공사","HPAI":"헬포트 AI","BMEA":"바이오메아 퓨전","PRPL":"퍼플 이노베이션","GYRO":"자이로다인 , LLC","EDHL":"Everbright Digital Holding Limited","GFR":"그린파이어 리소스","YTRA":"야트라 온라인","GHG":"GreenTree Hospitality Group Ltd.","PLUT":"Plutus 금융 그룹 제한","CNF":"CN파이낸스 홀딩스","NYXH":"닉소아 SA","GCL":"GCL 글로벌 홀딩스","ACCL":"Acco 그룹 홀딩스 제한","BAK":"브라스켐 SA","MCRB":"세레스 테라퓨틱스, 인코포레이티드","OGCP":"Empire State Realty OP, L.P. Series 60 운영 파트너십","BTBD":"BT 브랜드","NOMA":"노마다르","POM":"폼닥터","TRSG":"텅레이 테크놀로지스(Tungray Technologies Inc)","NMTC":"NeuroOne 의료 기술 공사","LVLU":"루루의 패션 라운지 홀딩스","VS":"대 시스템즈","IMA":"이미지네바이오","DUKR":"듀크 로보틱스","BGM":"비지엠그룹","WRN":"서부 구리 및 금 공사","TC":"토큰캣","IFBD":"인포버드","SKYQ":"스카이쿼리","RMCF":"록키 마운틴 초콜릿 팩토리","YIBO":"플래닛 이미지 인터내셔널","AHG":"Akso 건강 그룹","SBFM":"선샤인바이오파마","BESS":"비머젠 에너지 코퍼레이션","EXYN":"엑신테크놀로지스","HDL":"슈퍼 하이 인터내셔널 홀딩","OMSW":"오미스위프트","GNSS":"제나시스","PW/PA":"파워리츠 7.75% 시리즈A 누적 영구우선주","SHOT":"RMG ML 스포츠 홀딩스","CTOR":"Citius 종양학","SMTK":"스마트켐","ITP":"IT Tech Packaging, Inc.","LCU":"라이온카퍼(Lion Copper)","ANTA":"Antalpha 플랫폼 지주 회사","KRKR":"36Kr 홀딩스","FENG":"피닉스 뉴미디어","LGCL":"루카스GC","ROMA":"로마 그린 파이낸스","IE":"아이반호 일렉트릭","PTN":"팔라틴 테크놀로지스","SNT":"센스타 테크놀로지스 코퍼레이션","ODYS":"오디사이트.ai","JONE":"존스 벤처스 INTL Acquisition1","SPCE":"버진 갤럭틱 홀딩스","HBIO":"하버드 바이오사이언스","AGMH":"AGM 그룹 홀딩스","CETX":"㈜씨엠트렉스","HMR":"Heidmar Maritime Holdings Corp.","ZKIN":"ZK 인터내셔널 그룹","OWLS":"오북홀딩스","SNAL":"스네일","SJ":"Scienjoy 지주 회사","THCH":"TH 인터내셔널","AIFA":"FutureTech Alliance, Inc.의 모든 것","SLMT":"솔메이트 인프라","BMHL":"블루마운트 홀딩스","FBGL":"FBS 글로벌","NAKA":"나카모토","SRTS":"센서스 헬스케어","MFI":"mF 인터내셔널","LPCN":"리포신","FMND":"포마인드그룹","ELBM":"일렉트라 배터리 재료","BSBK":"보고타 파이낸셜 코퍼레이션","RADX":"Radiopharm Theranostics Limited","XPOF":"엑스포넨셜 피트니스","LXEH":"Lixiang Education Holding Co., Ltd.","SINT":"SiNtx 기술","NAK":"노던 다이너스티 미네랄","TRBG":"터보젠","TPET":"트리오석유공사","AUST":"오스틴 골드 공사","MSGM":"모터스포츠 게임즈","AKA":"일명 Brands Holding","ARBK":"아르고 블록체인 plc","TOVX":"Theriva Biologics, Inc.","ONCY":"온콜리틱스 바이오테크","PLG":"플래티넘 그룹 금속 유한회사","EQ":"이퀼리움","VIRC":"Virco 제조 공사","ALP":"알파컴퓨트","UTSI":"UT스타콤 홀딩스","NIKI":"니키 바이오솔루션스","MAMO":"마시모 그룹","NRT":"북유럽 석유 왕족 신탁","RILYL":"BRC Group Holdings, Inc. - 시리즈 B 누적 영구 우선주 주식의 1/1000 부분 지분을 나타내는 예탁 주식","AETR":"Aetherion Technologies Inc.","SMSI":"스미스 마이크로 소프트웨어","LFVN":"라이프밴티지 코퍼레이션","ELTK":"엘텍","CBUS":"시버스","SPRU":"스프루스 파워 홀딩 코퍼레이션","CGTX":"인지 치료학","BHST":"바이오하베스트 사이언스(BioHarvest Sciences Inc.)","CREX":"크리에이티브 리얼리티스","MSLE":"사텔로스 바이오사이언스","PAAI":"Paradium.AI, Inc.","STKH":"스테이크홀더 식품 회사","ABTS":"아비츠 그룹","JFIN":"Jiayin 그룹","LABT":"Lakewood-Amedex Biotherapeutics Inc.","FMFC":"Kandal M Venture Limited","LUD":"루다 테크놀로지 그룹","JG":"오로라 모바일","IQST":"아이큐스텔","GDEV":"지디브","ADXN":"Addex Therapeutics Ltd","BFRI":"바이오프론테라","FISK":"Empire State Realty OP, L.P. 시리즈 250 운영 파트너십","HGBL":"헤리티지글로벌","AGIG":"아분디아 글로벌 임팩트 그룹(Abundia Global Impact Group Inc.)","BRIA":"브릴리아","HYFT":"마인드워크 홀딩스","PWCM":"파워컴퓨트","WTF":"Waton 금융 제한","CIGL":"콩코드 인터내셔널 그룹","LBGJ":"리방인터내셔널코퍼레이션","WVVI":"윌라멧 밸리 포도원","LEXX":"렉사리아 바이오사이언스","ADVB":"어드밴스드바이오메드","NXTT":"넥스트 테크놀로지 홀딩","GMM":"글로벌 Mofy AI","CURX":"큐라넥스 파마슈티컬스(Curanex Pharmaceuticals Inc)","PIII":"P3헬스파트너스","NCTY":"The9 Limited - 미국 예탁 주식","LZMH":"LZ 기술 홀딩스 제한","VIP":"Vulcan 인프라 앤 파워","FDVS":"푸드버스 홀딩","BVC":"비트벤처스","DKI":"다크아이리스","PMEC":"프라임치 홀딩스","OCG":"동양문화지주회사","UONEK":"어반원","CHSN":"샹송 인터내셔널 홀딩","WAVE":"Eco Wave Power Global AB(퍼블릭)","RML":"해상도 미네랄 주식 회사","INDP":"인답투스 테라퓨틱스, 인크","TMQ":"트릴로지 메탈스(Trilogy Metals Inc.)","PODC":"팟캐스트원","XTLB":"XTL 바이오파마슈티컬스","AGMB":"AgomAb Therapeutics NV","XXI":"트웬티원캐피털","FSP":"프랭클린 스트리트 프로퍼티","LUCY":"혁신적인 안경","XCUR":"엑시큐어","GDTC":"CytoMed Therapeutics Limited","VIVS":"VivoSim 연구소","AIIO":"로보에이아이","SLSR":"솔라리스 리소스","YRD":"이렌디지털","INLX":"인텔리네틱스","CVKD":"Cadrenal Therapeutics, Inc.","NEXM":"넥스메탈스 마이닝 코퍼레이션(NexMetals Mining Corp.)","RENT":"런웨이 렌트","JDZG":"지아드 제한","MATH":"Metalpha Technology Holding Limited","NSRX":"나서스 파마(Nasus Pharma)","TSQ":"타운스퀘어 미디어","NVNO":"엔브베노메디칼","NCI":"네오 컨셉 인터내셔널 그룹 홀딩스","SCZM":"산타크루즈 실버 마이닝(Santacruz Silver Mining Ltd)","QSPC":"퀀텀 스페이스","JCSE":"JE Cleantech 홀딩스 제한","BDAI":"Biddance AI 시스템즈","IMMP":"이뮤텝","CTW":"CTW","CDTG":"CDT 환경 기술 투자 홀딩스 제한","ASM":"Avino Silver & Gold Mines Ltd.","PURR":"하이퍼리퀴드 전략","MENS":"종바이오텍","RGNT":"리젠티스 바이오머티리얼스","BTLN":"브라이트라인 인터랙티브","DSWL":"데스웰 인더스트리즈","EXOZ":"엑소자임스","GOW":"고웰 에너지 기술","NEWP":"뉴 퍼시픽 메탈스(New Pacific Metals Corp.)","SGLD":"스콜피오 골드 코퍼레이션","RDI":"리딩 인터내셔널","HUN":"헌츠맨 코퍼레이션","WKSP":"워크스포츠","GEMI":"제미니 우주 정거장","KPRX":"키오라제약","ACON":"아클라리온","KC":"Kingsoft Cloud Holdings Limited","PRFX":"PRF 테크놀로지스","CPHI":"차이나 파마 홀딩스","NEOV":"네오볼타"};
@@ -946,7 +968,7 @@ let trQ=Promise.resolve(), trLast=0;
 function trFetch(url){ const run=trQ.then(async()=>{ const wait=Math.max(0, 300-(Date.now()-trLast)); if(wait) await new Promise(r=>setTimeout(r,wait)); trLast=Date.now(); return fetch(url); }); trQ=run.then(()=>{},()=>{}); return run; }
 function koOf(sym,en){ return KO_NAMES[sym]||koCache[sym]||en||sym; }
 function koClean(k){ return String(k||'').replace(/[,.]?\s*(Inc\.?|Incorporated|Corp\.?|Corporation|Company Limited|Co\.,?\s*Ltd\.?|Ltd\.?|Limited|Holdings?|주식회사|컴퍼니 리미티드|리미티드)\s*$/i,'').replace(/^(주식회사|\(주\))\s*/,'').replace(/\s*(주식회사|\(주\))$/,'').trim(); }
-function rerenderCurrent(){ if(st.tab==='acc') renderAcc(); else if(st.tab==='rank') renderRank(); else if(st.tab==='home') renderHome(); else if(st.tab==='news') renderNewsTab(); else if(st.tab==='after') renderAfter(); }
+function rerenderCurrent(){ if(st.tab==='acc') renderAcc(); else if(st.tab==='scre') renderScre(); else if(st.tab==='rank') renderRank(); else if(st.tab==='home') renderHome(); else if(st.tab==='news') renderNewsTab(); else if(st.tab==='after') renderAfter(); }
 function koWarm(cands){ (cands||[]).forEach(c=>{ if(!c.name||KO_NAMES[c.sym]||koCache[c.sym]||koPending.has(c.sym)) return;
   koPending.add(c.sym);
   trFetch(TR+encodeURIComponent(c.name))
@@ -2081,6 +2103,57 @@ function rankRows(kind){
   const syms=rankSymsOf(kind); const out=[];
   for(const sym of syms){ const tv=st.tvRows.get(sym); if(tv) out.push(tv); }
   return out;
+}
+/* ───────── 🔎 스크리너 ───────── */
+const SC={filt:'all', sort:'sup'};
+function supplyOf(c){
+  const tv=c.tv||{};
+  const a10=num(tv.average_volume_10d_calc), a60=num(tv.average_volume_60d_calc);
+  const pw=num(tv['Perf.W']), pm=num(tv['Perf.1M']), mf=num(tv['MoneyFlow']);
+  const ratio=(a10>0&&a60>0)?a10/a60:null;
+  let s=0; const why=[];
+  if(ratio!=null){ s+= ratio>=3?30:ratio>=2?26:ratio>=1.5?21:ratio>=1.2?15:ratio>=1?9:3; if(ratio>=1.5) why.push('거래량 축적 '+ratio.toFixed(1)+'배'); }
+  if(mf!=null){ s+= mf>=80?25:mf>=60?20:mf>=50?14:mf>=40?8:3; if(mf>=60) why.push('자금 흐름 '+Math.round(mf)); }
+  if(pw!=null){ s+= pw>=50?20:pw>=20?16:pw>=5?12:pw>=0?8:pw>=-10?4:0; if(pw>=20) why.push('주간 +'+pw.toFixed(0)+'%'); }
+  if(pm!=null){ s+= pm>=50?15:pm>=20?12:pm>=0?8:pm>=-20?4:0; if(pm>=20) why.push('월간 +'+pm.toFixed(0)+'%'); }
+  if(c.yrhi>0){ const pos=c.px/c.yrhi; s+= pos>=0.9?10:pos>=0.7?8:pos>=0.5?6:pos>=0.3?4:2; }
+  return {score:Math.max(0,Math.min(100,Math.round(s))), ratio:ratio, mf:mf, pw:pw, pm:pm, why:why};
+}
+function screCardHtml(r,rank){
+  const c=r.c; const up=c.pct>=0; const sp=r.sp;
+  const badges=[];
+  if(r.ne){ if(r.ne.pos) badges.push('<span class="sig up">📰 '+esc(r.ne.pos.e+' '+r.ne.pos.label)+'</span>'); if(r.ne.neg) badges.push('<span class="sig hot">📰 '+esc(r.ne.neg.e+' '+r.ne.neg.label)+'</span>'); }
+  if(r.sq&&r.sq.score>=45) badges.push('<span class="sig '+(r.sq.score>=70?'risk':'rtag')+'">🩳 공매도 '+r.sq.score+'</span>');
+  if(r.rt&&r.rt.length) badges.push(r.rt.slice(0,2).map(t=>'<span class="sig '+t.cls+'">⚠️ '+esc(t.t)+'</span>').join(''));
+  const momB=momBadgeHtml(c.intra&&c.intra.mom);
+  const stt=stateBadgeHtml(stateInputOf(c),2);
+  const why=sp.why.slice(0,3).map(x=>'<span class="sig accr">'+esc(x)+'</span>').join('');
+  return '<article class="card screcard" data-sym="'+esc(c.sym)+'">'
+    +'<div class="crow"><span class="rank">'+rank+'</span><div class="nm"><b>'+esc(koOf(c.sym,c.name))+' <em class="tk">'+esc(c.sym)+'</em></b><span>'+esc(countryTxt(c.country))+' · 거래대금 '+moneyTxt(c.turnover)+'</span></div>'
+    +'<div class="accbox"><b>'+sp.score+'</b><span>수급 점수</span></div></div>'
+    +'<div class="priceRow"><div class="priceBig">'+usd(c.px)+'</div><div class="priceSub"><span class="won">'+won(c.px)+'</span></div><div class="chgBig '+(up?'u':'d')+'">'+pctTxt(c.pct)+'</div><span class="rkvol">RVOL '+multTxt(c.relAdj)+'</span></div>'
+    +(why||momB||stt||badges.length?'<div class="sigs">'+momB+stt+why+badges.join('')+'</div>':'')
+    +'</article>';
+}
+function screRowOf(c){
+  const sp=supplyOf(c); const sq=squeezeOf(c.sym,c.pct,c.vol,c.tv); const rt=riskTags(c.sym,c);
+  let ne=null; try{ const rr=NF.rowsMap[c.sym]; if(rr&&NF.news[c.sym]) ne=newsEval(rr); }catch(e){}
+  return {c:c, sp:sp, sq:sq, rt:rt, ne:ne};
+}
+function renderScre(){
+  const el=$('#screList'); if(!el) return;
+  let rows=st.cands.map(screRowOf);
+  if(SC.filt==='surge') rows=rows.filter(r=>r.c.pct>=20);
+  else if(SC.filt==='vol5') rows=rows.filter(r=>r.c.relAdj>=5);
+  else if(SC.filt==='sq') rows=rows.filter(r=>r.sq&&r.sq.score>=45);
+  else if(SC.filt==='news') rows=rows.filter(r=>r.ne&&r.ne.pos);
+  else if(SC.filt==='risk') rows=rows.filter(r=>r.rt&&r.rt.length);
+  if(SC.sort==='pct') rows.sort((a,b)=>b.c.pct-a.c.pct);
+  else if(SC.sort==='turn') rows.sort((a,b)=>b.c.turnover-a.c.turnover);
+  else rows.sort((a,b)=>b.sp.score-a.sp.score||b.c.pct-a.c.pct);
+  if(!rows.length){ el.innerHTML='<div class="empty">조건에 맞는 종목이 없어요.<br>30초마다 다시 찾아요.</div>'; return; }
+  const shown=rows.slice(0,40);
+  el.innerHTML=shown.map((r,i)=>screCardHtml(r,i+1)).join('');
 }
 function rankCardHtml(tv,rank,pct,vol){
   const q=st.quotes[tv.sym]; const live=q?liveOf(q,st.sess):null;
@@ -3533,6 +3606,7 @@ const BOOK_TIPS=[
 const BOOK_SECS=[
   {ico:'🃏',t:'① 카드 읽는 법',html:'<p><b>5분선(짙은 회색)</b>은 최근 5분 평균 가격이다. 가격이 이 선 위에 있으면 짧은 흐름은 위쪽, 아래면 아래쪽이다.</p><p><b>거래대금</b>은 가격 × 거래량이다. <span class="ex">예: $50M ≈ 약 660억원(환율 1,320원 기준)</span>처럼 클수록 돈이 많이 오갔다.</p><p><b>고점 대비 낙폭</b>은 오늘 고가에서 지금 가격이 얼마나 내려왔는지다. <span class="ex">고가 $2.00 → 지금 $1.40이면 -30%</span>, 이미 힘이 빠진 자리다.</p><p><b>손절선 5~7%</b>는 보통 종목에서 매수 전에 정하는 선이다. <span class="ex">$2.00에 샀다면 손절 $1.86~$1.90</span>. 초소형 급등주는 변동성이 커서 -10~15%로 넓히고 수량을 줄인다(룰북). <span class="ex">근거: 통상 기준 · 단타 룰북</span></p>'},
   {ico:'🏷️',t:'② 배지 읽는 법 (신호·상태·위험·킥)',html:'<p><b>신호 배지</b></p><ul><li><b>거래량 2배(RVOL 2)</b> — 오늘 거래량이 10일 평균의 2배.</li><li><b>수급 1.5배</b> — 최근 5분 거래량이 직전 5분의 1.5배.</li><li><b>상승 흐름</b> — 5분선이 20분선 위에 있다.</li><li><b>고점 돌파</b> — 현재가가 오늘 고가의 99.5% 이상.</li><li><b>매수 우세 55%</b> — 오르며 끝난 1분봉 거래량이 55% 이상.</li><li><b>매집 65</b> — 거래량↑ · 변동폭 작음 · 시가/VWAP 위 · 고가 부근을 합산한 점수 65 이상.</li></ul><p><b>상태 배지(단타맵 참고 · 우리 데이터 규칙)</b> — 규칙은 ⑨ 참고</p><ul><li><b>🔥 급등</b> — +20% 이상, 또는 +8% 이상이면서 RVOL 2배↑나 고점의 90% 위.</li><li><b>↘ 꺾임(추정)</b> — +3% 이상 올랐지만 고점 대비 -12% 이상 밀렸고, 5분 흐름이 약세거나 VWAP 아래.</li><li><b>↗ 반등(추정)</b> — 오늘 저점에서 +5% 이상 올라오고 있고 5분선 위/5분 흐름 상승.</li><li><b>🪣 설거지 의심(추정)</b> — 장중 +30% 이상 갔다가 고점 대비 -25% 이상 밀렸는데 거래량은 3배↑ (물량 털이 의심).</li><li><b>📊 거래량 급증</b> — RVOL 5배 이상.</li><li><b>📉 급락</b> — -10% 이하.</li></ul><p><b>위험 태그</b> — 병합 상습·설거지 N회·차입난(희석 위험)·ELOC·ATM·상장 경고 등. 근거와 산출식은 ⑩ 참고.</p><p><b>🏷 순간 포착 태그</b> — 1분봉으로 잡은 최근 15분 안의 순간을 <b>시각(한국시간) · 이유</b>와 함께 붙인다(단타맵 참고). <b>급등 시작</b>(1분 새 +3%↑) · <b>거래량 폭발</b>(직전 5봉 평균의 3배↑ · 5,000주↑) · <b>꺾임</b>(+3%↑ 올랐다 고점 대비 -8%↓) · <b>반등</b>(저점 대비 +3%↑) · <b>하락 2연속</b>(2봉 연속 음봉 + 3분 거래량 2배↑) · <b>설거지</b>(장중 +30%↑ 뒤 고점 대비 -25%↓). 가장 최근 것 2개만 표시한다.</p><p><b>⚡ 킥 04:12</b> — 직전 2개 5분봉 저점에서 +3% 이상 반등했는데, 그 저점이 그 전 5분봉 종가보다 -3% 이상 낮았던(급락 뒤) 자리이고 거래량이 직전 3개 5분봉 평균의 2배 이상인 순간(한국시간).</p>'},
+  {ico:'🔎',t:' 스크리너 · 수급 점수 규칙',html:'<ul><li><b>수급 점수(0~100)</b> — 일봉 데이터로 계산: 거래량 축적(10일 평균 ÷ 60일 평균 거래량) 최대 30점 · 자금 흐름(TradingView MoneyFlow 0~100, 60 이상 유입) 최대 25점 · 주간 흐름(Perf.W) 최대 20점 · 월간 흐름(Perf.1M) 최대 15점 · 52주 고점 대비 현재 자리 최대 10점.</li><li><b>거르기 칩</b> — 🔥 급등(+20%↑) · 📊 거래량 5배↑(RVOL) · 🩳 공매도 위험(스퀴즈 점수 45↑) · 📰 호재 뉴스(제목에 호재 유형이 잡힌 종목) · ⚠️ 위험 태그(병합·설거지·희석·상장 경고 등).</li><li><b>정렬</b> — 수급 점수순(기본) · 등락률순 · 거래대금순. 카드를 탭하면 상세를 봅니다. 30초마다 갱신되고, 트레이딩뷰 무료 데이터라 약 15분 늦을 수 있어요.</li></ul>'},
   {ico:'📚',t:'③ 용어 사전',html:'<ul><li><b>RVOL</b> — 당일 거래량 ÷ 평균(10일) 거래량. <span class="ex">RVOL 5배 = 평소보다 5배 많이 거래</span>. 프리·애프터장에서는 그날 거래량을 10일 평균 하루 거래량과 비교한 값이라 실제보다 작게 나올 수 있다.</li><li><b>VWAP·세력 추정 평단</b> — 당일 거래량 가중 평균가. 정확한 세력 평단이 아닌 <b>짐작값</b>이다. <span class="ex">현재가가 추정 평단의 3배 이상이면 ⚠ 차익 여유 큼</span>.</li><li><b>체결강도</b> — 매수 체결량 ÷ 매도 체결량 × 100. 100%를 넘으면 매수세가 더 강하다.</li><li><b>상킥·하킥</b> — 위로 꺾어 올리는 순간적 급등(상킥), 아래로 꺾어 내리는 순간적 급락(하킥). 이 페이지의 <b>킥</b>은 급락 뒤 거래량을 동반한 순간 급반등을 5분봉 규칙으로 잡은 것이다(⑫).</li><li><b>매집</b> — 거래량은 늘었는데 가격은 조용히 버티며 고가 부근에 머무는 모습(추정).</li><li><b>공매도 잔고</b> — 공매도로 팔린 주식이 남아 있는 비율. 미국은 월 2회 공시라 최대 2주 늦다. 이 페이지는 Yahoo Finance 공개 데이터 스냅샷(shortPercentOfFloat·shortRatio)으로 <b>공매도 스퀴즈 점수</b>를 계산한다(⑬). 값이 없으면 데이터 없음으로 표시한다.</li><li><b>역분할(감자)·유상증자</b> — 역분할은 주식 수를 줄여 가격을 올리는 병합(보통 상장 유지용). 유상증자는 새 주식을 찍어 돈을 들이는 것이라 물량 부담.</li><li><b>유상증자 신주 발행가</b> — 새 주식을 발행하는 가격. 현재가보다 낮게 정해지는 경우가 많아 가격에 부담으로 작용한다.</li><li><b>다크풀</b> — 장외에서 기관끼리 거래한 물량. 무료로 볼 수 있는 공개 데이터가 없어 이 화면에서 뺐다.</li><li><b>LULD(상·하한가 정지)</b> — Limit Up-Limit Down. 가격이 5분 동안 정해진 밴드를 벗어나면 5분간 거래가 멈추고(LULD pause), 계속 밴드 밖이면 5분씩 연장된다. 밴드폭은 대체로 $3 초과 5%, $0.75~$3 20%, $0.75 미만은 $0.15와 75% 중 작은 쪽(보통주 Tier 1 기준 · 거래소 규정). 프리·애프터장에는 적용되지 않는다.</li><li><b>gap and fade</b> — 시초에 갭으로 뛰었다가 서서히 밀려 첫 갭을 메우는 흐름.</li><li><b>ELOC</b> — Equity Line of Credit. 필요할 때마다 회사가 시장에 신주를 팔 수 있는 약정으로, 물량 부담(희석)이 크다.</li><li><b>ATM</b> — At-The-Market. 시장 가격으로 수시로 신주를 파는 방식.</li></ul>'},
   {ico:'🚀',t:'④ 급등주가 한 킥 더 갈 조짐 8가지',html:'<ul><li>거래대금이 직전 30분보다 2배 이상으로 늘어난다. <span class="ex">예: 5분 거래대금 $2M → $5M</span></li><li>5분선 위를 유지하면서 오늘 고점을 다시 넘어선다.</li><li>RVOL이 5배 이상으로 유지된다.</li><li>호재 뉴스·공시가 당일(24시간 이내)이고 기사가 추가된다.</li><li>프리장 고점을 본장에서도 지킨다.</li><li>LULD 상한 부근에서 5분 정지된 뒤 다시 거래가 붙으며 위로 재개된다.</li><li>거래량이 줄며 눌렸다가 다시 거래량과 함께 고점을 돌파한다.</li><li>같은 테마(바이오·AI·수소 등) 종목들이 같이 오른다.</li></ul><p><span class="ex">성격: 카톡방 매매법에서 뽑은 조짐 + 통상 기준(참고용)</span></p>'},
   {ico:'🌅',t:'⑤ 프리장 → 본장 이어지는지 체크 4가지',html:'<ul><li>프리장 거래대금이 줄지 않고 본장에서도 늘어난다.</li><li>프리장 고점 위에서 본장이 시작된다(gap 유지).</li><li>시초 5분 거래량이 프리장 5분 평균보다 많다.</li><li>RVOL이 3배 이상 유지된다.</li></ul><p>하나라도 무너지면 추격하지 않고 관망한다. <span class="ex">(통상 기준)</span></p>'},
@@ -3624,7 +3698,7 @@ async function loadBarsFor(cs){
   st.cands.sort((a,b)=>b.score-a.score||b.pct-a.pct);
 }
 function setBusy(b){ st.busy=b; const btn=$('#refBtn'); if(btn) btn.classList.toggle('spin',!!b); }
-function renderAll(){ renderHeader(); if(st.tab==='home') renderHome(); else if(st.tab==='acc') renderAcc(); else if(st.tab==='rank') renderRank(); else if(st.tab==='cap') renderCap(); else if(st.tab==='news') renderNewsTab(); else if(st.tab==='after') renderAfter(); renderAlertBar(); tickCd(); }
+function renderAll(){ renderHeader(); if(st.tab==='home') renderHome(); else if(st.tab==='acc') renderAcc(); else if(st.tab==='scre') renderScre(); else if(st.tab==='rank') renderRank(); else if(st.tab==='cap') renderCap(); else if(st.tab==='news') renderNewsTab(); else if(st.tab==='after') renderAfter(); renderAlertBar(); tickCd(); }
 async function refreshCoins(){
   if(st.coinBusy) return; st.coinBusy=true;
   try{ const d=await getJson(API.cg); if(Array.isArray(d)&&d.length){ st.coins=d; st.coinsAt=Date.now(); renderCoins(); } }
@@ -3645,12 +3719,13 @@ $('#homeNow').addEventListener('click',e=>{ const b=e.target.closest('[data-gora
 $('#alertBar').addEventListener('click',e=>{ const c=e.target.closest('[data-sym]'); if(c) openSheet(c.dataset.sym); });
 $('#tabs').addEventListener('click',e=>{ const b=e.target.closest('[data-tab]'); if(!b) return; switchTab(b.dataset.tab); });
 function switchTab(t){ st.tab=t; $$('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.tab===t));
-  ['home','news','after','acc','rank','cap','coin','guide','book'].forEach(k=>{ const s=$('#tab-'+k); if(s) s.hidden=(k!==t); });
+  ['home','news','after','acc','scre','rank','cap','coin','guide','book'].forEach(k=>{ const s=$('#tab-'+k); if(s) s.hidden=(k!==t); });
   const tb=$('#tabs'), onb=$('#tabs button.on'); if(tb&&onb){ try{ tb.scrollLeft=Math.max(0,onb.offsetLeft-(tb.clientWidth-onb.offsetWidth)/2); }catch(e){} }
   if(t==='home'){ renderHome(); loadMarketNews(false); }
   else if(t==='news'){ renderNewsTab(); loadNewsTab(false); }
   else if(t==='after'){ renderAfter(); loadAfterTab(false); }
   else if(t==='acc') renderAcc();
+  else if(t==='scre') renderScre();
   else if(t==='rank') renderRank();
   else if(t==='cap') renderCap();
   else if(t==='coin'){ if(!st.coins.length||Date.now()-st.coinsAt>60000) refreshCoins(); else renderCoins(); }
@@ -3662,6 +3737,9 @@ $('#capDateChips').addEventListener('click',e=>{ const b=e.target.closest('[data
 $('#capSessChips').addEventListener('click',e=>{ const b=e.target.closest('[data-cs]'); if(!b) return; st.capSess=b.dataset.cs; $$('#capSessChips .chip').forEach(x=>x.classList.toggle('on',x===b)); renderCap(); });
 $('#capList').addEventListener('click',e=>{ const card=e.target.closest('[data-sym]'); if(card) openSheet(card.dataset.sym); });
 $('#accList').addEventListener('click',e=>{ const card=e.target.closest('[data-sym]'); if(card) openSheet(card.dataset.sym); });
+$('#screList').addEventListener('click',e=>{ const card=e.target.closest('[data-sym]'); if(card) openSheet(card.dataset.sym); });
+$('#screFilt').addEventListener('click',e=>{ const b=e.target.closest('[data-sf]'); if(!b) return; SC.filt=b.dataset.sf; $$('#screFilt .chip').forEach(x=>x.classList.toggle('on',x===b)); renderScre(); });
+$('#screSort').addEventListener('click',e=>{ const b=e.target.closest('[data-ss]'); if(!b) return; SC.sort=b.dataset.ss; $$('#screSort .chip').forEach(x=>x.classList.toggle('on',x===b)); renderScre(); });
 $('#rankList').addEventListener('click',e=>{ const card=e.target.closest('[data-sym]'); if(card) openSheet(card.dataset.sym); });
 $('#homeTop').addEventListener('click',e=>{ const card=e.target.closest('[data-sym]'); if(card) openSheet(card.dataset.sym); });
 $('#homeSum').addEventListener('click',e=>{ const c=e.target.closest('[data-go]'); if(c) switchTab(c.dataset.go); });
