@@ -1139,9 +1139,12 @@ function buildRiskIndex(){
     (st.risk.lists[k]||[]).forEach(function(x){
       var o=st.riskBy.get(x.c);
       if(!o){ o={code:x.c,name:x.n,mkt:x.m,d:x.d,p:x.p,chg:x.chg,mv:x.mv,v:x.v,items:[]}; st.riskBy.set(x.c,o); }
-      o.items.push({k:k,label:label,cls:cls,ico:ico,item:x});
+      var ex=null; for(var z=0;z<o.items.length;z++){ if(o.items[z].k===k){ ex=o.items[z]; break; } }
+      if(ex){ var rr=ex.item.r||'', nr=x.r||''; if(nr&&rr.indexOf(nr)<0){ ex.item.r=rr?(rr+' / '+nr):nr; } if(x.d&&(!ex.item.d||x.d>ex.item.d)) ex.item.d=x.d; }
+      else o.items.push({k:k,label:label,cls:cls,ico:ico,item:x});
     });
   });
+  st.riskCounts={}; if(st.risk&&st.risk.lists){ RISK_DEFS.forEach(function(def){ var k=def[0], seen={}, n=0; (st.risk.lists[k]||[]).forEach(function(x){ if(!seen[x.c]){ seen[x.c]=1; n++; } }); st.riskCounts[k]=n; }); }
   var cnt=$('#tabRiskCnt'); if(cnt) cnt.textContent=st.riskBy.size?String(st.riskBy.size):'';
   var rb=$('#riskBanner');
   if(rb){
@@ -1530,7 +1533,7 @@ function renderCap(){
 /* ══════════ 탭: ⚠️ 위험 ══════════ */
 function riskChipDefs(){
   var defs=[['all','전체',st.riskBy.size]];
-  RISK_DEFS.forEach(function(d){ var n=(st.risk&&st.risk.lists&&st.risk.lists[d[0]])?st.risk.lists[d[0]].length:0; defs.push([d[0],d[1],n]); });
+  RISK_DEFS.forEach(function(d){ var n=(st.riskCounts&&st.riskCounts[d[0]])||0; defs.push([d[0],d[1],n]); });
   return defs;
 }
 function renderRiskChips(){
@@ -1557,6 +1560,7 @@ function riskCard(o,rank){
     +'<div class="sigs">'+pills+'</div></article>';
 }
 function renderRisk(){
+  renderRiskChips();
   var el=$('#riskList'); if(!el) return;
   if(!st.risk){ el.innerHTML=sectionEmpty('KRX 위험 목록을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.'); $('#riskMore').hidden=true; return; }
   var arr=riskData(); var shown=arr.slice(0,st.riskShown);
