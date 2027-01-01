@@ -1124,7 +1124,7 @@ function riskTags(sym,c){
     const r=f.f.find(x=>x.sc<=-1.5 && daysBetween(x.d)<=120 && (x.form.indexOf('424B')===0||x.form.indexOf('S-1')===0||x.form.indexOf('S-3')===0||x.form.indexOf('F-1')===0||(x.form.indexOf('8-K')===0&&(x.items||'').indexOf('3.02')>=0)));
     if(r) tags.push({k:'dil',cls:'risk',t:'희석 공시 '+r.form,why:r.d+' '+r.form+' '+r.k+' — '+r.why});
   }
-  const ep=st.halts[sym];
+  const ep=haltsLive()?st.halts[sym]:null;
   if(ep){
     if(!ep.resumed) tags.push({k:'halt',cls:'risk',t:'거래정지 중',why:'CNBC 실시간 is_halted=Y · 정지 시작 '+kstHMS(ep.haltAt)+' KST(추정)'});
     else if(ep.dateKey===kstDayKey()) tags.push({k:'halt',cls:'rtag',t:'오늘 거래정지 '+(ep.count||1)+'회',why:'오늘 '+kstHMS(ep.haltAt)+' 정지 → '+kstHMS(ep.resumeTs)+' 재개('+(ep.dir==='up'?'상방':'하방')+' '+pctTxt(ep.gapPct)+')'});
@@ -1419,11 +1419,12 @@ function homeNowHtml(){
 
 /* ── 홈 실시간(거래정지·재개·킥) ── */
 function fmtCd(ms){ if(ms<0) ms=0; const s=Math.floor(ms/1000); return pad(Math.floor(s/3600))+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60); }
+function haltsLive(){ return st.sess==='reg' && timeSession().sess==='reg'; }
 function activeHalts(){
-  const out=[]; for(const sym in st.halts){ const ep=st.halts[sym]; if(ep && !ep.resumed) out.push(ep); }
+  const out=[]; if(!haltsLive()) return out; for(const sym in st.halts){ const ep=st.halts[sym]; if(ep && !ep.resumed) out.push(ep); }
   out.sort((a,b)=>b.haltAt-a.haltAt); return out;
 }
-function recentResumes(ms){ const now=Date.now(); const out=[]; for(const sym in st.halts){ const ep=st.halts[sym]; if(ep&&ep.resumed&&now-ep.resumeTs<(ms||30*60000)) out.push(ep); } out.sort((a,b)=>b.resumeTs-a.resumeTs); return out; }
+function recentResumes(ms){ const now=Date.now(); const out=[]; if(!haltsLive()) return out; for(const sym in st.halts){ const ep=st.halts[sym]; if(ep&&ep.resumed&&now-ep.resumeTs<(ms||30*60000)) out.push(ep); } out.sort((a,b)=>b.resumeTs-a.resumeTs); return out; }
 function recentKicks(ms){
   const now=Date.now(); const out=[];
   for(const k of st.kickLog){ if(now-(k.detected||k.ts||0)<(ms||30*60000)) out.push(k); }
@@ -2039,7 +2040,7 @@ function cardHtml(c,rank){
   const stt=stateBadgeHtml(stateInputOf(c),3);
   const k=c.intra&&c.intra.kick;
   const kickB=k?'<span class="sig kick">⚡ 킥 '+kstHMS(k.ts)+'</span>':'';
-  const ep=st.halts[c.sym]; const haltB=(ep&&!ep.resumed)?'<span class="sig halt">⏸ 거래정지 중</span>':'<span class="sig halt" hidden></span>';
+  const ep=haltsLive()?st.halts[c.sym]:null; const haltB=(ep&&!ep.resumed)?'<span class="sig halt">⏸ 거래정지 중</span>':'<span class="sig halt" hidden></span>';
   const sq=squeezeOf(c.sym,c.pct,c.vol,c.tv); const sqB=(sq&&sq.score>=60)?'<span class="sig '+(sq.score>=75?'risk':'rtag')+'">🩳 스퀴즈 '+sq.score+'</span>':'';
   const riskB=riskBadgeHtml(c.sym,c,3);
   const momB=momBadgeHtml(c.intra&&c.intra.mom);
@@ -2491,7 +2492,7 @@ function tile(label,val,sub,cls){
 function curPos(p,px){ const span=p.target-p.stop; if(!(span>0)||px==null) return 50; return Math.max(3,Math.min(97,Math.round((px-p.stop)/span*100))); }
 /* ── 상세: 실시간 신호·사기 전 체크·공시 요약·스퀴즈 ── */
 function liveSignalHtml(c){
-  const sym=c.sym; const ep=st.halts[sym]; const m=c.intra; let h='';
+  const sym=c.sym; const ep=haltsLive()?st.halts[sym]:null; const m=c.intra; let h='';
   if(st.sess==='pre'||st.sess==='after') h+='<div class="nfnote" style="margin:0 0 6px">프리·애프터장에는 LULD(가격제한 정지)가 적용되지 않아요. 거래정지 표시는 CNBC 시세 기준이에요.</div>';
   if(ep && !ep.resumed){
     const el=Math.max(0,Date.now()-ep.haltAt); const n=Math.max(1,Math.ceil(el/300000)); const until=ep.haltAt+n*300000;
