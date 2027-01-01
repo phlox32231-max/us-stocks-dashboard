@@ -693,6 +693,16 @@
   .shWlBtn{width:100%;height:38px;border:1px solid var(--line);border-radius:12px;background:#eef1f6;color:var(--tx2);font:inherit;font-size:12.5px;font-weight:900;cursor:pointer}
   .shWlBtn.on{background:rgba(13,148,136,.11);color:#0f766e;border-color:rgba(13,148,136,.35)}
 
+  /* ══════ 🧭 소미 님에겐 이렇게 (📚 참고서 맨 앞) ══════ */
+  .smbox{margin:10px 14px 0;background:linear-gradient(160deg,rgba(109,103,92,.10),rgba(13,148,136,.08) 70%,var(--card));border:1px solid rgba(109,103,92,.24);border-radius:20px;padding:12px 13px;box-shadow:0 6px 18px rgba(16,24,40,.06)}
+  .smbox .smh{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:900;line-height:1.35;color:var(--tx)}
+  .smbox .smsub{margin:4px 0 0;font-size:12px;color:var(--tx2);line-height:1.6}
+  .smlist{margin:9px 0 0;padding:0;list-style:none;counter-reset:sml}
+  .smlist li{counter-increment:sml;position:relative;padding:8px 0 8px 27px;border-top:1px solid rgba(16,24,40,.07);font-size:13px;font-weight:700;color:var(--tx);line-height:1.55}
+  .smlist li:first-child{border-top:0}
+  .smlist li::before{content:counter(sml);position:absolute;left:0;top:8px;width:20px;height:20px;border-radius:7px;background:rgba(109,103,92,.14);color:#5b554a;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center}
+  .smlist li b{color:#0f766e}
+
   /* ══════ 🧮 가격 계산기 (한눈에 탭) ══════ */
   .calcBox{margin:12px 14px 0;background:var(--card);border-radius:var(--r);padding:0 13px;box-shadow:0 1px 3px rgba(16,24,40,.05)}
   .calcBox summary{list-style:none;display:flex;align-items:center;gap:7px;padding:12px 0;font-size:13.5px;font-weight:900;cursor:pointer;color:var(--tx)}
@@ -980,6 +990,22 @@
       <div id="gdFollow"></div>
     </section>
     <section id="tab-book" hidden>
+      <div class="smbox" id="smRules">
+        <div class="smh"><span aria-hidden="true">🧭</span> 소미 님에겐 이렇게 — 투자 성공 규칙</div>
+        <p class="smsub">사주(정화 일간·식신 넷)와 ISFP 성향, 그동안의 매매 기록에서 뽑은 규칙이에요. 투자 조언이 아니라 지키기 위한 메모예요.</p>
+        <ol class="smlist">
+          <li>화가 올라오면 사지도 팔지도 않는다 — 그때가 제일 실수하는 때다.</li>
+          <li>사기 전 가격·수량·이유를 먼저 적는다. 미리 정해 두면 고민할 일이 줄어든다.</li>
+          <li>손절선(-10~15%)은 미리 정해 두고 기계적으로 지킨다.</li>
+          <li>이미 많이 오른 걸 쫓아 사지 않는다. 충동은 하루 묵였다가 결정한다.</li>
+          <li>수익이 나면 일부는 다른 계좌로 빼 둔다.</li>
+          <li>돈은 한 방이 아니라 매달 쌓는 쪽 — 급등 한 방에 크게 걸지 않는다.</li>
+          <li>2027년 8월까지 큰 지출·보증·돈 빌려주기·동업·몰빵은 하지 않는다.</li>
+          <li>밤엔 화가 뜨거워진다 — 돈 되는 결정은 아침에 한다.</li>
+          <li>하루 매매 횟수를 정해 두고 넘기지 않는다.</li>
+          <li>안 풀릴 때는 화면 끄고 방 어둡게, 발만 따뜻하게 쉬어서 물 기운을 들인다.</li>
+        </ol>
+      </div>
       <div id="bkRules"></div>
       <div id="bkFollow"></div>
       <div id="bkBrain"></div>
