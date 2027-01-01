@@ -675,7 +675,6 @@
     </div>
     <div class="stats">
       <div><b id="stWatch">-</b><span>지켜보는 저가주</span></div>
-      <div><b id="stCand">-</b><span>오늘 후보</span></div>
       <div><b id="stCap">0</b><span>오늘 포착</span></div>
     </div>
   </header>
@@ -1906,7 +1905,6 @@ function renderHeader(){
   const m=map[st.sess]||map.closed; const b=$('#sessBadge'); b.className='sess '+m[0]; $('#sessTxt').textContent=m[1];
   $('#kstTime').textContent='한국 '+kstNow();
   $('#stWatch').textContent=st.tvTotal?st.tvTotal.toLocaleString('ko-KR'):'-';
-  $('#stCand').textContent=st.cands.length?st.cands.length:'-';
   const cap=todayCaps(); const n=Object.keys(cap).length; $('#stCap').textContent=n; $('#tabCapCnt').textContent=n?n:'';
   const cb=$('#closedBanner');
   if(cb && st.sess==='closed'){
