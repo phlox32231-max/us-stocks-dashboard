@@ -813,6 +813,55 @@
   .nsPct{font-size:12.5px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
   .nsCat{font-size:9.5px;color:var(--tx3);font-weight:800;white-space:nowrap}
   .nsMore{padding:10px 14px 0;text-align:center;font-size:11px;color:var(--tx3);font-weight:700}
+
+  /* ══════ 📌 관심종목 리스트 + 분류·메모 ══════ */
+  .wlSortRow{padding:6px 14px 0}
+  .wlCatRow{padding:5px 14px 0}
+  .wlList{padding:7px 14px 0;display:flex;flex-direction:column;gap:5px}
+  .wlRow{display:flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 8px 8px 11px;cursor:pointer;box-shadow:0 1px 0 rgba(16,24,40,.02)}
+  .wlRow:active{background:#f2f4f8}
+  .wlRow .scrBadge{width:34px;height:34px}
+  .wlMid{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+  .wlL1{display:flex;align-items:center;gap:5px;min-width:0}
+  .wlName{font-size:14px;font-weight:900;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .wlL1 .tk{flex:0 0 auto;font-style:normal;font-size:9.5px;font-weight:800;color:var(--tx3);background:#eef1f6;border-radius:5px;padding:0 4px}
+  .wlTags{display:flex;align-items:center;gap:3px 4px;flex-wrap:wrap;min-height:17px}
+  .wlTag{flex:0 0 auto;font-size:10px;font-weight:800;padding:1px 6px;border-radius:6px;background:#eef1f6;color:#475467;line-height:1.5;white-space:nowrap}
+  .wlTag.wlt-wash{background:rgba(180,83,9,.13);color:#b45309;border:1px solid rgba(180,83,9,.25)}
+  .wlTag.wlt-surge{background:#e02b2b;color:#fff}
+  .wlTag.wlt-watch{background:rgba(37,99,235,.10);color:#2563eb}
+  .wlTag.wlt-accum{background:rgba(124,58,237,.12);color:#6d28d9}
+  .wlTag.wlt-stop{background:rgba(224,43,43,.12);color:#b42318;border:1px solid rgba(224,43,43,.3)}
+  .wlTag.pu{background:rgba(224,43,43,.10);color:#b42318}
+  .wlTag.dn{background:rgba(37,99,235,.10);color:#2563eb}
+  .wlMemo{flex:0 1 auto;min-width:0;max-width:100%;font-size:10.5px;font-weight:700;color:var(--tx2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .wlRight{flex:0 0 auto;text-align:right;display:flex;flex-direction:column;align-items:flex-end;line-height:1.2;gap:1px}
+  .wlPx{font-size:12px;font-weight:900;color:var(--tx);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .wlPct{font-size:13px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .wlPct.wait{font-size:10px;color:var(--tx3);font-weight:700}
+  .wlBtn{flex:0 0 auto;width:26px;height:26px;border:0;border-radius:9px;background:#eef1f6;color:#475467;font:inherit;font-size:12px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+  .wlBtn.wlPen{background:rgba(109,103,92,.12);color:#5b554a}
+  .wlBtn.wlx{width:24px;height:24px;border-radius:50%;font-size:10px;color:#667085}
+  .wlEmpty{margin:10px 14px 0;padding:20px 14px;background:var(--card);border-radius:16px;text-align:center;color:var(--tx3);font-size:12.5px;line-height:1.5}
+  .wlEdit{position:fixed;inset:0;z-index:70;display:flex;align-items:flex-end;justify-content:center;background:rgba(16,24,40,.44)}
+  .wlEditIn{width:100%;max-width:520px;background:#fbf9f3;border-radius:20px 20px 0 0;padding:14px 14px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -8px 28px rgba(16,24,40,.2)}
+  .wlEditHead{display:flex;align-items:center;gap:6px;margin-bottom:10px}
+  .wlEditHead b{font-size:15px;font-weight:900;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .wlEditHead em{font-style:normal;font-size:11px;font-weight:800;color:var(--tx3);background:#eef1f6;border-radius:6px;padding:1px 5px;flex:0 0 auto}
+  .wlEditHead .shClose{margin-left:auto;flex:0 0 auto}
+  .wlEditCats{display:flex;flex-wrap:wrap;gap:6px}
+  .wlECat{border:1px solid rgba(109,103,92,.3);background:#fff;color:#344054;border-radius:999px;padding:8px 12px;font:inherit;font-size:12px;font-weight:900;cursor:pointer}
+  .wlECat.on.wlt-wash{background:#b45309;border-color:#b45309;color:#fff}
+  .wlECat.on.wlt-surge{background:#e02b2b;border-color:#e02b2b;color:#fff}
+  .wlECat.on.wlt-watch{background:#2563eb;border-color:#2563eb;color:#fff}
+  .wlECat.on.wlt-accum{background:#6d28d9;border-color:#6d28d9;color:#fff}
+  .wlECat.on.wlt-stop{background:#b42318;border-color:#b42318;color:#fff}
+  .wlEditMemo{margin-top:10px;width:100%;height:42px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:0 11px;font:inherit;font-size:13px;font-weight:700;color:var(--tx)}
+  .wlEditMemo:focus{outline:none;border-color:#b9b2a3;box-shadow:0 0 0 3px rgba(109,103,92,.12)}
+  .wlEditBtns{display:flex;gap:7px;margin-top:11px}
+  .wlEditBtns button{flex:1;height:42px;border:0;border-radius:12px;font:inherit;font-size:13px;font-weight:900;cursor:pointer}
+  .wlEditBtns .wlEDel{background:#eef1f6;color:#475467;flex:0 0 40%}
+  .wlEditBtns .wlESave{background:linear-gradient(135deg,#6d675c,#0d9488);color:#fff}
 </style>
 </head>
 <body>
@@ -864,7 +913,9 @@
   <main>
     <section id="tab-brief" hidden>
       <div class="hsec"><span class="hico">📌</span><b>내 관심종목</b><span class="hsub" id="bfWatchAt"></span></div>
-      <div id="bfWatch" class="cards wlcards"></div>
+      <div class="scrRow2 wlSortRow" id="wlSortChips" hidden></div>
+      <div class="scrRow2 wlCatRow" id="wlCatChips" hidden></div>
+      <div id="bfWatch" class="wlList"></div>
       <div id="bfHead"></div>
       <div id="bfTop" class="cards"></div>
       <div id="bfSum"></div>
@@ -1111,6 +1162,14 @@
     </div>
     <div class="shWlbar" id="shWlbar" hidden><button type="button" class="shWlBtn" id="shWatch">📌 관심종목 담기</button></div>
     <div class="shBody" id="shBody"></div>
+  </div>
+</div>
+<div id="wlEdit" class="wlEdit" hidden>
+  <div class="wlEditIn" role="dialog" aria-modal="true">
+    <div class="wlEditHead"><b id="wlEditTitle">-</b><em id="wlEditTk"></em><button type="button" class="shClose" id="wlEditClose" aria-label="닫기">✕</button></div>
+    <div class="wlEditCats" id="wlEditCats"></div>
+    <input id="wlEditMemo" class="wlEditMemo" type="text" maxlength="60" placeholder="메모 한 줄 (선택) — 예: 평단 0.35 · 내일 시초 확인" autocomplete="off" />
+    <div class="wlEditBtns"><button type="button" class="wlEDel" id="wlEditClear">분류·메모 지우기</button><button type="button" class="wlESave" id="wlEditSave">저장</button></div>
   </div>
 </div>
 <div id="toast" class="toast" hidden></div>
@@ -3031,7 +3090,7 @@ function renderComm(sym){
 
 /* ══════════ ☀️ 모닝 요약 (surge/briefing.json) + 📌 관심종목 (../watchlist.json) ══════════ */
 const BF={data:null, at:0, err:null, busy:false};
-const WL={rows:[], base:[], local:{add:[],remove:[]}, at:0, err:null, busy:false};
+const WL={rows:[], base:[], local:{add:[],remove:[]}, tags:{}, sort:'added', cat:'all', at:0, err:null, busy:false, edit:null, editCat:'', editMemo:''};
 const BF_FRESH_MS=4*864e5;
 function briefSlotInfo(slot){
   const s=String(slot||'');
@@ -3081,7 +3140,15 @@ function loadWatchLocal(){
   try{ const d=JSON.parse(localStorage.getItem(WL_LS)||'{}')||{};
     WL.local={add:Array.isArray(d.add)?d.add.filter(x=>x&&(x.ticker||x.sym)):[], remove:Array.isArray(d.remove)?d.remove.map(x=>String(x).toUpperCase()):[]};
   }catch(e){ WL.local={add:[],remove:[]}; }
+  loadWatchTags();
 }
+/* 관심종목 분류·메모 (이 폰에만 저장) */
+const WL_TAGS_LS='surge_watchlist_tags_v1';
+const WLT_CATS=[{k:'wash',label:'설거지',cls:'wlt-wash'},{k:'surge',label:'급등주',cls:'wlt-surge'},{k:'watch',label:'관찰',cls:'wlt-watch'},{k:'accum',label:'매집',cls:'wlt-accum'},{k:'stop',label:'손절 주의',cls:'wlt-stop'}];
+function loadWatchTags(){ try{ const d=JSON.parse(localStorage.getItem(WL_TAGS_LS)||'{}')||{}; WL.tags=(d&&typeof d==='object'&&!Array.isArray(d))?d:{}; }catch(e){ WL.tags={}; } }
+function saveWatchTags(){ try{ localStorage.setItem(WL_TAGS_LS,JSON.stringify(WL.tags||{})); }catch(e){} }
+function wltOf(sym){ const t=(WL.tags||{})[String(sym||'').toUpperCase()]; return (t&&typeof t==='object')?t:null; }
+function wltCatDef(k){ return WLT_CATS.find(x=>x.k===k)||null; }
 function saveWatchLocal(){ try{ localStorage.setItem(WL_LS,JSON.stringify(WL.local)); }catch(e){} }
 function watchMerged(){
   const out=[], seen={}, rem=WL.local.remove||[];
@@ -3116,9 +3183,16 @@ function watchRemove(sym){
   const s=String(sym||'').toUpperCase(); if(!s) return;
   const L=WL.local; L.add=(L.add||[]).filter(w=>watchRowSym(w)!==s);
   if(WL.base.some(w=>watchRowSym(w)===s)){ L.remove=(L.remove||[]).filter(x=>x!==s); L.remove.push(s); }
+  if(WL.tags&&WL.tags[s]){ delete WL.tags[s]; saveWatchTags(); }
   saveWatchLocal(); applyWatchChange();
 }
-function watchCardHtml(w){
+function wlNewsPol(sym){
+  try{ const ns=NF.news[sym]; if(!ns||!ns.items||!ns.items.length) return 0;
+    let pos=0,neg=0; for(const it of ns.items){ const c=classifyTitle(it.title); if(c.pos.length) pos=Math.max(pos,c.pos[0].w); if(c.neg.length) neg=Math.max(neg,-c.neg[0].w); }
+    if(pos>=neg&&pos>0) return 1; if(neg>0) return -1; return 0;
+  }catch(e){ return 0; }
+}
+function wlRowHtml(w){
   const sym=watchRowSym(w);
   const q=st.quotes[sym]; const live=q?liveOf(q,st.sess):null;
   const tv=st.tvRows.get(sym)||{};
@@ -3126,24 +3200,89 @@ function watchCardHtml(w){
   const px=(live&&live.px!=null)?live.px:null;
   const pct=(live&&live.pct!=null)?live.pct:null;
   const up=pct==null?null:pct>=0;
-  const ctry=(w&&w.country)?String(w.country):(tv.country?countryTxt(tv.country):'');
   const note=(w&&w.note)?String(w.note):'';
-  const tail=[ctry,note].filter(Boolean).join(' · ');
-  const pctHtml=pct!=null?'<b class="wlpct '+(up?'u':'d')+'">'+pctTxt(pct)+'</b>':'<b class="wlpct wait">시세 확인 중</b>';
-  const pxHtml=px!=null?'<span class="wlpx">'+usd(px)+' <i>'+won(px)+'</i></span>':'';
-  return '<article class="card wlcard" data-sym="'+esc(sym)+'">'
-    +'<div class="wltop"><div class="wlnm">'+esc(nm)+' <em class="tk">'+esc(sym)+'</em></div>'+pctHtml+'<button type="button" class="wlx" data-wlx="'+esc(sym)+'" aria-label="관심종목에서 빼기" title="관심종목에서 빼기">✕</button></div>'
-    +((pxHtml||tail)?'<div class="wlbot">'+pxHtml+(tail?'<span class="wlnote">'+esc(tail)+'</span>':'')+'</div>':'')
-    +'</article>';
+  const ctry=(w&&w.country)?String(w.country):(tv.country?countryTxt(tv.country):'');
+  const tg=wltOf(sym); const cd=tg&&tg.c?wltCatDef(tg.c):null;
+  const memo=tg&&tg.m?String(tg.m):'';
+  const pol=wlNewsPol(sym);
+  let tags='';
+  if(cd) tags+='<span class="wlTag '+cd.cls+'">'+esc(cd.label)+'</span>';
+  if(memo) tags+='<span class="wlMemo">'+esc(memo)+'</span>';
+  if(note) tags+='<span class="wlTag">'+esc(note)+'</span>';
+  if(ctry) tags+='<span class="wlTag">'+esc(ctry)+'</span>';
+  if(pol>0) tags+='<span class="wlTag pu">뉴스 호재</span>'; else if(pol<0) tags+='<span class="wlTag dn">뉴스 악재</span>';
+  const pctHtml=pct!=null?'<b class="wlPct '+(up?'u':'d')+'">'+pctTxt(pct)+'</b>':'<b class="wlPct wait">시세 확인 중</b>';
+  const pxHtml=px!=null?'<b class="wlPx">'+usd(px)+'</b>':'';
+  return '<div class="wlRow" data-sym="'+esc(sym)+'">'+scrBadgeHtml(sym)
+    +'<div class="wlMid"><div class="wlL1"><b class="wlName">'+esc(nm)+'</b><em class="tk">'+esc(sym)+'</em></div>'
+    +'<div class="wlTags">'+(tags||'<span class="wlMemo" style="color:var(--tx3)">분류·메모 없음</span>')+'</div></div>'
+    +'<div class="wlRight">'+pxHtml+pctHtml+'</div>'
+    +'<button type="button" class="wlBtn wlPen" data-wle="'+esc(sym)+'" aria-label="분류·메모 편집" title="분류·메모">✎</button>'
+    +'<button type="button" class="wlBtn wlx" data-wlx="'+esc(sym)+'" aria-label="관심종목에서 빼기" title="관심종목에서 빼기">✕</button>'
+    +'</div>';
+}
+function renderWlChips(){
+  const sc=$('#wlSortChips');
+  if(sc){
+    if(!WL.rows.length){ sc.hidden=true; sc.innerHTML=''; }
+    else{ sc.hidden=false; sc.innerHTML=[['added','담은 순'],['up','오른 순'],['down','내린 순']].map(x=>'<button type="button" class="scrChip'+(WL.sort===x[0]?' on':'')+'" data-wls="'+x[0]+'">'+x[1]+'</button>').join(''); }
+  }
+  const cc=$('#wlCatChips');
+  if(cc){
+    if(!WL.rows.length){ cc.hidden=true; cc.innerHTML=''; return; }
+    cc.hidden=false;
+    const cnt={all:WL.rows.length, none:0}; WLT_CATS.forEach(c=>{ cnt[c.k]=0; });
+    for(const w of WL.rows){ const sym=watchRowSym(w); const tg=wltOf(sym); const c=(tg&&tg.c&&wltCatDef(tg.c))?tg.c:''; if(c) cnt[c]++; else cnt.none++; }
+    const list=[['all','전체']].concat(WLT_CATS.map(c=>[c.k,c.label])).concat([['none','분류 없음']]);
+    const cur=WL.cat||'all';
+    cc.innerHTML=list.map(x=>'<button type="button" class="scrChip'+(cur===x[0]?' on':'')+'" data-wlc="'+x[0]+'">'+esc(x[1])+'<span class="n">'+cnt[x[0]]+'</span></button>').join('');
+  }
 }
 function renderBriefWatch(){
   const box=$('#bfWatch'); if(!box) return;
   const at=$('#bfWatchAt');
+  renderWlChips();
   if(!WL.at&&!WL.rows.length){ box.innerHTML='<div class="loading" style="padding:14px 16px">관심종목을 불러오는 중…</div>'; if(at) at.textContent=''; return; }
   if(!WL.rows.length){ box.innerHTML='<div class="wlEmpty">'+(WL.err?'관심종목을 불러오지 못했어요. 잠시 뒤 다시 확인할게요.':'아직 관심종목이 없어요 — 종목을 열어 📌로 담아 보세요')+'</div>'; if(at) at.textContent=''; return; }
-  box.innerHTML=WL.rows.map(watchCardHtml).join('');
-  if(at) at.textContent='누르면 상세 · ✕ 빼기';
+  const all=WL.rows.map(w=>({w:w, sym:watchRowSym(w)}));
+  const filt=WL.cat||'all';
+  const shown=all.filter(x=>{
+    const tg=wltOf(x.sym); const c=(tg&&tg.c&&wltCatDef(tg.c))?tg.c:'';
+    if(filt==='all') return true; if(filt==='none') return !c; return c===filt;
+  });
+  const pctOf=x=>{ const q=st.quotes[x.sym]; const live=q?liveOf(q,st.sess):null; return (live&&live.pct!=null)?live.pct:null; };
+  if(WL.sort==='up') shown.sort((a,b)=>{ const pa=pctOf(a), pb=pctOf(b); return (pb==null?-1e9:pb)-(pa==null?-1e9:pa); });
+  else if(WL.sort==='down') shown.sort((a,b)=>{ const pa=pctOf(a), pb=pctOf(b); return (pa==null?1e9:pa)-(pb==null?1e9:pb); });
+  if(!shown.length){ box.innerHTML='<div class="wlEmpty">이 분류의 관심종목이 없어요.<br>위 칩에서 다른 분류를 눌러 보세요.</div>'; return; }
+  box.innerHTML=shown.map(x=>wlRowHtml(x.w)).join('');
+  if(at) at.textContent='누르면 상세 · ✎ 분류·메모 · ✕ 빼기';
+  koWarm(shown.map(x=>({sym:x.sym,name:(x.w&&x.w.name)||''})).filter(x=>x.name));
 }
+function renderWlEditCats(){
+  const el=$('#wlEditCats'); if(!el) return;
+  el.innerHTML=WLT_CATS.map(c=>'<button type="button" class="wlECat '+c.cls+(WL.editCat===c.k?' on':'')+'" data-wec="'+c.k+'">'+esc(c.label)+'</button>').join('');
+}
+function openWlEdit(sym){
+  const s=String(sym||'').toUpperCase(); if(!s) return;
+  const w=WL.rows.find(x=>watchRowSym(x)===s); const q=st.quotes[s]; const tv=st.tvRows.get(s)||{};
+  const nm=(w&&w.name)?String(w.name):koOf(s,cnbcName(q,s)||tv.description||s);
+  const tg=wltOf(s)||{};
+  WL.edit=s; WL.editCat=(tg.c&&wltCatDef(tg.c))?tg.c:''; WL.editMemo=tg.m?String(tg.m):'';
+  const t=$('#wlEditTitle'), k=$('#wlEditTk'), m=$('#wlEditMemo');
+  if(t) t.textContent=nm; if(k) k.textContent=s; if(m) m.value=WL.editMemo;
+  renderWlEditCats();
+  const box=$('#wlEdit'); if(box) box.hidden=false;
+  document.body.classList.add('locked');
+}
+function closeWlEdit(){ const box=$('#wlEdit'); if(box) box.hidden=true; WL.edit=null; document.body.classList.remove('locked'); }
+function saveWlEdit(){
+  const s=WL.edit; if(!s){ closeWlEdit(); return; }
+  const m=$('#wlEditMemo'); const memo=String(m?m.value:'').trim().slice(0,60);
+  const c=WL.editCat||'';
+  if(c||memo) WL.tags[s]={c:c,m:memo}; else delete WL.tags[s];
+  saveWatchTags(); closeWlEdit(); renderBriefWatch(); toast('저장했어요');
+}
+function clearWlEdit(){ const s=WL.edit; if(s){ delete WL.tags[s]; saveWatchTags(); } closeWlEdit(); renderBriefWatch(); toast('분류·메모를 지웠어요'); }
 function renderBrief(){
   const top=$('#bfTop'), sum=$('#bfSum'), head=$('#bfHead'); if(!top||!sum) return;
   const d=BF.data;
@@ -4676,7 +4815,15 @@ $('#nfRest').addEventListener('click',e=>{ if(e.target.closest('a')) return; con
 $('#afKings').addEventListener('click',e=>{ if(e.target.closest('a')) return; const card=e.target.closest('[data-sym]'); if(card) openSheet(card.dataset.sym); });
 $('#afList').addEventListener('click',e=>{ const card=e.target.closest('[data-sym]'); if(card) openSheet(card.dataset.sym); });
 $('#bfTop').addEventListener('click',e=>{ const c=e.target.closest('[data-bsym]'); if(c&&c.dataset.bsym) openAnySheet(c.dataset.bsym); });
-$('#bfWatch').addEventListener('click',e=>{ const x=e.target.closest('[data-wlx]'); if(x){ e.preventDefault(); e.stopPropagation(); watchRemove(x.dataset.wlx); toast('관심종목에서 뺐어요'); return; } const c=e.target.closest('[data-sym]'); if(!c) return; const sym=c.dataset.sym; if(st.quotes[sym]||st.tvRows.get(sym)) openSheet(sym); else openAnySheet(sym); });
+$('#bfWatch').addEventListener('click',e=>{ const ed=e.target.closest('[data-wle]'); if(ed){ e.preventDefault(); e.stopPropagation(); openWlEdit(ed.dataset.wle); return; } const x=e.target.closest('[data-wlx]'); if(x){ e.preventDefault(); e.stopPropagation(); watchRemove(x.dataset.wlx); toast('관심종목에서 뺐어요'); return; } const c=e.target.closest('[data-sym]'); if(!c) return; const sym=c.dataset.sym; if(st.quotes[sym]||st.tvRows.get(sym)) openSheet(sym); else openAnySheet(sym); });
+$('#wlSortChips').addEventListener('click',e=>{ const b=e.target.closest('[data-wls]'); if(!b) return; WL.sort=b.dataset.wls; renderBriefWatch(); });
+$('#wlCatChips').addEventListener('click',e=>{ const b=e.target.closest('[data-wlc]'); if(!b) return; WL.cat=b.dataset.wlc; renderBriefWatch(); });
+$('#wlEditCats').addEventListener('click',e=>{ const b=e.target.closest('[data-wec]'); if(!b) return; WL.editCat=(WL.editCat===b.dataset.wec?'':b.dataset.wec); renderWlEditCats(); });
+$('#wlEditClose').addEventListener('click',closeWlEdit);
+$('#wlEditSave').addEventListener('click',saveWlEdit);
+$('#wlEditClear').addEventListener('click',clearWlEdit);
+$('#wlEdit').addEventListener('click',e=>{ if(e.target&&e.target.id==='wlEdit') closeWlEdit(); });
+$('#wlEditMemo').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); saveWlEdit(); } });
 $('#shWatch').addEventListener('click',function(){
   const sym=(this.dataset.sym||st.detailSym||'').toUpperCase(); if(!sym||sym.indexOf('COIN:')===0) return;
   if(watchIsIn(sym)){ watchRemove(sym); toast('관심종목에서 뺐어요'); }
