@@ -748,12 +748,12 @@
   <nav class="tabs" id="tabs">
     <button data-tab="brief"><i>☀️</i>모닝 요약</button>
     <button data-tab="home" class="on"><i>⚡</i>한눈에</button>
+    <button data-tab="rank"><i>🏆</i>랭킹</button>
     <button data-tab="news"><i>👑</i>실시간</button>
+    <button data-tab="cap"><i>📡</i>포착<b class="cnt" id="tabCapCnt"></b></button>
+    <button data-tab="scre"><i>🔎</i>필터</button>
     <button data-tab="after"><i>🌙</i>애프터</button>
     <button data-tab="acc"><i>🧺</i>매집</button>
-    <button data-tab="scre"><i>🔎</i>필터</button>
-    <button data-tab="rank"><i>🏆</i>랭킹</button>
-    <button data-tab="cap"><i>📡</i>포착<b class="cnt" id="tabCapCnt"></b></button>
     <button data-tab="coin"><i>🪙</i>코인</button>
     <button data-tab="guide"><i>📖</i>보는법</button>
     <button data-tab="book"><i>📚</i>참고서</button>
@@ -4068,7 +4068,7 @@ $('#homeNow').addEventListener('click',e=>{ const b=e.target.closest('[data-gora
 $('#alertBar').addEventListener('click',e=>{ const c=e.target.closest('[data-sym]'); if(c) openSheet(c.dataset.sym); });
 $('#tabs').addEventListener('click',e=>{ const b=e.target.closest('[data-tab]'); if(!b) return; switchTab(b.dataset.tab); });
 function switchTab(t){ st.tab=t; $$('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.tab===t));
-  ['brief','home','news','after','acc','scre','rank','cap','coin','guide','book'].forEach(k=>{ const s=$('#tab-'+k); if(s) s.hidden=(k!==t); });
+  ['brief','home','rank','news','cap','scre','after','acc','coin','guide','book'].forEach(k=>{ const s=$('#tab-'+k); if(s) s.hidden=(k!==t); });
   const tb=$('#tabs'), onb=$('#tabs button.on'); if(tb&&onb){ try{ tb.scrollLeft=Math.max(0,onb.offsetLeft-(tb.clientWidth-onb.offsetWidth)/2); }catch(e){} }
   if(t==='home'){ renderHome(); loadMarketNews(false); }
   else if(t==='news'){ renderNewsTab(); loadNewsTab(false); }
