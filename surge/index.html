@@ -597,6 +597,11 @@
   .sig.rtag{background:#eef1f6;color:#475467}
   .sig.kick{background:#f2f0ea;color:#4a4438;border:1px solid #cfc9bb}
   .sig.kick.dn{background:rgba(37,99,235,.10);color:#1d4ed8;border-color:#bfd3fb}
+  .sig.mom{background:#f2f0ea;color:#4a4438;border:1px solid #cfc9bb}
+  .sig.mom.u{background:rgba(220,38,38,.10);color:#b91c1c;border-color:#f3c1c1}
+  .sig.mom.d{background:rgba(37,99,235,.10);color:#1d4ed8;border-color:#bfd3fb}
+  .sig.mom.risk{background:rgba(180,83,9,.12);color:#9a4a0c;border-color:#e6c9a8}
+  .sig.mom.vol{background:rgba(180,83,9,.10);color:#9a4a0c;border-color:#e6c9a8}
   .sig.halt{background:#fef3f2;color:#b42318;border:1px solid #fecdca}
 
   .livecards{padding:4px 14px 0;display:flex;flex-direction:column;gap:6px}
@@ -1567,6 +1572,59 @@ async function fetchBars(sym,e,sess,full){
 }
 function sma(arr,n){ if(!arr||arr.length<n) return null; let s=0; for(let i=arr.length-n;i<arr.length;i++) s+=arr[i]; return s/n; }
 function closeBefore(bars,ms){ let c=null; for(let i=0;i<bars.length;i++){ if(bars[i].ms<=ms) c=bars[i].c; else break; } return c; }
+/* ── 순간 포착 태그 (단타맵식: 시각 + 이유) ── */
+function volShort(v){ if(v>=10000) return (v/10000).toFixed(1).replace(/\.0$/,'')+'만주'; return Math.round(v).toLocaleString('ko-KR')+'주'; }
+function momentsOf(bars, px){
+  if(!bars||bars.length<4) return [];
+  const M=60000, last=bars[bars.length-1];
+  const open=bars[0].o||bars[0].c;
+  const cur=(px!=null&&isFinite(px))?px:last.c;
+  let hi=-1, hiMs=0, lo=Infinity, loMs=0;
+  for(const b of bars){ if(b.h>hi){ hi=b.h; hiMs=b.ms; } if(b.l<lo){ lo=b.l; loMs=b.ms; } }
+  const curHi=(cur>hi)?cur:hi, curLo=(cur<lo)?cur:lo;
+  const dayPct=(cur/open-1)*100, hiPct=(curHi/open-1)*100, offHi=(cur/curHi-1)*100, offLo=(cur/curLo-1)*100;
+  const cands=[];
+  const prevAvg=(i,n)=>{ let t=0,c=0; for(let j=Math.max(0,i-n);j<i;j++){ t+=bars[j].v; c++; } return c?t/c:0; };
+  const idxOf=(b)=>bars.indexOf(b);
+  // 최근 15분만 이벤트로 본다
+  const near=bars.filter(b=>b.ms>=last.ms-14*M);
+  // 설거지: 장중 +30% 이상 갔다가 고점 대비 -25% 이하
+  if(hiPct>=30 && offHi<=-25 && hiMs>=(last.ms-30*M))
+    cands.push({k:'설거지', cls:'risk', ts:hiMs, txt:'고점 '+usd(curHi)+' → '+usd(cur)+' ('+offHi.toFixed(0)+'%)'});
+  // 꺾임: +3% 이상 올랐는데 고점 대비 -8% 이상 밀림
+  if(dayPct>=3 && offHi<=-8 && hiMs>=(last.ms-20*M))
+    cands.push({k:'꺾임', cls:'d', ts:Math.max(hiMs,last.ms), txt:'고점 '+usd(curHi)+' → '+offHi.toFixed(0)+'%'});
+  // 반등: 저점 대비 +3% 이상 올라오는 중
+  if(offLo>=3 && offLo<=40 && loMs>=(last.ms-15*M) && curHi>=open*0.7)
+    cands.push({k:'반등', cls:'u', ts:last.ms, txt:'저점 '+usd(curLo)+' → +'+offLo.toFixed(1)+'%'});
+  for(let i=bars.length-near.length;i<bars.length;i++){
+    if(i<1) continue;
+    const b=bars[i], p=bars[i-1];
+    // 급등 시작: 1분 새 +3% 이상
+    const chg=(b.c/p.c-1)*100;
+    if(chg>=3) cands.push({k:'급등 시작', cls:'u', ts:b.ms, txt:'1분 새 +'+chg.toFixed(1)+'%'});
+    // 거래량 폭발: 직전 5봉 평균의 3배 이상 + 5,000주 이상
+    const avg=prevAvg(i,5);
+    if(avg>0 && b.v>=avg*3 && b.v>=5000)
+      cands.push({k:'거래량 폭발', cls:'vol', ts:b.ms, txt:'1분 새 거래 +'+volShort(b.v)});
+    // 하락 2연속: 2봉 연속 하락 + 3분 거래량이 직전 3봉 평균의 2배 이상
+    if(i>=2 && b.c<b.o && p.c<p.o){
+      const v3=b.v+p.v+(bars[i-2]?bars[i-2].v:0), a3=prevAvg(i-2,3);
+      if(a3>0 && v3>=a3*2 && v3>=8000)
+        cands.push({k:'하락 2연속', cls:'d', ts:b.ms, txt:'3분 새 거래 +'+volShort(v3)});
+    }
+  }
+  if(!cands.length) return [];
+  // 가장 최근 이벤트 우선, 같은 종류는 하나만
+  cands.sort((a,b)=>b.ts-a.ts);
+  const seen={}, out=[];
+  for(const c of cands){ if(seen[c.k]) continue; seen[c.k]=1; out.push(c); if(out.length>=2) break; }
+  return out;
+}
+function momBadgeHtml(mom){
+  if(!mom||!mom.length) return '';
+  return mom.map(m=>'<span class="sig mom '+m.cls+'">🏷 '+m.k+' '+kstHMS(m.ts)+' · '+esc(m.txt)+'</span>').join('');
+}
 function intraday(bars, px, avgDaily, elapsed){
   if(!bars||!bars.length) return null;
   const last=bars[bars.length-1]; const M=60000;
@@ -1591,7 +1649,7 @@ function intraday(bars, px, avgDaily, elapsed){
   const upPct=(up+dn)>0?up/(up+dn)*100:null;
   let trend='flat'; if(px!=null&&ma5!=null&&ma20!=null){ if(px>ma5&&ma5>=ma20) trend='up'; else if(px<ma5&&ma5<=ma20) trend='down'; }
   return {total:total,upPct:upPct,amt:amt,ratio5:ratio5,ratio30:ratio30,chg1:chg1,chg5:chg5,ma5:ma5,ma20:ma20,trend:trend,
-    v5:v5,v30:v30,lastMs:last.ms,firstMs:bars[0].ms,spanMin:spanMin,kick:kickOf(bars,px),luld:luldScan(bars)};
+    v5:v5,v30:v30,lastMs:last.ms,firstMs:bars[0].ms,spanMin:spanMin,kick:kickOf(bars,px),luld:luldScan(bars),mom:momentsOf(bars,px)};
 }
 
 /* ───────── 후보 점수 ───────── */
@@ -1962,7 +2020,8 @@ function cardHtml(c,rank){
   const ep=st.halts[c.sym]; const haltB=(ep&&!ep.resumed)?'<span class="sig halt">⏸ 거래정지 중</span>':'<span class="sig halt" hidden></span>';
   const sq=squeezeOf(c.sym,c.pct,c.vol,c.tv); const sqB=(sq&&sq.score>=60)?'<span class="sig '+(sq.score>=75?'risk':'rtag')+'">🩳 스퀴즈 '+sq.score+'</span>':'';
   const riskB=riskBadgeHtml(c.sym,c,3);
-  const sigHtml=stt+kickB+(haltB.indexOf('hidden')<0?haltB:'')+sqB+sigs.map(s=>'<span class="sig '+s.cls+'">'+esc(s.t)+'</span>').join('')+riskB;
+  const momB=momBadgeHtml(c.intra&&c.intra.mom);
+  const sigHtml=momB+stt+kickB+(haltB.indexOf('hidden')<0?haltB:'')+sqB+sigs.map(s=>'<span class="sig '+s.cls+'">'+esc(s.t)+'</span>').join('')+riskB;
   const vMult=Math.min(12,Math.max(0.05,c.relAdj)); const vpct=Math.min(100,Math.round(vMult/12*100));
   const country=c.country? countryTxt(c.country) : '';
   return '<article class="card" data-sym="'+esc(c.sym)+'">'
@@ -2000,7 +2059,7 @@ function accCardHtml(c,rank){
     +'<div class="accbar"><i style="width:'+a.score+'%;background:'+col+'"></i><u style="left:65%"></u></div>'
     +'<div class="priceRow"><div class="priceBig">'+usd(c.px)+'</div><div class="priceSub"><span class="won">'+won(c.px)+'</span></div><div class="chgBig '+(c.pct>=0?'u':'d')+'">'+pctTxt(c.pct)+'</div>'+sparkSvg(c.intraCloses,c.pct>=0,64,30)+'</div>'
     +(reasons?'<div class="sigs">'+reasons+'</div>':'')
-    +'<div class="sigs">'+stateBadgeHtml(stateInputOf(c),3)+riskBadgeHtml(c.sym,c,2)+((c.intra&&c.intra.kick)?'<span class="sig kick">⚡ 킥 '+kstHMS(c.intra.kick.ts)+'</span>':'')+'</div>'
+    +'<div class="sigs">'+momBadgeHtml(c.intra&&c.intra.mom)+stateBadgeHtml(stateInputOf(c),3)+riskBadgeHtml(c.sym,c,2)+((c.intra&&c.intra.kick)?'<span class="sig kick">⚡ 킥 '+kstHMS(c.intra.kick.ts)+'</span>':'')+'</div>'
     +lvlRow(c.plan)
     +bandLineHtml({px:c.px,prev:c.prev,mcap:c.mcap})
     +'</article>';
@@ -2035,7 +2094,7 @@ function rankCardHtml(tv,rank,pct,vol){
     +'<div class="crow"><span class="rank">'+rank+'</span><div class="nm"><b>'+esc(koOf(tv.sym,name))+' <em class="tk">'+esc(tv.sym)+'</em></b><span>'+esc(countryTxt(tv.country))+'</span></div>'
     +'<div class="chgBig '+(up?'u':'d')+'">'+pctTxt(pct)+'</div></div>'
     +'<div class="rankrow"><span class="priceBig" style="font-size:21px">'+usd(px)+'</span><span class="won">'+won(px)+'</span><span class="rkvol">거래량 '+volTxt(vol)+' · 거래대금 '+moneyTxt(vol*px)+(st.krw?' ('+wonBig(vol*px)+')':'')+'</span></div>'
-    +((sb||riskTags(tv.sym).length)?'<div class="sigs">'+sb+riskBadgeHtml(tv.sym,null,2)+'</div>':'')
+    +((sb||riskTags(tv.sym).length||(st.bars.get(tv.sym)&&st.bars.get(tv.sym).intra&&st.bars.get(tv.sym).intra.mom&&st.bars.get(tv.sym).intra.mom.length))?'<div class="sigs">'+momBadgeHtml(st.bars.get(tv.sym)&&st.bars.get(tv.sym).intra&&st.bars.get(tv.sym).intra.mom)+sb+riskBadgeHtml(tv.sym,null,2)+'</div>':'')
     +bandLineHtml({px:px,prev:(live&&live.base)||num(q&&q.previous_day_closing),mcap:num(q&&q.mktcapView)||num(tv.market_cap_basic)})
     +'</article>';
 }
@@ -2101,7 +2160,7 @@ function homeCardHtml(c,rank){
     +'<div class="hg"><span>매집 신호</span><div class="gbar"><i style="width:'+(a.score||0)+'%;background:'+accColor(a.score||0)+'"></i></div><b>'+a.score+'</b></div>'
     +'<div class="hg"><span>차트 심리</span><div class="gbar"><i style="width:'+s.score+'%;background:'+(s.score>=50?'#ff5a5f':'#4c8dff')+'"></i></div><b>'+s.score+'</b></div>'
     +'</div>'
-    +'<div class="sigs">'+stateBadgeHtml(stateInputOf(c),3)+((c.intra&&c.intra.kick)?'<span class="sig kick">⚡ 킥 '+kstHMS(c.intra.kick.ts)+'</span>':'')+riskBadgeHtml(c.sym,c,3)+'</div>'
+    +'<div class="sigs">'+momBadgeHtml(c.intra&&c.intra.mom)+stateBadgeHtml(stateInputOf(c),3)+((c.intra&&c.intra.kick)?'<span class="sig kick">⚡ 킥 '+kstHMS(c.intra.kick.ts)+'</span>':'')+riskBadgeHtml(c.sym,c,3)+'</div>'
     +lvlRow(p)
     +bandLineHtml({px:c.px,prev:c.prev,mcap:c.mcap})
     +'<div class="hailine">'+line.i+' '+esc(line.t)+'</div>'
@@ -3473,7 +3532,7 @@ const BOOK_TIPS=[
 ];
 const BOOK_SECS=[
   {ico:'🃏',t:'① 카드 읽는 법',html:'<p><b>5분선(짙은 회색)</b>은 최근 5분 평균 가격이다. 가격이 이 선 위에 있으면 짧은 흐름은 위쪽, 아래면 아래쪽이다.</p><p><b>거래대금</b>은 가격 × 거래량이다. <span class="ex">예: $50M ≈ 약 660억원(환율 1,320원 기준)</span>처럼 클수록 돈이 많이 오갔다.</p><p><b>고점 대비 낙폭</b>은 오늘 고가에서 지금 가격이 얼마나 내려왔는지다. <span class="ex">고가 $2.00 → 지금 $1.40이면 -30%</span>, 이미 힘이 빠진 자리다.</p><p><b>손절선 5~7%</b>는 보통 종목에서 매수 전에 정하는 선이다. <span class="ex">$2.00에 샀다면 손절 $1.86~$1.90</span>. 초소형 급등주는 변동성이 커서 -10~15%로 넓히고 수량을 줄인다(룰북). <span class="ex">근거: 통상 기준 · 단타 룰북</span></p>'},
-  {ico:'🏷️',t:'② 배지 읽는 법 (신호·상태·위험·킥)',html:'<p><b>신호 배지</b></p><ul><li><b>거래량 2배(RVOL 2)</b> — 오늘 거래량이 10일 평균의 2배.</li><li><b>수급 1.5배</b> — 최근 5분 거래량이 직전 5분의 1.5배.</li><li><b>상승 흐름</b> — 5분선이 20분선 위에 있다.</li><li><b>고점 돌파</b> — 현재가가 오늘 고가의 99.5% 이상.</li><li><b>매수 우세 55%</b> — 오르며 끝난 1분봉 거래량이 55% 이상.</li><li><b>매집 65</b> — 거래량↑ · 변동폭 작음 · 시가/VWAP 위 · 고가 부근을 합산한 점수 65 이상.</li></ul><p><b>상태 배지(단타맵 참고 · 우리 데이터 규칙)</b> — 규칙은 ⑨ 참고</p><ul><li><b>🔥 급등</b> — +20% 이상, 또는 +8% 이상이면서 RVOL 2배↑나 고점의 90% 위.</li><li><b>↘ 꺾임(추정)</b> — +3% 이상 올랐지만 고점 대비 -12% 이상 밀렸고, 5분 흐름이 약세거나 VWAP 아래.</li><li><b>↗ 반등(추정)</b> — 오늘 저점에서 +5% 이상 올라오고 있고 5분선 위/5분 흐름 상승.</li><li><b>🪣 설거지 의심(추정)</b> — 장중 +30% 이상 갔다가 고점 대비 -25% 이상 밀렸는데 거래량은 3배↑ (물량 털이 의심).</li><li><b>📊 거래량 급증</b> — RVOL 5배 이상.</li><li><b>📉 급락</b> — -10% 이하.</li></ul><p><b>위험 태그</b> — 병합 상습·설거지 N회·차입난(희석 위험)·ELOC·ATM·상장 경고 등. 근거와 산출식은 ⑩ 참고.</p><p><b>⚡ 킥 04:12</b> — 직전 2개 5분봉 저점에서 +3% 이상 반등했는데, 그 저점이 그 전 5분봉 종가보다 -3% 이상 낮았던(급락 뒤) 자리이고 거래량이 직전 3개 5분봉 평균의 2배 이상인 순간(한국시간).</p>'},
+  {ico:'🏷️',t:'② 배지 읽는 법 (신호·상태·위험·킥)',html:'<p><b>신호 배지</b></p><ul><li><b>거래량 2배(RVOL 2)</b> — 오늘 거래량이 10일 평균의 2배.</li><li><b>수급 1.5배</b> — 최근 5분 거래량이 직전 5분의 1.5배.</li><li><b>상승 흐름</b> — 5분선이 20분선 위에 있다.</li><li><b>고점 돌파</b> — 현재가가 오늘 고가의 99.5% 이상.</li><li><b>매수 우세 55%</b> — 오르며 끝난 1분봉 거래량이 55% 이상.</li><li><b>매집 65</b> — 거래량↑ · 변동폭 작음 · 시가/VWAP 위 · 고가 부근을 합산한 점수 65 이상.</li></ul><p><b>상태 배지(단타맵 참고 · 우리 데이터 규칙)</b> — 규칙은 ⑨ 참고</p><ul><li><b>🔥 급등</b> — +20% 이상, 또는 +8% 이상이면서 RVOL 2배↑나 고점의 90% 위.</li><li><b>↘ 꺾임(추정)</b> — +3% 이상 올랐지만 고점 대비 -12% 이상 밀렸고, 5분 흐름이 약세거나 VWAP 아래.</li><li><b>↗ 반등(추정)</b> — 오늘 저점에서 +5% 이상 올라오고 있고 5분선 위/5분 흐름 상승.</li><li><b>🪣 설거지 의심(추정)</b> — 장중 +30% 이상 갔다가 고점 대비 -25% 이상 밀렸는데 거래량은 3배↑ (물량 털이 의심).</li><li><b>📊 거래량 급증</b> — RVOL 5배 이상.</li><li><b>📉 급락</b> — -10% 이하.</li></ul><p><b>위험 태그</b> — 병합 상습·설거지 N회·차입난(희석 위험)·ELOC·ATM·상장 경고 등. 근거와 산출식은 ⑩ 참고.</p><p><b>🏷 순간 포착 태그</b> — 1분봉으로 잡은 최근 15분 안의 순간을 <b>시각(한국시간) · 이유</b>와 함께 붙인다(단타맵 참고). <b>급등 시작</b>(1분 새 +3%↑) · <b>거래량 폭발</b>(직전 5봉 평균의 3배↑ · 5,000주↑) · <b>꺾임</b>(+3%↑ 올랐다 고점 대비 -8%↓) · <b>반등</b>(저점 대비 +3%↑) · <b>하락 2연속</b>(2봉 연속 음봉 + 3분 거래량 2배↑) · <b>설거지</b>(장중 +30%↑ 뒤 고점 대비 -25%↓). 가장 최근 것 2개만 표시한다.</p><p><b>⚡ 킥 04:12</b> — 직전 2개 5분봉 저점에서 +3% 이상 반등했는데, 그 저점이 그 전 5분봉 종가보다 -3% 이상 낮았던(급락 뒤) 자리이고 거래량이 직전 3개 5분봉 평균의 2배 이상인 순간(한국시간).</p>'},
   {ico:'📚',t:'③ 용어 사전',html:'<ul><li><b>RVOL</b> — 당일 거래량 ÷ 평균(10일) 거래량. <span class="ex">RVOL 5배 = 평소보다 5배 많이 거래</span>. 프리·애프터장에서는 그날 거래량을 10일 평균 하루 거래량과 비교한 값이라 실제보다 작게 나올 수 있다.</li><li><b>VWAP·세력 추정 평단</b> — 당일 거래량 가중 평균가. 정확한 세력 평단이 아닌 <b>짐작값</b>이다. <span class="ex">현재가가 추정 평단의 3배 이상이면 ⚠ 차익 여유 큼</span>.</li><li><b>체결강도</b> — 매수 체결량 ÷ 매도 체결량 × 100. 100%를 넘으면 매수세가 더 강하다.</li><li><b>상킥·하킥</b> — 위로 꺾어 올리는 순간적 급등(상킥), 아래로 꺾어 내리는 순간적 급락(하킥). 이 페이지의 <b>킥</b>은 급락 뒤 거래량을 동반한 순간 급반등을 5분봉 규칙으로 잡은 것이다(⑫).</li><li><b>매집</b> — 거래량은 늘었는데 가격은 조용히 버티며 고가 부근에 머무는 모습(추정).</li><li><b>공매도 잔고</b> — 공매도로 팔린 주식이 남아 있는 비율. 미국은 월 2회 공시라 최대 2주 늦다. 이 페이지는 Yahoo Finance 공개 데이터 스냅샷(shortPercentOfFloat·shortRatio)으로 <b>공매도 스퀴즈 점수</b>를 계산한다(⑬). 값이 없으면 데이터 없음으로 표시한다.</li><li><b>역분할(감자)·유상증자</b> — 역분할은 주식 수를 줄여 가격을 올리는 병합(보통 상장 유지용). 유상증자는 새 주식을 찍어 돈을 들이는 것이라 물량 부담.</li><li><b>유상증자 신주 발행가</b> — 새 주식을 발행하는 가격. 현재가보다 낮게 정해지는 경우가 많아 가격에 부담으로 작용한다.</li><li><b>다크풀</b> — 장외에서 기관끼리 거래한 물량. 무료로 볼 수 있는 공개 데이터가 없어 이 화면에서 뺐다.</li><li><b>LULD(상·하한가 정지)</b> — Limit Up-Limit Down. 가격이 5분 동안 정해진 밴드를 벗어나면 5분간 거래가 멈추고(LULD pause), 계속 밴드 밖이면 5분씩 연장된다. 밴드폭은 대체로 $3 초과 5%, $0.75~$3 20%, $0.75 미만은 $0.15와 75% 중 작은 쪽(보통주 Tier 1 기준 · 거래소 규정). 프리·애프터장에는 적용되지 않는다.</li><li><b>gap and fade</b> — 시초에 갭으로 뛰었다가 서서히 밀려 첫 갭을 메우는 흐름.</li><li><b>ELOC</b> — Equity Line of Credit. 필요할 때마다 회사가 시장에 신주를 팔 수 있는 약정으로, 물량 부담(희석)이 크다.</li><li><b>ATM</b> — At-The-Market. 시장 가격으로 수시로 신주를 파는 방식.</li></ul>'},
   {ico:'🚀',t:'④ 급등주가 한 킥 더 갈 조짐 8가지',html:'<ul><li>거래대금이 직전 30분보다 2배 이상으로 늘어난다. <span class="ex">예: 5분 거래대금 $2M → $5M</span></li><li>5분선 위를 유지하면서 오늘 고점을 다시 넘어선다.</li><li>RVOL이 5배 이상으로 유지된다.</li><li>호재 뉴스·공시가 당일(24시간 이내)이고 기사가 추가된다.</li><li>프리장 고점을 본장에서도 지킨다.</li><li>LULD 상한 부근에서 5분 정지된 뒤 다시 거래가 붙으며 위로 재개된다.</li><li>거래량이 줄며 눌렸다가 다시 거래량과 함께 고점을 돌파한다.</li><li>같은 테마(바이오·AI·수소 등) 종목들이 같이 오른다.</li></ul><p><span class="ex">성격: 카톡방 매매법에서 뽑은 조짐 + 통상 기준(참고용)</span></p>'},
   {ico:'🌅',t:'⑤ 프리장 → 본장 이어지는지 체크 4가지',html:'<ul><li>프리장 거래대금이 줄지 않고 본장에서도 늘어난다.</li><li>프리장 고점 위에서 본장이 시작된다(gap 유지).</li><li>시초 5분 거래량이 프리장 5분 평균보다 많다.</li><li>RVOL이 3배 이상 유지된다.</li></ul><p>하나라도 무너지면 추격하지 않고 관망한다. <span class="ex">(통상 기준)</span></p>'},
