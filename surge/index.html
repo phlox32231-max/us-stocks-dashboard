@@ -436,6 +436,7 @@
   .tabs{position:sticky;left:0;right:0;top:0;bottom:auto;margin:0;padding:4px 4px;z-index:45;border-radius:0;background:#fbf9f3;border-bottom:1px solid #ddd8cb;box-shadow:0 2px 8px rgba(60,50,30,.06);gap:2px;overflow-x:hidden;flex-wrap:nowrap;display:flex;width:100%;box-sizing:border-box}
   .tabs button{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:5px 0;border-radius:5px;font-size:clamp(8.5px,2.55vw,9.5px);font-weight:800;color:#5b6676;line-height:1.15;white-space:nowrap;overflow:hidden}
   .tabs button[data-tab="brief"]{flex-grow:1.7}
+  .tabs button[data-tab="journal"]{flex-grow:1.45}
   .tabs button i{font-style:normal;font-size:13px;line-height:1.1}
   .tabs button.on{background:rgba(109,103,92,.12);color:#6d675c;box-shadow:inset 0 2px 0 0 #6d675c}
   .tabs .cnt{color:#0d9488;font-size:clamp(7px,2.2vw,10.5px)}
@@ -899,6 +900,161 @@
   .wlEditBtns .wlEDel{background:#eef1f6;color:#475467;flex:0 0 40%}
   .wlEditBtns .wlESave{background:linear-gradient(135deg,#6d675c,#0d9488);color:#fff}
 </style>
+<!-- journal-css:start -->
+<style>
+/* ══════ 📓 매매일지 탭: trade-journal 미니앱 CSS를 #tab-journal 아래로 스코프 ══════ */
+#tab-journal .wrap{max-width:560px;margin:0 auto;padding:18px 16px calc(48px + env(safe-area-inset-bottom))}
+#tab-journal .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+#tab-journal h1{font-family:Jua,-apple-system,sans-serif;font-weight:400;font-size:27px;margin:0;letter-spacing:-.01em}
+#tab-journal .btn-primary{appearance:none;border:0;background:var(--red);color:var(--on-red); font:inherit;font-size:14.5px;font-weight:700;border-radius:12px; min-height:44px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;gap:3px; cursor:pointer;transition:transform .12s ease-out;white-space:nowrap;}
+#tab-journal .btn-primary:active{transform:scale(.97)}
+#tab-journal .wide{width:100%}
+#tab-journal .card{background:var(--paper-2);border-radius:16px;padding:16px}
+#tab-journal .sum{margin-bottom:12px}
+#tab-journal .sum-hero .lab{font-size:12.5px;color:var(--ink-soft);font-weight:600}
+#tab-journal .big{font-size:32px;font-weight:800;line-height:1.15;letter-spacing:-.02em;margin-top:2px;color:var(--ink);overflow-wrap:anywhere}
+#tab-journal .big .unit{font-size:.6em;font-weight:600;color:var(--ink-soft);margin-left:2px}
+#tab-journal .big.up{color:var(--red)}
+#tab-journal .big.down{color:var(--blue)}
+#tab-journal .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px;margin-top:14px}
+#tab-journal .sl{font-size:12px;color:var(--ink-soft)}
+#tab-journal .sv{font-size:16.5px;font-weight:700;margin-top:1px;letter-spacing:-.01em;white-space:nowrap}
+#tab-journal .sv.up{color:var(--red)}
+#tab-journal .sv.down{color:var(--blue)}
+#tab-journal .chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+#tab-journal .chip{appearance:none;border:0;background:var(--paper-2);color:var(--ink-soft); font:inherit;font-size:13px;font-weight:600;border-radius:999px; min-height:44px;padding:0 11px;cursor:pointer;transition:transform .12s ease-out;white-space:nowrap;}
+#tab-journal .chip:active{transform:scale(.97)}
+#tab-journal .chip.on{background:var(--ink);color:var(--on-ink)}
+#tab-journal .tjtabs{display:flex;gap:6px;margin-bottom:12px}
+#tab-journal .tjtab{flex:1;appearance:none;border:0;background:var(--paper-2);color:var(--ink-soft); font:inherit;font-size:14px;font-weight:600;border-radius:12px; min-height:44px;cursor:pointer;transition:transform .12s ease-out;}
+#tab-journal .tjtab:active{transform:scale(.97)}
+#tab-journal .tjtab.on{background:var(--ink);color:var(--on-ink);font-weight:700}
+#tab-journal .empty{background:var(--paper-2);border-radius:16px;padding:24px 16px;text-align:center;font-size:14px;color:var(--ink-soft)}
+#tab-journal .empty.small{margin:0}
+#tab-journal .trade{background:var(--paper-2);border-radius:16px;margin-bottom:10px;overflow:hidden}
+#tab-journal .trow{display:block;width:100%;appearance:none;border:0;background:transparent;color:inherit; font:inherit;text-align:left;padding:13px 16px;cursor:pointer;min-height:44px; transition:transform .12s ease-out;}
+#tab-journal .trow:active{transform:scale(.99)}
+#tab-journal .tline1{display:flex;align-items:baseline;gap:6px;min-width:0}
+#tab-journal .tnm{font-size:16.5px;font-weight:700;letter-spacing:-.01em;min-width:0;overflow-wrap:anywhere}
+#tab-journal .tmk{font-size:11.5px;color:var(--ink-soft);font-weight:600;flex:0 0 auto}
+#tab-journal .tpct, #tab-journal .thold{margin-left:auto;flex:0 0 auto}
+#tab-journal .tpct{font-size:16px;font-weight:800}
+#tab-journal .thold{font-size:12.5px;font-weight:600;color:var(--ink-soft)}
+#tab-journal .tline2{display:block;font-size:12.5px;color:var(--ink-soft);margin-top:2px;overflow-wrap:anywhere}
+#tab-journal .tline3{display:flex;align-items:center;gap:6px;margin-top:5px;flex-wrap:wrap}
+#tab-journal .twon{font-size:14.5px;font-weight:700}
+#tab-journal .twon.quiet{color:var(--ink-soft);font-weight:600}
+#tab-journal .tbadges{margin-left:auto;display:flex;gap:5px;flex:0 0 auto;flex-wrap:wrap;justify-content:flex-end}
+#tab-journal .bd{font-size:11.5px;font-weight:600;border-radius:6px;padding:2px 6px;color:var(--ink-soft);background:var(--fill);white-space:nowrap}
+#tab-journal .bd.rev{color:var(--green)}
+#tab-journal .up{color:var(--red)}
+#tab-journal .down{color:var(--blue)}
+#tab-journal .tdetail{padding:0 16px 14px}
+#tab-journal .dgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;background:var(--fill);border-radius:12px;padding:11px 13px}
+#tab-journal .dgrid .dl{display:block;font-size:11.5px;color:var(--ink-soft)}
+#tab-journal .dgrid .dv{display:block;font-size:14px;font-weight:600;margin-top:1px}
+#tab-journal .dtagline{display:flex;align-items:flex-start;gap:8px;margin-top:11px}
+#tab-journal .dtl{flex:0 0 52px;font-size:12px;color:var(--ink-soft);padding-top:3px}
+#tab-journal .dtags{display:flex;flex-wrap:wrap;gap:5px;min-width:0}
+#tab-journal .tg{font-size:12px;font-weight:600;background:var(--fill);color:var(--ink);border-radius:6px;padding:2px 7px}
+#tab-journal .dmemo{margin-top:10px;font-size:14.5px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+#tab-journal .rv{margin-top:14px}
+#tab-journal .rvh{font-family:Jua,-apple-system,sans-serif;font-size:17px;display:flex;align-items:baseline;gap:6px}
+#tab-journal .rvh .rvok{font-family:Pretendard,sans-serif;font-size:12px;font-weight:600;color:var(--green)}
+#tab-journal .rvh .rvno{font-family:Pretendard,sans-serif;font-size:12px;font-weight:600;color:var(--ink-soft)}
+#tab-journal .rlbl{display:block;font-size:12px;font-weight:600;color:var(--ink-soft);margin:9px 0 4px}
+#tab-journal .ta{width:100%;min-height:46px;resize:vertical;line-height:1.5;font-family:inherit}
+#tab-journal .btn-ink{appearance:none;border:0;background:var(--ink);color:var(--on-ink); font:inherit;font-size:14px;font-weight:700;border-radius:12px; min-height:44px;width:100%;margin-top:10px;cursor:pointer;transition:transform .12s ease-out;}
+#tab-journal .btn-ink:active{transform:scale(.97)}
+#tab-journal .dact{display:flex;gap:6px;margin-top:10px}
+#tab-journal .btn-2{flex:1;appearance:none;border:0;background:var(--fill);color:var(--ink); font:inherit;font-size:14px;font-weight:600;border-radius:12px; min-height:44px;cursor:pointer;transition:transform .12s ease-out;}
+#tab-journal .btn-2:active{transform:scale(.97)}
+#tab-journal .btn-2.danger{background:var(--red);color:var(--on-red);font-weight:700}
+#tab-journal .stnote{font-size:12.5px;color:var(--ink-soft);margin:0 2px 10px}
+#tab-journal .scard{background:var(--paper-2);border-radius:16px;padding:14px 16px 6px;margin-bottom:10px}
+#tab-journal .scard h2{font-family:Jua,-apple-system,sans-serif;font-weight:400;font-size:17px;margin:0}
+#tab-journal .scap{font-size:12px;color:var(--ink-soft);margin:1px 0 2px}
+#tab-journal .srow{padding:9px 0 8px}
+#tab-journal .srow-top{display:flex;align-items:baseline;gap:8px}
+#tab-journal .sname{font-size:15px;font-weight:700;min-width:0;overflow-wrap:anywhere}
+#tab-journal .sval{margin-left:auto;font-size:14px;font-weight:700;flex:0 0 auto;white-space:nowrap;text-align:right}
+#tab-journal .sval .sp{font-weight:500;font-size:12px;color:var(--ink-soft);margin-right:4px}
+#tab-journal .srow-meta{font-size:12.5px;color:var(--ink-soft);margin-top:1px}
+#tab-journal .sbar{height:6px;border-radius:3px;background:var(--fill);margin-top:7px;display:flex;overflow:hidden}
+#tab-journal .sbar i{display:block;height:100%;border-radius:3px}
+#tab-journal .sbar i.up{background:var(--red)}
+#tab-journal .sbar i.down{background:var(--blue);margin-left:auto}
+#tab-journal .fhd{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+#tab-journal .fhd h2{font-family:Jua,-apple-system,sans-serif;font-weight:400;font-size:22px;margin:0}
+#tab-journal .back{appearance:none;border:0;background:var(--paper-2);color:var(--ink); font:inherit;font-size:14px;font-weight:600;border-radius:12px;min-height:44px;padding:0 12px;cursor:pointer; transition:transform .12s ease-out;}
+#tab-journal .back:active{transform:scale(.97)}
+#tab-journal #tradeForm{background:var(--paper-2);border-radius:16px;padding:16px}
+#tab-journal .fl{display:block;font-size:12.5px;font-weight:600;color:var(--ink-soft);margin:15px 0 6px}
+#tab-journal .fl:first-child{margin-top:0}
+#tab-journal .fl small{font-weight:500;margin-left:4px}
+#tab-journal .fi{display:block;width:100%;min-width:0;appearance:none;-webkit-appearance:none;border:0;outline:none; background:var(--fill);color:var(--ink);font:inherit;font-size:16px; border-radius:12px;min-height:46px;padding:10px 12px;}
+#tab-journal .fi:focus{box-shadow:0 0 0 2px var(--ink)}
+#tab-journal .fi::placeholder{color:var(--ink-soft);opacity:.85}
+#tab-journal input[type="date"].fi{line-height:1.2;text-align:left}
+#tab-journal input[type="date"].fi::-webkit-date-and-time-value{text-align:left}
+#tab-journal .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 10px}
+#tab-journal .grid2.one{grid-template-columns:minmax(0,1fr)}
+#tab-journal .seg{display:flex;gap:6px}
+#tab-journal .seg button{flex:1;appearance:none;border:0;background:var(--fill);color:var(--ink-soft); font:inherit;font-size:15px;font-weight:600;border-radius:12px;min-height:44px;cursor:pointer; transition:transform .12s ease-out;}
+#tab-journal .seg button:active{transform:scale(.97)}
+#tab-journal .seg button.on{background:var(--ink);color:var(--on-ink);font-weight:700}
+#tab-journal .check{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;position:relative}
+#tab-journal .check input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+#tab-journal .box{flex:0 0 22px;width:22px;height:22px;border:1.5px solid var(--ink-soft);border-radius:6px; display:grid;place-items:center;color:var(--on-ink); transition:background .15s ease-out,border-color .15s ease-out;}
+#tab-journal .box svg{width:14px;height:14px;opacity:0;transform:scale(.6);transition:transform .12s ease-out,opacity .12s ease-out}
+#tab-journal .check input:checked + .box{background:var(--ink);border-color:var(--ink)}
+#tab-journal .check input:checked + .box svg{opacity:1;transform:scale(1)}
+#tab-journal .ctext{font-size:15px;min-width:0}
+#tab-journal .ctext small{font-size:12px;color:var(--ink-soft);margin-left:5px}
+#tab-journal .tagset{display:flex;flex-wrap:wrap;gap:6px}
+#tab-journal .tgchip{appearance:none;border:0;background:var(--fill);color:var(--ink); font:inherit;font-size:13.5px;font-weight:600;border-radius:999px; min-height:44px;padding:0 13px;cursor:pointer;transition:transform .12s ease-out;white-space:nowrap;}
+#tab-journal .tgchip:active{transform:scale(.97)}
+#tab-journal .tgchip.on{background:var(--ink);color:var(--on-ink)}
+#tab-journal .calc{background:var(--fill);border-radius:12px;padding:12px 14px;margin-top:15px}
+#tab-journal .cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+#tab-journal .clab{font-size:12px;color:var(--ink-soft)}
+#tab-journal .cval{font-size:18px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+#tab-journal .chint{font-size:12.5px;color:var(--ink-soft);margin-top:6px}
+#tab-journal .chint2{font-size:13px;color:var(--ink-soft)}
+#tab-journal .ferr{color:var(--red);font-size:13.5px;font-weight:600;margin-top:10px}
+#tab-journal .ferr:empty{display:none}
+#tab-journal .fsave{margin-top:14px}
+#tab-journal .fcancel{appearance:none;border:0;background:transparent;color:var(--ink-soft); font:inherit;font-size:14px;font-weight:600;min-height:44px;width:100%;cursor:pointer;margin-top:4px;}
+/* ── 페이지 토큰에 맞춘 매매일지 탭(#tab-journal) 덮어쓰기 ── */
+#tab-journal{--paper:var(--bg);--paper-2:var(--card);--fill:#eef1f6;--ink:var(--tx);--ink-soft:var(--tx3);--red:var(--up);--blue:var(--down);--green:#0f766e;--amber:#b45309;--on-red:#ffffff;--on-ink:#ffffff;color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",sans-serif;font-size:15px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+#tab-journal .wrap{max-width:none;margin:0;padding:12px 14px calc(30px + env(safe-area-inset-bottom))}
+#tab-journal h1{font-family:inherit;font-weight:900;font-size:20px;letter-spacing:-.02em;background:linear-gradient(135deg,#6d675c,#0d9488);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+#tab-journal .rvh,#tab-journal .scard h2,#tab-journal .fhd h2{font-family:inherit;font-weight:900;letter-spacing:-.02em}
+#tab-journal .tjnote{font-size:11px;color:var(--tx3);line-height:1.5;margin:-6px 2px 12px}
+#tab-journal .card,#tab-journal .trade,#tab-journal .scard,#tab-journal .empty,#tab-journal #tradeForm{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 1px 0 rgba(16,24,40,.02),0 6px 18px rgba(16,24,40,.05)}
+#tab-journal .card{cursor:default}
+#tab-journal .card:active{background:var(--card)}
+#tab-journal .empty{margin:0;color:var(--tx3);padding:24px 16px;border-radius:18px}
+#tab-journal .chips{overflow:visible;padding-bottom:0;margin-bottom:10px}
+#tab-journal .stat{display:block;background:transparent;border:0;border-radius:0;padding:0;box-shadow:none}
+#tab-journal .stats .sl,#tab-journal .stats .sv{background:transparent;border:0;border-radius:0;padding:0;box-shadow:none;display:block;margin:0}
+#tab-journal .chip,#tab-journal .tjtab{background:#eef1f6}
+#tab-journal .srow{display:block;align-items:initial;gap:0;font-size:inherit;border-top:1px solid var(--line);padding:9px 0 8px}
+#tab-journal .scap + .srow{border-top:0}
+#tab-journal .srow:first-of-type{border-top:0}
+#tab-journal .warn{margin-top:0;font-size:inherit;line-height:inherit}
+#tab-journal .btn-primary,#tab-journal .btn-ink,#tab-journal .chip.on,#tab-journal .tjtab.on,#tab-journal .seg button.on,#tab-journal .tgchip.on{background:linear-gradient(135deg,#6d675c,#0d9488);color:#ffffff;font-weight:900}
+#tab-journal .btn-2.danger{background:var(--red);color:#ffffff;font-weight:800}
+#tab-journal .bd.rev{color:var(--green)}
+#tab-journal .up,#tab-journal .big.up,#tab-journal .sv.up,#tab-journal .sval.up,#tab-journal .cval.up{color:var(--red)}
+#tab-journal .down,#tab-journal .big.down,#tab-journal .sv.down,#tab-journal .sval.down,#tab-journal .cval.down{color:var(--blue)}
+#tab-journal .tg{color:var(--tx)}
+#tab-journal .fl{display:block;font-size:12.5px;font-weight:800;color:var(--tx2)}
+#tab-journal .check .box{color:#ffffff}
+#tab-journal .check input:checked + .box{background:linear-gradient(135deg,#6d675c,#0d9488);border-color:transparent}
+#tab-journal .sbar i.up{background:var(--red)} #tab-journal .sbar i.down{background:var(--blue)}
+</style>
+<!-- journal-css:end -->
 </head>
 <body>
 <div class="app">
@@ -937,6 +1093,7 @@
     <button data-tab="acc"><i>🧺</i>매집</button>
     <button data-tab="coin"><i>🪙</i>코인</button>
     <button data-tab="guide"><i>📖</i>보는법</button>
+    <button data-tab="journal"><i>📓</i>매매일지</button>
   </nav>
 
   <div id="alertBar" class="alertbar" hidden></div>
@@ -1241,6 +1398,119 @@
       <div id="bkSections" class="bookacc"></div>
       <p class="foot">이 참고서는 급등주를 처음 보는 분이 카드·배지·용어를 바로 이해하도록 정리한 설명이에요. 모든 내용은 참고용이며 투자 권유가 아니에요. 공매도 잔고는 Yahoo 공개 데이터 스냅샷 기준, 다크풀 거래는 무료 공개 데이터가 없어 이 화면에서 뺐어요.</p>
     </section>
+<!-- journal-html:start -->
+    <section id="tab-journal" hidden>
+      <!-- 📓 매매일지: kr/index.html의 #tab-journal을 미국판에 옮긴 것. 기록은 이 페이지 도메인(phlox32231-max.github.io)의 localStorage에 'tj:us:trade:<id>' 키로 저장되어 국장 페이지의 'tj:trade:<id>'와 섞이지 않아요. 앱의 📓 매매일지 미니앱과도 기록이 따로 쌓여요. -->
+    <div class="wrap" id="listView">
+      <header class="hd">
+        <h1>매매일지</h1>
+        <button type="button" class="btn-primary" id="newBtn">＋ 새 매매</button>
+      </header>
+
+      <p class="tjnote">이 페이지의 매매일지는 이 브라우저(미국판)에만 저장돼요. 국장 페이지와 앱의 📓 매매일지에는 기록이 따로 쌓여요.</p>
+
+      <section class="card sum" aria-label="요약">
+        <div class="sum-hero">
+          <div class="lab">총 손익</div>
+          <div class="big" id="sTotal">0<span class="unit">원</span></div>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="sl">총 거래</div><div class="sv" id="sCount">0건</div></div>
+          <div class="stat"><div class="sl">승률</div><div class="sv" id="sWin">—</div></div>
+          <div class="stat"><div class="sl">평균 수익률</div><div class="sv" id="sAvg">—</div></div>
+          <div class="stat"><div class="sl">복기 완료</div><div class="sv" id="sReview">0건</div></div>
+        </div>
+      </section>
+
+      <div class="chips" id="chips" role="group" aria-label="거래 거르기">
+        <button type="button" class="chip on" data-f="all">전체</button>
+        <button type="button" class="chip" data-f="profit">수익</button>
+        <button type="button" class="chip" data-f="loss">손실</button>
+        <button type="button" class="chip" data-f="noreview">복기 전</button>
+      </div>
+
+      <div class="tjtabs" role="tablist" aria-label="보기">
+        <button type="button" class="tjtab on" data-t="list" role="tab">기록</button>
+        <button type="button" class="tjtab" data-t="stats" role="tab">집계</button>
+      </div>
+
+      <div id="list"></div>
+      <div id="stats" hidden></div>
+    </div>
+
+    <div class="wrap" id="formView" hidden>
+      <header class="fhd">
+        <button type="button" class="back" id="backBtn">‹ 목록</button>
+        <h2 id="formTitle">새 매매</h2>
+      </header>
+
+      <form id="tradeForm" autocomplete="off" novalidate>
+        <label class="fl" for="fName">종목명</label>
+        <input class="fi" id="fName" type="text" placeholder="예: VIVK · 삼성전자" maxlength="40" enterkeyhint="next">
+
+        <div class="fl">시장</div>
+        <div class="seg" id="fMarket" role="group" aria-label="시장">
+          <button type="button" data-mk="us">미국</button>
+          <button type="button" data-mk="kr">국내</button>
+        </div>
+
+        <label class="check" for="fHold" style="margin-top:10px">
+          <input type="checkbox" id="fHold">
+          <span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="ctext">아직 보유 중<small>매도 전이면 손익 없이 기록만</small></span>
+        </label>
+
+        <div class="grid2" id="dateGrid">
+          <div>
+            <label class="fl" for="fBuyDate">매수일</label>
+            <input class="fi" id="fBuyDate" type="date">
+          </div>
+          <div id="sellDateWrap">
+            <label class="fl" for="fSellDate">매도일</label>
+            <input class="fi" id="fSellDate" type="date">
+          </div>
+        </div>
+
+        <div class="grid2" id="priceGrid">
+          <div>
+            <label class="fl" for="fBuy" id="buyLabel">매수 평균가 ($)</label>
+            <input class="fi" id="fBuy" type="text" inputmode="decimal" placeholder="0">
+          </div>
+          <div id="sellWrap">
+            <label class="fl" for="fSell" id="sellLabel">매도 평균가 ($)</label>
+            <input class="fi" id="fSell" type="text" inputmode="decimal" placeholder="0">
+          </div>
+        </div>
+
+        <div class="grid2" id="qtyGrid">
+          <div>
+            <label class="fl" for="fQty">수량 (주)</label>
+            <input class="fi" id="fQty" type="text" inputmode="numeric" placeholder="0">
+          </div>
+          <div id="fxWrap">
+            <label class="fl" for="fFx">환율 (원/달러)</label>
+            <input class="fi" id="fFx" type="text" inputmode="decimal" placeholder="예: 1,450">
+          </div>
+        </div>
+
+        <div class="calc" id="fCalc" aria-live="polite"></div>
+
+        <div class="fl">매수 이유 <small>여러 개 고를 수 있어요</small></div>
+        <div class="tagset" id="fReasons"></div>
+
+        <div class="fl">감정 · 실수 <small>여러 개 고를 수 있어요</small></div>
+        <div class="tagset" id="fEmotions"></div>
+
+        <label class="fl" for="fMemo">메모</label>
+        <textarea class="fi ta" id="fMemo" rows="3" placeholder="매수 이유 한 줄, 그때 생각…"></textarea>
+
+        <div class="ferr" id="fErr" role="alert"></div>
+        <button type="submit" class="btn-primary wide fsave" id="saveBtn">저장</button>
+        <button type="button" class="fcancel" id="cancelBtn">취소</button>
+      </form>
+    </div>
+    </section>
+<!-- journal-html:end -->
   </main>
 </div>
 
@@ -4866,7 +5136,7 @@ $('#homeNow').addEventListener('click',e=>{ const b=e.target.closest('[data-gora
 $('#alertBar').addEventListener('click',e=>{ const c=e.target.closest('[data-sym]'); if(c) openSheet(c.dataset.sym); });
 $('#tabs').addEventListener('click',e=>{ const b=e.target.closest('[data-tab]'); if(!b) return; switchTab(b.dataset.tab); });
 function switchTab(t){ st.tab=t; $$('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.tab===t));
-  ['brief','home','rank','news','cap','scre','after','acc','coin','guide'].forEach(k=>{ const s=$('#tab-'+k); if(s) s.hidden=(k!==t); });
+  ['brief','home','rank','news','cap','scre','after','acc','coin','guide','journal'].forEach(k=>{ const s=$('#tab-'+k); if(s) s.hidden=(k!==t); });
   const tb=$('#tabs'), onb=$('#tabs button.on'); if(tb&&onb){ try{ tb.scrollLeft=Math.max(0,onb.offsetLeft-(tb.clientWidth-onb.offsetWidth)/2); }catch(e){} }
   if(t==='home'){ renderHome(); loadMarketNews(false); }
   else if(t==='news'){ renderNewsTab(); loadNewsTab(false); }
@@ -4877,6 +5147,7 @@ function switchTab(t){ st.tab=t; $$('#tabs button').forEach(x=>x.classList.toggl
   else if(t==='cap') renderCap();
   else if(t==='coin'){ if(!st.coins.length||Date.now()-st.coinsAt>60000) refreshCoins(); else renderCoins(); }
   else if(t==='guide'){ renderRules(); renderBook(); }
+  else if(t==='journal'){ if(window.TJ&&window.TJ.render) window.TJ.render(); }
   else if(t==='brief'){ renderBrief(); loadBrief(false); loadWatchlist(false); }
   try{ history.replaceState(null,'','#'+t); }catch(e){}
   window.scrollTo(0,0); }
@@ -5054,11 +5325,735 @@ function init(){
   (async()=>{ await loadFx(); await refresh(true); if(st.tab==='home') loadMarketNews(true); if(st.tab==='coin') refreshCoins(); setTimeout(()=>{ loadFilings(); }, 1200); })();
   setInterval(tickCd, 1000);
   try{ let h=(location.hash||'').replace('#',''); if(h==='book') h='guide';
-    if(['brief','home','rank','news','cap','scre','after','acc','coin','guide'].indexOf(h)>=0) switchTab(h);
+    if(['brief','home','rank','news','cap','scre','after','acc','coin','guide','journal'].indexOf(h)>=0) switchTab(h);
   }catch(e){}
 }
 init();
 })();
 </script>
+<!-- journal-js:start -->
+<script>
+/* ══════ 📓 매매일지 탭 스크립트 (trade-journal 미니앱 이식, 독립 IIFE) ══════ */
+(function(){
+  'use strict';
+
+  // 저장소: 이 페이지(phlox32231-max.github.io)의 localStorage에 'tj:us:trade:<id>' 키로 저장해요.
+  // 국장 페이지(kr)는 'tj:trade:<id>'를 쓰므로 미국 거래와 국장 거래가 섞이지 않습니다.
+  // 앱의 📓 매매일지 미니앱은 다른 저장소를 쓰므로 기록이 따로 쌓입니다.
+  var PREFIX = 'tj:us:trade:';
+  var REASONS = ['급등주', '설거지', '매집', '관찰', '뉴스', '호재', '급락 반등'];
+  var EMOTIONS = ['계획대로', '충동매수', '늦은손절', '욕심', '조기익절'];
+
+  var state = { filter: 'all', tab: 'list', expanded: null, editing: null, pendingDel: null, delTimer: null, lastFx: '' };
+  var records = [];
+  var drafts = {};
+  var form = { market: 'us', hold: false, reasons: [], emotions: [] };
+
+  function $(id){ return document.getElementById(id); }
+  var listView = $('listView'), formView = $('formView');
+  var listEl = $('list'), statsEl = $('stats'), chipsEl = $('chips'), tabsEl = document.querySelector('#tab-journal .tjtabs');
+  var tradeForm = $('tradeForm');
+  var fName = $('fName'), fHold = $('fHold'), fBuyDate = $('fBuyDate'), fSellDate = $('fSellDate');
+  var fBuy = $('fBuy'), fSell = $('fSell'), fQty = $('fQty'), fFx = $('fFx');
+  var fMemo = $('fMemo'), fErr = $('fErr'), fCalc = $('fCalc');
+  var fReasons = $('fReasons'), fEmotions = $('fEmotions');
+  var fMarket = $('fMarket');
+
+  /* ---------- helpers ---------- */
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+  function num(v){
+    if (typeof v === 'number') return isFinite(v) ? v : 0;
+    if (v === null || v === undefined) return 0;
+    var n = parseFloat(String(v).replace(/[^0-9.\-]/g, ''));
+    return isFinite(n) ? n : 0;
+  }
+  function parseNum(s){
+    if (typeof s === 'number') return s;
+    var t = String(s == null ? '' : s).replace(/,/g, '').replace(/\s/g, '');
+    if (t === '' || t === '-' || t === '.') return NaN;
+    var n = Number(t);
+    return isFinite(n) ? n : NaN;
+  }
+  function pad2(n){ return n < 10 ? '0' + n : '' + n; }
+  function todayStr(){
+    var d = new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function dShort(iso){
+    if (!iso) return '';
+    var p = String(iso).split('-');
+    if (p.length < 3) return iso;
+    var y = p[0], m = parseInt(p[1], 10), d = parseInt(p[2], 10);
+    var label = m + '/' + d;
+    if (parseInt(y, 10) !== new Date().getFullYear()) label = y.slice(2) + '.' + label;
+    return label;
+  }
+  function dFull(iso){
+    if (!iso) return '—';
+    var p = String(iso).split('-');
+    if (p.length < 3) return iso;
+    return p[0] + '. ' + parseInt(p[1], 10) + '. ' + parseInt(p[2], 10) + '.';
+  }
+  function monthLabel(ym){
+    var y = ym.slice(0, 4), m = parseInt(ym.slice(5, 7), 10);
+    var nowY = new Date().getFullYear();
+    return (parseInt(y, 10) === nowY ? '' : y.slice(2) + '년 ') + m + '월';
+  }
+  function fmtNum(v, maxDec){
+    var n = Number(Number(v).toFixed(maxDec));
+    return n.toLocaleString('ko-KR', { maximumFractionDigits: maxDec });
+  }
+  function fmtPrice(v, market){
+    if (v === null || v === undefined || !isFinite(v)) return '—';
+    if (market === 'us'){
+      return '$' + v.toLocaleString('ko-KR', { minimumFractionDigits: 2, maximumFractionDigits: Math.abs(v) < 1 ? 4 : 2 });
+    }
+    return v.toLocaleString('ko-KR', { maximumFractionDigits: 2 }) + '원';
+  }
+  function fmtQty(q){ return Number(q).toLocaleString('ko-KR', { maximumFractionDigits: 4 }) + '주'; }
+  function fmtSignedWon(v){
+    var n = Math.round(v);
+    return (n > 0 ? '+' : (n < 0 ? '-' : '')) + Math.abs(n).toLocaleString('ko-KR') + '원';
+  }
+  function fmtPct(v){
+    var n = Number(v).toFixed(2);
+    if (Number(n) === 0) return '0.00%';
+    return (v > 0 ? '+' : '-') + Math.abs(Number(n)).toFixed(2) + '%';
+  }
+
+  /* ---------- model ---------- */
+  function newId(){
+    return 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  }
+  function normalize(r){
+    var rv = (r.review && typeof r.review === 'object') ? r.review : {};
+    var sell = (r.sell === null || r.sell === undefined || r.sell === '') ? null : num(r.sell);
+    var fx = (r.fx === null || r.fx === undefined || r.fx === '') ? null : num(r.fx);
+    return {
+      id: String(r.id),
+      name: String(r.name == null ? '' : r.name).trim(),
+      market: r.market === 'kr' ? 'kr' : 'us',
+      buyDate: r.buyDate || '',
+      sellDate: r.sellDate || '',
+      hold: !!r.hold,
+      buy: num(r.buy),
+      sell: sell,
+      qty: num(r.qty),
+      fx: fx,
+      reasons: Array.isArray(r.reasons) ? r.reasons.map(String) : [],
+      emotions: Array.isArray(r.emotions) ? r.emotions.map(String) : [],
+      memo: String(r.memo == null ? '' : r.memo),
+      review: { good: String(rv.good == null ? '' : rv.good), regret: String(rv.regret == null ? '' : rv.regret), next: String(rv.next == null ? '' : rv.next) },
+      createdAt: num(r.createdAt) || 0,
+      updatedAt: num(r.updatedAt) || 0
+    };
+  }
+  function sortKey(r){ return r.sellDate || r.buyDate || '0000-00-00'; }
+  function cmpRecent(a, b){
+    var ka = sortKey(a), kb = sortKey(b);
+    if (ka !== kb) return ka < kb ? 1 : -1;
+    if (a.createdAt !== b.createdAt) return b.createdAt - a.createdAt;
+    return a.id < b.id ? 1 : -1;
+  }
+  function loadAll(){
+    records = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++){
+        var k = localStorage.key(i);
+        if (!k || k.indexOf(PREFIX) !== 0) continue;
+        var raw = localStorage.getItem(k);
+        if (!raw) continue;
+        try {
+          var r = JSON.parse(raw);
+          if (r && typeof r === 'object' && r.id) records.push(normalize(r));
+        } catch (e1){}
+      }
+    } catch (e2){}
+    records.sort(cmpRecent);
+  }
+  function findRec(id){
+    for (var i = 0; i < records.length; i++) if (records[i].id === id) return records[i];
+    return null;
+  }
+  function writeRec(rec){
+    try { localStorage.setItem(PREFIX + rec.id, JSON.stringify(rec)); return true; }
+    catch (e){ return false; }
+  }
+  function removeRec(id){
+    try { localStorage.removeItem(PREFIX + id); return true; }
+    catch (e){ return false; }
+  }
+
+  function isClosed(r){
+    return !r.hold && r.sell !== null && r.sell > 0 && r.buy > 0 && r.qty > 0;
+  }
+  function pctOf(r){
+    if (!isClosed(r)) return null;
+    return (r.sell - r.buy) / r.buy * 100;
+  }
+  function pnlOf(r){
+    if (!isClosed(r)) return null;
+    if (r.market === 'us'){
+      if (!(r.fx > 0)) return null;
+      return (r.sell - r.buy) * r.qty * r.fx;
+    }
+    return (r.sell - r.buy) * r.qty;
+  }
+  function isReviewed(r){
+    var v = r.review;
+    return !!(v.good.trim() || v.regret.trim() || v.next.trim());
+  }
+  function filtered(){
+    return records.filter(function(r){
+      if (state.filter === 'profit'){ var p = pnlOf(r); return p !== null && p > 0; }
+      if (state.filter === 'loss'){ var q = pnlOf(r); return q !== null && q < 0; }
+      if (state.filter === 'noreview') return !isReviewed(r);
+      return true;
+    });
+  }
+
+  /* ---------- summary ---------- */
+  function renderSummary(){
+    var total = 0, closed = 0, wins = 0, pctSum = 0, pctN = 0, rev = 0;
+    records.forEach(function(r){
+      if (isReviewed(r)) rev++;
+      var p = pnlOf(r), pc = pctOf(r);
+      if (p !== null){ total += p; closed++; if (p > 0) wins++; }
+      if (pc !== null && p !== null){ pctSum += pc; pctN++; }
+    });
+    var tEl = $('sTotal');
+    var tn = Math.round(total);
+    tEl.className = 'big' + (tn > 0 ? ' up' : (tn < 0 ? ' down' : ''));
+    tEl.innerHTML = (tn > 0 ? '+' : (tn < 0 ? '-' : '')) + Math.abs(tn).toLocaleString('ko-KR') + '<span class="unit">원</span>';
+    $('sCount').textContent = records.length + '건';
+    $('sWin').textContent = closed ? Math.round(wins / closed * 100) + '%' : '—';
+    var avgEl = $('sAvg');
+    if (pctN){
+      var avg = pctSum / pctN;
+      avgEl.textContent = fmtPct(avg);
+      avgEl.className = 'sv' + (avg > 0 ? ' up' : (avg < 0 ? ' down' : ''));
+    } else {
+      avgEl.textContent = '—';
+      avgEl.className = 'sv';
+    }
+    $('sReview').textContent = rev + '건';
+  }
+
+  /* ---------- list ---------- */
+  function tradeCard(r){
+    var open = state.expanded === r.id;
+    var p = pnlOf(r), pc = pctOf(r);
+    var ptone = pc === null ? '' : (pc > 0 ? 'up' : (pc < 0 ? 'down' : ''));
+    var tone = p === null ? '' : (p > 0 ? 'up' : (p < 0 ? 'down' : ''));
+    var mk = r.market === 'us' ? '미국' : '국내';
+    var line2;
+    if (r.hold || pc === null){
+      line2 = dShort(r.buyDate) + ' 매수 · ' + fmtQty(r.qty) + ' · ' + fmtPrice(r.buy, r.market);
+    } else {
+      line2 = dShort(r.buyDate) + ' → ' + dShort(r.sellDate) + ' · ' + fmtQty(r.qty) + ' · ' + fmtPrice(r.buy, r.market) + ' → ' + fmtPrice(r.sell, r.market);
+    }
+    var right1 = (r.hold || pc === null)
+      ? '<span class="thold">보유 중</span>'
+      : '<span class="tpct ' + ptone + '">' + fmtPct(pc) + '</span>';
+    var left3;
+    if (r.hold || pc === null){
+      left3 = '<span class="twon quiet">매도 전</span>';
+    } else if (p === null){
+      left3 = '<span class="twon quiet">환율 없음</span>';
+    } else {
+      left3 = '<span class="twon ' + tone + '">' + fmtSignedWon(p) + '</span>';
+    }
+    var badges = isReviewed(r)
+      ? '<span class="bd rev">복기 완료</span>'
+      : '<span class="bd">복기 전</span>';
+
+    var html = '<article class="trade" data-id="' + esc(r.id) + '">' +
+      '<button type="button" class="trow" aria-expanded="' + (open ? 'true' : 'false') + '">' +
+        '<span class="tline1"><span class="tnm">' + esc(r.name) + '</span><span class="tmk">' + mk + '</span>' + right1 + '</span>' +
+        '<span class="tline2">' + esc(line2) + '</span>' +
+        '<span class="tline3">' + left3 + '<span class="tbadges">' + badges + '</span></span>' +
+      '</button>' +
+      '<div class="tdetail"' + (open ? '' : ' hidden') + '>' + detailInner(r) + '</div>' +
+    '</article>';
+    return html;
+  }
+
+  function detailInner(r){
+    var d = drafts[r.id] || r.review;
+    var cells = '';
+    cells += '<div><span class="dl">매수일</span><span class="dv">' + esc(dFull(r.buyDate)) + '</span></div>';
+    cells += '<div><span class="dl">매도일</span><span class="dv">' + (r.hold ? '보유 중' : esc(dFull(r.sellDate))) + '</span></div>';
+    cells += '<div><span class="dl">매수 평균가</span><span class="dv">' + esc(fmtPrice(r.buy, r.market)) + '</span></div>';
+    cells += '<div><span class="dl">매도 평균가</span><span class="dv">' + (r.hold ? '—' : esc(fmtPrice(r.sell, r.market))) + '</span></div>';
+    cells += '<div><span class="dl">수량</span><span class="dv">' + esc(fmtQty(r.qty)) + '</span></div>';
+    if (r.market === 'us') cells += '<div><span class="dl">환율</span><span class="dv">' + (r.fx > 0 ? esc(fmtNum(r.fx, 2)) + '원' : '—') + '</span></div>';
+
+    var html = '<div class="dgrid">' + cells + '</div>';
+
+    if (r.reasons.length){
+      html += '<div class="dtagline"><span class="dtl">매수 이유</span><span class="dtags">' +
+        r.reasons.map(function(t){ return '<span class="tg">' + esc(t) + '</span>'; }).join('') + '</span></div>';
+    }
+    if (r.emotions.length){
+      html += '<div class="dtagline"><span class="dtl">감정·실수</span><span class="dtags">' +
+        r.emotions.map(function(t){ return '<span class="tg">' + esc(t) + '</span>'; }).join('') + '</span></div>';
+    }
+
+    if (r.memo.trim()){
+      html += '<div class="dmemo">' + esc(r.memo) + '</div>';
+    }
+
+    var idp = esc(r.id);
+    html += '<div class="rv">' +
+      '<div class="rvh">복기 ' + (isReviewed(r) ? '<span class="rvok">복기 완료</span>' : '<span class="rvno">복기 전</span>') + '</div>' +
+      '<label class="rlbl" for="rvg-' + idp + '">잘한 점</label>' +
+      '<textarea class="fi ta" id="rvg-' + idp + '" data-rv="good" rows="2" placeholder="잘한 점 한 줄">' + esc(d.good) + '</textarea>' +
+      '<label class="rlbl" for="rvr-' + idp + '">아쉬운 점</label>' +
+      '<textarea class="fi ta" id="rvr-' + idp + '" data-rv="regret" rows="2" placeholder="아쉬운 점 한 줄">' + esc(d.regret) + '</textarea>' +
+      '<label class="rlbl" for="rvn-' + idp + '">다음에 지킬 것</label>' +
+      '<textarea class="fi ta" id="rvn-' + idp + '" data-rv="next" rows="2" placeholder="다음에 지킬 것 한 줄">' + esc(d.next) + '</textarea>' +
+      '<button type="button" class="btn-ink" data-act="saverv">복기 저장</button>' +
+    '</div>';
+
+    var pend = state.pendingDel === r.id;
+    html += '<div class="dact">' +
+      '<button type="button" class="btn-2" data-act="edit">수정</button>' +
+      '<button type="button" class="btn-2' + (pend ? ' danger' : '') + '" data-act="del">' + (pend ? '한 번 더 누르면 삭제' : '삭제') + '</button>' +
+    '</div>';
+
+    return html;
+  }
+
+  function cardEl(id){
+    var els = listEl.querySelectorAll('.trade');
+    for (var i = 0; i < els.length; i++) if (els[i].getAttribute('data-id') === id) return els[i];
+    return null;
+  }
+
+  function stashDrafts(){
+    if (!state.expanded) return;
+    var box = cardEl(state.expanded);
+    if (!box) return;
+    var tas = box.querySelectorAll('[data-rv]');
+    if (!tas.length) return;
+    var obj = { good: '', regret: '', next: '' };
+    for (var i = 0; i < tas.length; i++){
+      obj[tas[i].getAttribute('data-rv')] = tas[i].value;
+    }
+    var rec = findRec(state.expanded);
+    if (!rec) return;
+    if (obj.good === rec.review.good && obj.regret === rec.review.regret && obj.next === rec.review.next){
+      delete drafts[state.expanded];
+    } else {
+      drafts[state.expanded] = obj;
+    }
+  }
+
+  function renderList(){
+    stashDrafts();
+    var arr = filtered();
+    if (!records.length){
+      listEl.innerHTML = '<div class="empty">아직 기록이 없어요. 「＋ 새 매매」로 첫 거래를 적어 보세요.</div>';
+      return;
+    }
+    if (!arr.length){
+      listEl.innerHTML = '<div class="empty">조건에 맞는 기록이 없어요.</div>';
+      return;
+    }
+    listEl.innerHTML = arr.map(tradeCard).join('');
+  }
+
+  /* ---------- stats ---------- */
+  function agg(items){
+    var n = items.length, w = 0, sum = 0;
+    items.forEach(function(r){ var p = pnlOf(r); if (p === null) return; sum += p; if (p > 0) w++; });
+    return { n: n, win: n ? Math.round(w / n * 100) : 0, sum: sum, avg: n ? sum / n : 0 };
+  }
+
+  function statSection(title, cap, rows, mode){
+    if (!rows.length) return '';
+    var max = 0;
+    rows.forEach(function(g){
+      var v = mode === 'avg' ? g.avg : g.sum;
+      if (Math.abs(v) > max) max = Math.abs(v);
+    });
+    var body = rows.map(function(g){
+      var v = mode === 'avg' ? g.avg : g.sum;
+      var tone = v > 0 ? 'up' : (v < 0 ? 'down' : '');
+      var w = (max > 0 && v !== 0) ? Math.max(Math.abs(v) / max * 100, 3) : 0;
+      var bar = v === 0 ? '' : '<div class="sbar"><i class="' + tone + '" style="width:' + w.toFixed(1) + '%"></i></div>';
+      var meta = g.n + (g.unit || '건') + ' · 승률 ' + g.win + '%';
+      return '<div class="srow">' +
+        '<div class="srow-top"><span class="sname">' + esc(g.name) + '</span>' +
+          '<span class="sval ' + tone + '"><span class="sp">' + (mode === 'avg' ? '평균' : '총') + '</span> ' + fmtSignedWon(v) + '</span></div>' +
+        '<div class="srow-meta">' + meta + '</div>' + bar + '</div>';
+    }).join('');
+    return '<section class="scard"><h2>' + esc(title) + '</h2><div class="scap">' + esc(cap) + '</div>' + body + '</section>';
+  }
+
+  function renderStats(){
+    var arr = filtered();
+    if (!records.length){
+      statsEl.innerHTML = '<div class="empty">거래를 적으면 여기에 태그·월·종목별 승률과 손익이 모여요.</div>';
+      return;
+    }
+    if (!arr.length){
+      statsEl.innerHTML = '<div class="empty">조건에 맞는 기록이 없어요.</div>';
+      return;
+    }
+    var done = arr.filter(function(r){ return pnlOf(r) !== null; });
+    var holdN = arr.length - done.length;
+    var note = '<div class="stnote">마감된 거래 ' + done.length + '건 기준' + (holdN ? ' · 보유 중 ' + holdN + '건은 빠짐' : '') + '</div>';
+    if (!done.length){
+      statsEl.innerHTML = note + '<div class="empty small">아직 매도까지 마친 거래가 없어요. 매도가를 넣으면 집계가 시작돼요.</div>';
+      return;
+    }
+
+    // 매수 이유별
+    var rmap = {}, rorder = [];
+    done.forEach(function(r){
+      var keys = r.reasons.length ? r.reasons : ['태그 없음'];
+      keys.forEach(function(k){
+        if (!rmap[k]){ rmap[k] = []; rorder.push(k); }
+        rmap[k].push(r);
+      });
+    });
+    var rgroups = rorder.map(function(k){ var a = agg(rmap[k]); a.name = k; return a; });
+    rgroups.sort(function(a, b){ return (b.avg - a.avg) || (b.n - a.n); });
+
+    // 감정별
+    var emap = {}, eorder = [];
+    done.forEach(function(r){
+      var keys = r.emotions.length ? r.emotions : ['태그 없음'];
+      keys.forEach(function(k){
+        if (!emap[k]){ emap[k] = []; eorder.push(k); }
+        emap[k].push(r);
+      });
+    });
+    var egroups = eorder.map(function(k){ var a = agg(emap[k]); a.name = k; return a; });
+    egroups.sort(function(a, b){ return (b.avg - a.avg) || (b.n - a.n); });
+
+    // 월별
+    var mmap = {}, morder = [];
+    done.forEach(function(r){
+      var ym = (r.sellDate || r.buyDate || '').slice(0, 7);
+      if (!ym) ym = '날짜 없음';
+      if (!mmap[ym]){ mmap[ym] = []; morder.push(ym); }
+      mmap[ym].push(r);
+    });
+    morder.sort(function(a, b){ return a < b ? 1 : (a > b ? -1 : 0); });
+    var mgroups = morder.map(function(k){ var a = agg(mmap[k]); a.name = k === '날짜 없음' ? k : monthLabel(k); return a; });
+
+    // 종목별
+    var nmap = {}, norder = [], nlabel = {};
+    done.forEach(function(r){
+      var key = r.name.trim().toUpperCase();
+      if (!nmap[key]){ nmap[key] = []; norder.push(key); nlabel[key] = r.name.trim(); }
+      nmap[key].push(r);
+    });
+    var ngroups = norder.map(function(k){ var a = agg(nmap[k]); a.name = nlabel[k]; a.unit = '회'; return a; });
+    ngroups.sort(function(a, b){ return (b.sum - a.sum) || (b.n - a.n); });
+
+    var html = note;
+    html += statSection('매수 이유별', '태그마다 승률 · 평균 손익', rgroups, 'avg');
+    html += statSection('감정·실수별', '태그마다 승률 · 평균 손익', egroups, 'avg');
+    html += statSection('월별', '매도한 달 기준 · 총 손익', mgroups, 'sum');
+    html += statSection('종목별', '같은 종목은 묶어서 · 총 손익', ngroups, 'sum');
+    statsEl.innerHTML = html;
+  }
+
+  /* ---------- render all ---------- */
+  function renderAll(){
+    var cs = chipsEl.querySelectorAll('.chip');
+    for (var i = 0; i < cs.length; i++) cs[i].classList.toggle('on', cs[i].getAttribute('data-f') === state.filter);
+    var ts = tabsEl.querySelectorAll('.tjtab');
+    for (var j = 0; j < ts.length; j++) ts[j].classList.toggle('on', ts[j].getAttribute('data-t') === state.tab);
+    listEl.hidden = state.tab !== 'list';
+    statsEl.hidden = state.tab !== 'stats';
+    renderSummary();
+    if (state.tab === 'list') renderList(); else renderStats();
+  }
+
+  /* ---------- list interactions ---------- */
+  listEl.addEventListener('click', function(e){
+    var trow = e.target.closest ? e.target.closest('.trow') : null;
+    if (trow){
+      var art = trow.closest('.trade');
+      var id = art.getAttribute('data-id');
+      stashDrafts();
+      state.expanded = (state.expanded === id) ? null : id;
+      state.pendingDel = null;
+      renderList();
+      return;
+    }
+    var btn = e.target.closest ? e.target.closest('[data-act]') : null;
+    if (!btn) return;
+    var art2 = btn.closest('.trade');
+    if (!art2) return;
+    var id2 = art2.getAttribute('data-id');
+    var act = btn.getAttribute('data-act');
+    if (act === 'saverv') saveReview(id2);
+    else if (act === 'edit'){ stashDrafts(); var r = findRec(id2); if (r) openForm(r); }
+    else if (act === 'del') handleDel(id2);
+  });
+
+  function saveReview(id){
+    var rec = findRec(id);
+    var box = cardEl(id);
+    if (!rec || !box) return;
+    var tas = box.querySelectorAll('[data-rv]');
+    if (!tas.length) return;
+    var obj = { good: rec.review.good, regret: rec.review.regret, next: rec.review.next };
+    for (var i = 0; i < tas.length; i++){
+      obj[tas[i].getAttribute('data-rv')] = tas[i].value.replace(/\s+$/, '');
+    }
+    rec.review = obj;
+    rec.updatedAt = Date.now();
+    writeRec(rec);
+    delete drafts[id];
+    loadAll();
+    renderAll();
+  }
+
+  function handleDel(id){
+    if (state.pendingDel === id){
+      clearTimeout(state.delTimer);
+      state.pendingDel = null;
+      removeRec(id);
+      delete drafts[id];
+      if (state.expanded === id) state.expanded = null;
+      loadAll();
+      renderAll();
+    } else {
+      state.pendingDel = id;
+      clearTimeout(state.delTimer);
+      state.delTimer = setTimeout(function(){
+        if (state.pendingDel === id){ state.pendingDel = null; renderList(); }
+      }, 4000);
+      renderList();
+    }
+  }
+
+  chipsEl.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.chip') : null;
+    if (!b) return;
+    state.filter = b.getAttribute('data-f');
+    state.pendingDel = null;
+    renderAll();
+  });
+
+  tabsEl.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.tjtab') : null;
+    if (!b) return;
+    if (state.tab === 'list') stashDrafts();
+    state.tab = b.getAttribute('data-t');
+    state.pendingDel = null;
+    renderAll();
+  });
+
+  /* ---------- form ---------- */
+  function setSeg(){
+    var bs = fMarket.querySelectorAll('button');
+    for (var i = 0; i < bs.length; i++) bs[i].classList.toggle('on', bs[i].getAttribute('data-mk') === form.market);
+  }
+  function renderTagChips(){
+    fReasons.innerHTML = REASONS.map(function(t){
+      return '<button type="button" class="tgchip' + (form.reasons.indexOf(t) >= 0 ? ' on' : '') + '" data-r="' + esc(t) + '">' + esc(t) + '</button>';
+    }).join('');
+    fEmotions.innerHTML = EMOTIONS.map(function(t){
+      return '<button type="button" class="tgchip' + (form.emotions.indexOf(t) >= 0 ? ' on' : '') + '" data-e="' + esc(t) + '">' + esc(t) + '</button>';
+    }).join('');
+  }
+
+  function updateFormUI(){
+    var us = form.market === 'us';
+    setSeg();
+    tradeForm.classList.toggle('hold', form.hold);
+    $('sellWrap').hidden = form.hold;
+    $('sellDateWrap').hidden = form.hold;
+    $('fxWrap').hidden = !us;
+    $('dateGrid').classList.toggle('one', form.hold);
+    $('priceGrid').classList.toggle('one', form.hold);
+    $('qtyGrid').classList.toggle('one', !us);
+    $('buyLabel').textContent = us ? '매수 평균가 ($)' : '매수 평균가 (원)';
+    $('sellLabel').textContent = us ? '매도 평균가 ($)' : '매도 평균가 (원)';
+    fBuy.placeholder = us ? '예: 2.15' : '예: 12,300';
+    fSell.placeholder = us ? '예: 2.40' : '예: 13,500';
+  }
+
+  function updateCalc(){
+    var us = form.market === 'us';
+    var b = parseNum(fBuy.value), s = parseNum(fSell.value), q = parseNum(fQty.value);
+    var fx = us ? parseNum(fFx.value) : 1;
+    var html = '';
+    if (form.hold){
+      html = '<div class="chint2">보유 중으로 적어요. 매도하면 수익률과 원화 손익이 계산돼요.</div>';
+    } else if (!(b > 0) || !(s > 0) || !(q > 0)){
+      html = '<div class="chint2">매수·매도 가격과 수량을 넣으면 수익률과 원화 손익이 계산돼요.</div>';
+    } else {
+      var pc = (s - b) / b * 100;
+      var pt = pc > 0 ? 'up' : (pc < 0 ? 'down' : '');
+      var pv = us ? ((fx > 0) ? (s - b) * q * fx : null) : (s - b) * q;
+      var wt = pv === null ? '' : (pv > 0 ? 'up' : (pv < 0 ? 'down' : ''));
+      html = '<div class="cgrid">' +
+        '<div><div class="clab">수익률</div><div class="cval ' + pt + '">' + fmtPct(pc) + '</div></div>' +
+        '<div><div class="clab">원화 손익</div><div class="cval ' + wt + '">' + (pv === null ? '—' : fmtSignedWon(pv)) + '</div></div>' +
+      '</div>';
+      if (pv === null) html += '<div class="chint">환율을 넣으면 원화 손익까지 계산돼요.</div>';
+    }
+    fCalc.innerHTML = html;
+  }
+
+  function openForm(r){
+    state.editing = r ? r.id : null;
+    $('formTitle').textContent = r ? '매매 수정' : '새 매매';
+    form.reasons = r ? r.reasons.slice() : [];
+    form.emotions = r ? r.emotions.slice() : [];
+    form.hold = r ? !!r.hold : false;
+    form.market = r ? r.market : 'us';
+
+    var today = todayStr();
+    fName.value = r ? r.name : '';
+    fHold.checked = form.hold;
+    fBuyDate.value = r ? (r.buyDate || today) : today;
+    fSellDate.value = r ? (r.sellDate || r.buyDate || today) : today;
+    fBuy.value = r && r.buy ? String(r.buy) : '';
+    fSell.value = r && r.sell !== null ? String(r.sell) : '';
+    fQty.value = r && r.qty ? String(r.qty) : '';
+    fFx.value = r ? (r.fx ? String(r.fx) : '') : (state.lastFx && form.market === 'us' ? state.lastFx : '');
+    fMemo.value = r ? r.memo : '';
+    fErr.textContent = '';
+    renderTagChips();
+    updateFormUI();
+    updateCalc();
+
+    listView.hidden = true;
+    formView.hidden = false;
+    try { window.scrollTo(0, 0); } catch (e){}
+  }
+
+  function closeForm(){
+    state.editing = null;
+    formView.hidden = true;
+    listView.hidden = false;
+    renderAll();
+    try { window.scrollTo(0, 0); } catch (e){}
+  }
+
+  function submitForm(e){
+    if (e && e.preventDefault) e.preventDefault();
+    var name = fName.value.trim();
+    var b = parseNum(fBuy.value);
+    var q = parseNum(fQty.value);
+    var s = form.hold ? null : parseNum(fSell.value);
+    var us = form.market === 'us';
+    var fx = us ? parseNum(fFx.value) : null;
+    var buyDate = fBuyDate.value || todayStr();
+    var sellDate = form.hold ? '' : (fSellDate.value || buyDate);
+    var err = '';
+
+    if (!name) err = '종목명을 적어 주세요.';
+    else if (!(b > 0)) err = '매수 평균가를 넣어 주세요.';
+    else if (!(q > 0)) err = '수량을 넣어 주세요.';
+    else if (!form.hold && !(s > 0)) err = '매도 평균가를 넣어 주세요. 아직 안 팔았으면 「아직 보유 중」을 체크해요.';
+    else if (!form.hold && us && !(fx > 0)) err = '환율(원/달러)을 넣어 주세요.';
+    else if (!form.hold && sellDate < buyDate) err = '매도일이 매수일보다 빨라요.';
+    if (err){ fErr.textContent = err; return; }
+
+    var now = Date.now();
+    var rec;
+    if (state.editing){
+      var old = findRec(state.editing);
+      if (!old){ fErr.textContent = '고치려던 기록을 찾지 못했어요. 목록으로 돌아가 다시 해 주세요.'; return; }
+      rec = normalize({
+        id: old.id, name: name, market: form.market, buyDate: buyDate, sellDate: sellDate, hold: form.hold,
+        buy: b, sell: s, qty: q, fx: (us && fx > 0) ? fx : null,
+        reasons: form.reasons.slice(), emotions: form.emotions.slice(),
+        memo: fMemo.value.replace(/\s+$/, ''),
+        review: old.review, createdAt: old.createdAt || now, updatedAt: now
+      });
+    } else {
+      rec = normalize({
+        id: newId(), name: name, market: form.market, buyDate: buyDate, sellDate: sellDate, hold: form.hold,
+        buy: b, sell: s, qty: q, fx: (us && fx > 0) ? fx : null,
+        reasons: form.reasons.slice(), emotions: form.emotions.slice(),
+        memo: fMemo.value.replace(/\s+$/, ''),
+        review: { good: '', regret: '', next: '' }, createdAt: now, updatedAt: now
+      });
+    }
+    if (!writeRec(rec)){
+      fErr.textContent = '저장하지 못했어요. 저장 공간을 확인해 주세요.';
+      return;
+    }
+    if (us && fx > 0) state.lastFx = String(fx);
+    loadAll();
+    state.editing = null;
+    if (state.tab !== 'list') state.tab = 'list';
+    state.filter = 'all';
+    state.expanded = rec.id;
+    state.pendingDel = null;
+    formView.hidden = true;
+    listView.hidden = false;
+    renderAll();
+    try { window.scrollTo(0, 0); } catch (e2){}
+  }
+
+  /* ---------- form events ---------- */
+  $('newBtn').addEventListener('click', function(){ stashDrafts(); openForm(null); });
+  $('backBtn').addEventListener('click', closeForm);
+  $('cancelBtn').addEventListener('click', closeForm);
+  tradeForm.addEventListener('submit', submitForm);
+
+  fMarket.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('button') : null;
+    if (!b) return;
+    var mk = b.getAttribute('data-mk');
+    if (mk === form.market) return;
+    form.market = mk;
+    if (mk === 'us' && !fFx.value && state.lastFx) fFx.value = state.lastFx;
+    updateFormUI();
+    updateCalc();
+  });
+
+  fHold.addEventListener('change', function(){
+    form.hold = fHold.checked;
+    updateFormUI();
+    updateCalc();
+  });
+
+  [fBuy, fSell, fQty, fFx].forEach(function(el){
+    el.addEventListener('input', function(){ fErr.textContent = ''; updateCalc(); });
+  });
+  fName.addEventListener('input', function(){ fErr.textContent = ''; });
+
+  fReasons.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.tgchip') : null;
+    if (!b) return;
+    var t = b.getAttribute('data-r');
+    var i = form.reasons.indexOf(t);
+    if (i >= 0) form.reasons.splice(i, 1); else form.reasons.push(t);
+    b.classList.toggle('on', i < 0);
+  });
+  fEmotions.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.tgchip') : null;
+    if (!b) return;
+    var t = b.getAttribute('data-e');
+    var i = form.emotions.indexOf(t);
+    if (i >= 0) form.emotions.splice(i, 1); else form.emotions.push(t);
+    b.classList.toggle('on', i < 0);
+  });
+
+  /* ---------- boot ---------- */
+  loadAll();
+  renderAll();
+  // 급등포착기의 탭 전환(switchTab→renderCurrent)에서 부를 수 있게 열어 둠
+  window.TJ = { render: function(){ if (!listView.hidden){ loadAll(); renderAll(); } } };
+})();
+</script>
+<!-- journal-js:end -->
 </body>
 </html>
