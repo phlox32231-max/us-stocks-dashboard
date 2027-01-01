@@ -676,8 +676,22 @@
   .bfLines li{margin-top:5px}
   .bfLines li::marker{color:#6d675c;font-weight:900}
   .bfEmptySub{font-size:11.5px;color:var(--tx3);font-weight:600}
-  .wlcard .rank{font-size:12px}
-  .wlcard .chgBig{font-size:20px}
+  .wlcards{gap:6px}
+  .wlcard{padding:9px 12px 8px;border-radius:16px}
+  .wlcard .wltop{display:flex;align-items:baseline;gap:7px}
+  .wlcard .wlnm{flex:1;min-width:0;font-size:15px;font-weight:900;letter-spacing:-.01em;line-height:1.3}
+  .wlcard .wlnm .tk{font-style:normal;font-size:10.5px;font-weight:800;color:var(--tx3);background:#eef1f6;border-radius:6px;padding:1px 5px;margin-left:3px;vertical-align:2px;letter-spacing:0}
+  .wlcard .wlpct{flex:0 0 auto;font-size:18px;font-weight:900;letter-spacing:-.02em;line-height:1.2;white-space:nowrap}
+  .wlcard .wlpct.wait{font-size:11.5px;font-weight:700;color:var(--tx3)}
+  .wlcard .wlbot{display:flex;align-items:baseline;gap:6px;margin-top:1px;font-size:11px;color:var(--tx3);font-weight:700;line-height:1.4}
+  .wlcard .wlpx{flex:0 0 auto;font-size:12.5px;font-weight:900;color:var(--tx)}
+  .wlcard .wlpx i{font-style:normal;font-size:10.5px;font-weight:700;color:var(--tx3)}
+  .wlcard .wlnote{min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .wlcard .wlx{flex:0 0 auto;align-self:center;width:22px;height:22px;padding:0;border:0;border-radius:50%;background:#eef1f6;color:#667085;font:inherit;font-size:11px;font-weight:900;line-height:1;cursor:pointer}
+  .wlEmpty{margin:0;padding:9px 12px;border-radius:12px;background:rgba(109,103,92,.07);font-size:11.5px;font-weight:700;color:var(--tx3);line-height:1.45}
+  .shWlbar{padding:8px 14px 0}
+  .shWlBtn{width:100%;height:38px;border:1px solid var(--line);border-radius:12px;background:#eef1f6;color:var(--tx2);font:inherit;font-size:12.5px;font-weight:900;cursor:pointer}
+  .shWlBtn.on{background:rgba(13,148,136,.11);color:#0f766e;border-color:rgba(13,148,136,.35)}
 
   /* ══════ 🧮 가격 계산기 (한눈에 탭) ══════ */
   .calcBox{margin:12px 14px 0;background:var(--card);border-radius:var(--r);padding:0 13px;box-shadow:0 1px 3px rgba(16,24,40,.05)}
@@ -754,12 +768,12 @@
 
   <main>
     <section id="tab-brief" hidden>
+      <div class="hsec"><span class="hico">📌</span><b>내 관심종목</b><span class="hsub" id="bfWatchAt"></span></div>
+      <div id="bfWatch" class="cards wlcards"></div>
       <div id="bfHead"></div>
       <div id="bfTop" class="cards"></div>
       <div id="bfSum"></div>
-      <div class="hsec"><span class="hico">📌</span><b>내 관심종목</b><span class="hsub" id="bfWatchAt"></span></div>
-      <div id="bfWatch" class="cards"></div>
-      <p class="foot">☀️ 모닝 요약은 미국 장 시간대(프리장 19:30 · 본장 초반 23:55 · 마감 07:00, 한국 시간)마다 자동으로 새로 올라와요. 관심종목 시세는 30초마다 새로 불러오고, 투자 권유가 아니에요.</p>
+      <p class="foot">☀️ 모닝 요약은 미국 장 시간대(프리장 19:30 · 본장 초반 23:55 · 마감 07:00, 한국 시간)마다 자동으로 새로 올라와요. 관심종목 시세는 30초마다 새로 불러오고, 📌 담기·✕ 빼기는 이 폰에만 저장돼요. 투자 권유가 아니에요.</p>
     </section>
 
     <section id="tab-home">
@@ -983,6 +997,7 @@
       <div class="tt"><b id="shTk">-</b><span id="shName">-</span></div>
       <button class="shClose" id="shClose" aria-label="닫기">✕</button>
     </div>
+    <div class="shWlbar" id="shWlbar" hidden><button type="button" class="shWlBtn" id="shWatch">📌 관심종목 담기</button></div>
     <div class="shBody" id="shBody"></div>
   </div>
 </div>
@@ -2446,7 +2461,7 @@ function renderComm(sym){
 
 /* ══════════ ☀️ 모닝 요약 (surge/briefing.json) + 📌 관심종목 (../watchlist.json) ══════════ */
 const BF={data:null, at:0, err:null, busy:false};
-const WL={rows:[], at:0, err:null, busy:false};
+const WL={rows:[], base:[], local:{add:[],remove:[]}, at:0, err:null, busy:false};
 const BF_FRESH_MS=4*864e5;
 function briefSlotInfo(slot){
   const s=String(slot||'');
@@ -2491,6 +2506,48 @@ function briefStockCard(s, rk){
     +'</article>';
 }
 function watchRowSym(w){ return String((w&&(w.ticker||w.sym||w.symbol))||'').trim().toUpperCase(); }
+const WL_LS='surge_watchlist_v1';
+function loadWatchLocal(){
+  try{ const d=JSON.parse(localStorage.getItem(WL_LS)||'{}')||{};
+    WL.local={add:Array.isArray(d.add)?d.add.filter(x=>x&&(x.ticker||x.sym)):[], remove:Array.isArray(d.remove)?d.remove.map(x=>String(x).toUpperCase()):[]};
+  }catch(e){ WL.local={add:[],remove:[]}; }
+}
+function saveWatchLocal(){ try{ localStorage.setItem(WL_LS,JSON.stringify(WL.local)); }catch(e){} }
+function watchMerged(){
+  const out=[], seen={}, rem=WL.local.remove||[];
+  for(const w of WL.base){ const s=watchRowSym(w); if(!s||seen[s]||rem.indexOf(s)>=0) continue; seen[s]=1; out.push(w); }
+  for(const w of (WL.local.add||[])){ const s=watchRowSym(w); if(!s||seen[s]||rem.indexOf(s)>=0) continue; seen[s]=1; out.push(w); }
+  return out;
+}
+function watchIsIn(sym){ const s=String(sym||'').toUpperCase(); return WL.rows.some(w=>watchRowSym(w)===s); }
+function updateShWatch(sym){
+  const bar=$('#shWlbar'), b=$('#shWatch'); if(!bar||!b) return;
+  const s=String(sym||'').toUpperCase();
+  if(!s || s.indexOf('COIN:')===0){ bar.hidden=true; b.dataset.sym=''; return; }
+  bar.hidden=false; b.dataset.sym=s;
+  const inList=watchIsIn(s);
+  b.classList.toggle('on',inList);
+  b.textContent=inList?'📌 관심종목 빼기':'📌 관심종목 담기';
+}
+function applyWatchChange(quoteSym){
+  WL.rows=watchMerged();
+  if(quoteSym){ try{ fetchQuotes([quoteSym]); }catch(e){} }
+  if(st.tab==='brief') renderBriefWatch();
+  syncCalc();
+  updateShWatch(st.detailSym);
+}
+function watchAdd(sym,name){
+  const s=String(sym||'').toUpperCase(); if(!s) return;
+  const L=WL.local; L.remove=(L.remove||[]).filter(x=>x!==s); L.add=(L.add||[]).filter(w=>watchRowSym(w)!==s);
+  if(!WL.base.some(w=>watchRowSym(w)===s)) L.add.push({ticker:s, name:(name||s), note:'내가 담음', added:kstDayKey()});
+  saveWatchLocal(); applyWatchChange(s);
+}
+function watchRemove(sym){
+  const s=String(sym||'').toUpperCase(); if(!s) return;
+  const L=WL.local; L.add=(L.add||[]).filter(w=>watchRowSym(w)!==s);
+  if(WL.base.some(w=>watchRowSym(w)===s)){ L.remove=(L.remove||[]).filter(x=>x!==s); L.remove.push(s); }
+  saveWatchLocal(); applyWatchChange();
+}
 function watchCardHtml(w){
   const sym=watchRowSym(w);
   const q=st.quotes[sym]; const live=q?liveOf(q,st.sess):null;
@@ -2499,24 +2556,23 @@ function watchCardHtml(w){
   const px=(live&&live.px!=null)?live.px:null;
   const pct=(live&&live.pct!=null)?live.pct:null;
   const up=pct==null?null:pct>=0;
-  const sub=(w&&w.country)?String(w.country):(tv.country?countryTxt(tv.country):'');
+  const ctry=(w&&w.country)?String(w.country):(tv.country?countryTxt(tv.country):'');
   const note=(w&&w.note)?String(w.note):'';
-  let price;
-  if(px!=null) price='<div class="priceRow"><div class="priceBig">'+usd(px)+'</div><div class="priceSub"><span class="won">'+won(px)+'</span></div><div class="chgBig '+(up?'u':'d')+'">'+pctTxt(pct)+'</div></div>';
-  else price='<div class="priceRow"><div class="priceBig" style="color:var(--tx3);font-size:20px">-</div><div class="chgBig" style="color:var(--tx3);font-size:12px;font-weight:700">시세 확인 중…</div></div>';
+  const tail=[ctry,note].filter(Boolean).join(' · ');
+  const pctHtml=pct!=null?'<b class="wlpct '+(up?'u':'d')+'">'+pctTxt(pct)+'</b>':'<b class="wlpct wait">시세 확인 중</b>';
+  const pxHtml=px!=null?'<span class="wlpx">'+usd(px)+' <i>'+won(px)+'</i></span>':'';
   return '<article class="card wlcard" data-sym="'+esc(sym)+'">'
-    +'<div class="crow"><span class="rank">📌</span><div class="nm"><b>'+esc(nm)+' <em class="tk">'+esc(sym)+'</em></b>'+(sub?'<span>'+esc(sub)+'</span>':'')+'</div></div>'
-    +price
-    +(note?'<div class="sigs"><span class="sig blue">'+esc(note)+'</span></div>':'')
+    +'<div class="wltop"><div class="wlnm">'+esc(nm)+' <em class="tk">'+esc(sym)+'</em></div>'+pctHtml+'<button type="button" class="wlx" data-wlx="'+esc(sym)+'" aria-label="관심종목에서 빼기" title="관심종목에서 빼기">✕</button></div>'
+    +((pxHtml||tail)?'<div class="wlbot">'+pxHtml+(tail?'<span class="wlnote">'+esc(tail)+'</span>':'')+'</div>':'')
     +'</article>';
 }
 function renderBriefWatch(){
   const box=$('#bfWatch'); if(!box) return;
   const at=$('#bfWatchAt');
-  if(!WL.at&&!WL.rows.length){ box.innerHTML='<div class="loading">관심종목을 불러오는 중…</div>'; if(at) at.textContent=''; return; }
-  if(!WL.rows.length){ box.innerHTML='<div class="empty">'+(WL.err?'관심종목을 불러오지 못했어요.<br>잠시 뒤 다시 확인할게요.':'아직 등록된 관심종목이 없어요.')+'</div>'; if(at) at.textContent=''; return; }
+  if(!WL.at&&!WL.rows.length){ box.innerHTML='<div class="loading" style="padding:14px 16px">관심종목을 불러오는 중…</div>'; if(at) at.textContent=''; return; }
+  if(!WL.rows.length){ box.innerHTML='<div class="wlEmpty">'+(WL.err?'관심종목을 불러오지 못했어요. 잠시 뒤 다시 확인할게요.':'아직 관심종목이 없어요 — 종목을 열어 📌로 담아 보세요')+'</div>'; if(at) at.textContent=''; return; }
   box.innerHTML=WL.rows.map(watchCardHtml).join('');
-  if(at) at.textContent='누르면 상세 · 30초마다 갱신';
+  if(at) at.textContent='누르면 상세 · ✕ 빼기';
 }
 function renderBrief(){
   const top=$('#bfTop'), sum=$('#bfSum'), head=$('#bfHead'); if(!top||!sum) return;
@@ -2558,9 +2614,10 @@ async function loadWatchlist(force){
   try{
     const arr=await getJson('../watchlist.json?t='+Date.now());
     if(!Array.isArray(arr)) throw new Error('bad watchlist');
-    WL.rows=arr.filter(x=>x&&(x.ticker||x.sym||x.symbol)); WL.err=null;
+    WL.base=arr.filter(x=>x&&(x.ticker||x.sym||x.symbol)); WL.err=null;
   }catch(e){ WL.err=e; }
   WL.at=Date.now(); WL.busy=false;
+  WL.rows=watchMerged();
   const syms=WL.rows.map(watchRowSym).filter(Boolean);
   if(syms.length){ try{ await fetchQuotes(syms); }catch(e){} }
   if(st.tab==='brief') renderBrief(); else if(st.tab==='home') syncCalc();
@@ -2733,6 +2790,7 @@ function openSheet(sym){
   st.detailSym=sym;
   const name=(c&&c.name)||(rec&&rec.name)||cnbcName(q,sym)||(tv&&tv.description)||'';
   setSheetTitle(sym,name);
+  updateShWatch(sym);
   const body=$('#shBody');
   body.innerHTML='<div class="loading">차트와 수급을 불러오는 중…</div>';
   $('#sheet').hidden=false; document.body.classList.add('locked');
@@ -4040,7 +4098,17 @@ $('#nfRest').addEventListener('click',e=>{ if(e.target.closest('a')) return; con
 $('#afKings').addEventListener('click',e=>{ if(e.target.closest('a')) return; const card=e.target.closest('[data-sym]'); if(card) openSheet(card.dataset.sym); });
 $('#afList').addEventListener('click',e=>{ const card=e.target.closest('[data-sym]'); if(card) openSheet(card.dataset.sym); });
 $('#bfTop').addEventListener('click',e=>{ const c=e.target.closest('[data-bsym]'); if(c&&c.dataset.bsym) openAnySheet(c.dataset.bsym); });
-$('#bfWatch').addEventListener('click',e=>{ const c=e.target.closest('[data-sym]'); if(!c) return; const sym=c.dataset.sym; if(st.quotes[sym]||st.tvRows.get(sym)) openSheet(sym); else openAnySheet(sym); });
+$('#bfWatch').addEventListener('click',e=>{ const x=e.target.closest('[data-wlx]'); if(x){ e.preventDefault(); e.stopPropagation(); watchRemove(x.dataset.wlx); toast('관심종목에서 뺐어요'); return; } const c=e.target.closest('[data-sym]'); if(!c) return; const sym=c.dataset.sym; if(st.quotes[sym]||st.tvRows.get(sym)) openSheet(sym); else openAnySheet(sym); });
+$('#shWatch').addEventListener('click',function(){
+  const sym=(this.dataset.sym||st.detailSym||'').toUpperCase(); if(!sym||sym.indexOf('COIN:')===0) return;
+  if(watchIsIn(sym)){ watchRemove(sym); toast('관심종목에서 뺐어요'); }
+  else{
+    const c=st.detailArgs&&st.detailArgs.c; const tv=st.tvRows.get(sym)||{};
+    const nm=koOf(sym,(c&&c.name)||cnbcName(st.quotes[sym],sym)||tv.description||sym);
+    watchAdd(sym,nm); toast('📌 관심종목에 담았어요');
+  }
+  updateShWatch(sym);
+});
 $('#cTicker').addEventListener('change',()=>{ CALC.touched=true; syncCalc(); });
 ['#cAvg','#cQty','#cTarget','#cStop'].forEach(s=>{ $(s).addEventListener('input',runCalc); });
 $('#cReset').addEventListener('click',()=>{ $('#cQty').value=10; $('#cTarget').value=30; $('#cStop').value=-15; fillCalcAvg(); runCalc(); });
@@ -4129,7 +4197,7 @@ document.addEventListener('click',e=>{ if(!e.target.closest('.qbar')) qHide(); }
 
 function openCoinSheet(id){
   const c=st.coins.find(x=>x.id===id); if(!c) return; const meta=COINS[c.id]||[String(c.symbol||'').toUpperCase(),c.name];
-  st.detailSym='coin:'+id; $('#shTk').textContent=meta[0]; $('#shName').textContent=meta[1]+' · 24시간 거래 · 참고용';
+  st.detailSym='coin:'+id; $('#shTk').textContent=meta[0]; $('#shName').textContent=meta[1]+' · 24시간 거래 · 참고용'; updateShWatch(null);
   const p24=c.price_change_percentage_24h||0, p7=c.price_change_percentage_7d_in_currency||0;
   const sp=(c.sparkline_in_7d&&c.sparkline_in_7d.price)||[];
   let ma24=null,ma72=null; if(sp.length>=72){ let s1=0,s2=0; for(let i=sp.length-24;i<sp.length;i++)s1+=sp[i]; for(let i=sp.length-72;i<sp.length;i++)s2+=sp[i]; ma24=s1/24; ma72=s2/72; }
@@ -4168,7 +4236,7 @@ function init(){
   loadCaps(); loadHalts(); loadKickSeen();
   st.fullBars=new Map();
   loadMeta();
-  loadBrief(false); loadWatchlist(false);
+  loadWatchLocal(); loadBrief(false); loadWatchlist(false);
   (async()=>{ await loadFx(); await refresh(true); if(st.tab==='home') loadMarketNews(true); if(st.tab==='coin') refreshCoins(); setTimeout(()=>{ loadFilings(); }, 1200); })();
   setInterval(tickCd, 1000);
 }
