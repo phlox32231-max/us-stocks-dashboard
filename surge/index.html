@@ -261,6 +261,13 @@
   .lrow b{font-size:14.5px;font-weight:900}
   .lrow em{font-style:normal;margin-left:auto;font-size:11px;font-weight:800;color:var(--tx2)}
   .lrow b em{margin-left:4px;font-size:11px;font-weight:700;color:var(--tx3)}
+  .scen .srow{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border-radius:12px;margin-top:6px;font-size:12.5px;line-height:1.5}
+  .scen .srow span{flex:0 0 62px;font-weight:900;font-size:11.5px}
+  .scen .srow p{margin:0;font-weight:600}
+  .scen .srow.u{background:rgba(34,160,90,.10);color:var(--tx)}
+  .scen .srow.u span{color:var(--up)}
+  .scen .srow.d{background:rgba(220,60,60,.09);color:var(--tx)}
+  .scen .srow.d span{color:var(--down)}
   .rrrow b em{font-style:normal;margin-left:3px;font-size:11px;font-weight:700;color:var(--tx3)}
   .lrow em.u{color:var(--up)} .lrow em.d{color:var(--down)}
   .lbar{position:relative;height:6px;border-radius:99px;background:linear-gradient(90deg,#f4b3ab,#e9edf3 45%,#cfe9d9);margin:5px 0}
@@ -2508,6 +2515,20 @@ function renderDetail(c,bars,rec,loading){
   const lines=aiLines(c);
   html+='<div class="sec"><h3>🤖 AI 분석<small>지표를 계산해 만든 자동 해석 · 권유 아님</small></h3><div class="ai">'
     +lines.map(x=>'<div class="ailine"><span class="aii">'+x.i+'</span><p>'+esc(x.t)+'</p></div>').join('')+'</div></div>';
+
+  // 왕초보 한 줄 시나리오
+  if(plan){
+    const eW=usd(plan.entry)+(st.krw?'('+won(plan.entry)+')':'');
+    const tW=usd(plan.target)+(st.krw?'('+won(plan.target)+')':'');
+    const sW=usd(plan.sup)+(st.krw?'('+won(plan.sup)+')':'');
+    const stW=usd(plan.stop)+(st.krw?'('+won(plan.stop)+')':'');
+    const upLine=(plan.atHigh?'지금이 오늘 고점 부근이에요. ':'')+'<b>'+eW+' 위로 올라가서 계속 버티면</b> → 목표 '+tW+'까지 ('+pctTxt(plan.dTarget)+')';
+    const dnLine='<b>'+sW+' 아래로 내려가면</b> → 힘이 빠진 거니까 손절 '+stW+'에서 정리 ('+pctTxt(plan.dStop)+')';
+    html+='<div class="sec"><h3>🧒 왕초보 한 줄 시나리오<small>조건부 참고 · 맞히는 예측 아님</small></h3><div class="scen">'
+      +'<div class="srow u"><span>▲ 오르면</span><p>'+upLine+'</p></div>'
+      +'<div class="srow d"><span>▼ 내리면</span><p>'+dnLine+'</p></div>'
+      +'<p class="dim" style="margin-top:7px">버틴다는 건 5분 넘게 그 가격 위에 머무는 거예요. 가격이 어느 쪽으로 가든 이 두 줄 안에서 대응하면 돼요. 투자 권유 아님.</p></div></div>';
+  }
 
   // 매매 참고 기준
   if(plan){
