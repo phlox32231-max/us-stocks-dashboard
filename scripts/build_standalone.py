@@ -24,8 +24,8 @@ def main():
     # </script> 로 스크립트가 끊기지 않게 '<' 를 이스케이프한다(JSON에서는 \u003c 와 < 가 같은 값)
     payload = payload.replace("<", "\\u003c").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
 
-    # 파일 하나로 열면 index.html 이 없으니 돌아가기 링크를 안내 문구로 바꾼다
-    html = html.replace('<a class="back" href="index.html">← 급등주 리포트</a>',
+    # 파일 하나로 열면 급등포착기(surge/)가 없으니 돌아가기 링크를 안내 문구로 바꾼다
+    html = html.replace('<a class="back" href="surge/">← 급등포착기</a>',
                         '<span class="back" style="color:var(--tx3)">파일로 받은 버전</span>')
 
     tag = '<script id="diag-data" type="application/json">%s</script>\n<script>' % payload
