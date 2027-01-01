@@ -773,10 +773,10 @@
 .tabs{overflow-x:auto!important;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tabs{overflow-x:hidden!important;gap:1px!important;padding:4px 3px!important}
-.tabs button{flex:1 1 0!important;min-width:0!important;padding:6px 0!important;font-size:clamp(7.8px,2.2vw,10.5px)!important;letter-spacing:-.03em}
-.tabs button i{font-size:12.5px}
+.tabs button{flex:1 1 0!important;min-width:0!important;padding:6px 0!important;font-size:clamp(8.5px,2.9vw,11.5px)!important;letter-spacing:-.02em}
+.tabs button i{font-size:14px}
 .tabs .cnt{font-size:7.5px!important;margin-left:0!important;line-height:1.1}
-@media (max-width:340px){.tabs button{font-size:7.3px!important;padding:5px 0!important}}
+@media (max-width:340px){.tabs button{font-size:8.5px!important;padding:5px 0!important}}
 .mkb{font-size:9.5px;font-weight:800;padding:1px 6px;border-radius:6px;letter-spacing:0;white-space:nowrap;vertical-align:1px;line-height:1.5}
 .mkb.K{background:rgba(37,99,235,.10);color:#1d4ed8}
 .mkb.Q{background:rgba(180,83,9,.10);color:#b45309}
@@ -1030,7 +1030,6 @@
     <button data-tab="screen"><i>🔎</i>필터</button>
     <button data-tab="risk"><i>⚠️</i>위험<b class="cnt" id="tabRiskCnt"></b></button>
     <button data-tab="guide"><i>📖</i>보는법</button>
-    <button data-tab="book"><i>📚</i>참고서</button>
     <button data-tab="journal"><i>📓</i>매매일지</button>
   </nav>
 
@@ -1185,9 +1184,7 @@
           <div class="body">이 페이지는 무료 공개 데이터로 <b>보여주기만</b> 해요. 매수·매도 추천이 아니고, 모든 점수·해석·참고가는 지표를 계산한 값이에요.<br>• 시세: 트레이딩뷰 무료 스캐너(국장) — 실제보다 <b>약 20분 늦을 수 있어요</b>.<br>• 위험 태그·공매도·시장조치 목록: 한국거래소 정보데이터시스템 공개 목록 스냅샷(하루 몇 번 자동 갱신, 기준 시각 표시).<br>• 뉴스·공시: 네이버 금융 종목 뉴스·공시 목록 스냅샷(최근 거래일 주요 후보 종목만).<br>• <b>분봉 차트는 없어요</b> — 국장 1분봉을 브라우저에서 바로 부를 수 있는 무료 경로가 없어서 뺐어요. 차트는 종목 상세의 네이버 금융·트레이딩뷰 링크로 봐 주세요.<br>• 실제 주문 전에는 증권사 앱에서 현재가와 호가를 꼭 확인하세요.</div>
         </details>
       </div>
-    </section>
-
-    <section id="tab-book" hidden>
+      <div class="hsec" style="margin-top:18px"><span class="hico">📚</span><b>참고서</b><span class="hsub">규칙 · 용어 · 제도</span></div>
       <div class="smbox" id="smRules">
         <div class="smh"><span aria-hidden="true">🧭</span> 소미 님에겐 이렇게 — 투자 성공 규칙</div>
         <p class="smsub">그동안의 매매 기록에서 뽑은 규칙이에요. 투자 조언이 아니라 지키기 위한 메모예요.</p>
@@ -2373,7 +2370,8 @@ document.addEventListener('visibilitychange',function(){ if(document.hidden) ret
   var s=calcSession(); st.sessObj=s; st.sess=s.sess; st.sessLabel=s.label; st.dateKey=s.key;
   renderHeader(); renderBook();
   var h=(location.hash||'').replace('#','');
-  if(['rank','rvol','value','cap','screen','risk','guide','book','journal'].indexOf(h)>=0) st.tab=h;
+  if(h==='book'){ h='guide'; try{ history.replaceState(null,'','#guide'); }catch(e){} }
+  if(['rank','rvol','value','cap','screen','risk','guide','journal'].indexOf(h)>=0) st.tab=h;
   $$('#tabs button').forEach(function(b){ b.classList.toggle('on', b.dataset.tab===st.tab); });
   $$('main > section').forEach(function(sec){ sec.hidden = sec.id!=='tab-'+st.tab; });
   Promise.all([loadUni(),loadRisk()]).then(function(){

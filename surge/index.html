@@ -398,7 +398,7 @@
   .qdrop{background:#fbf9f3}
   .qrow{border-top-color:var(--line)}
   .tabs{position:sticky;left:0;right:0;top:0;bottom:auto;margin:0;padding:4px 4px;z-index:45;border-radius:0;background:#fbf9f3;border-bottom:1px solid #ddd8cb;box-shadow:0 2px 8px rgba(60,50,30,.06);gap:2px;overflow-x:hidden;flex-wrap:nowrap;display:flex;width:100%;box-sizing:border-box}
-  .tabs button{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:5px 0;border-radius:5px;font-size:clamp(8px,2.35vw,9px);font-weight:800;color:#5b6676;line-height:1.15;white-space:nowrap;overflow:hidden}
+  .tabs button{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:5px 0;border-radius:5px;font-size:clamp(8.5px,2.55vw,9.5px);font-weight:800;color:#5b6676;line-height:1.15;white-space:nowrap;overflow:hidden}
   .tabs button[data-tab="brief"]{flex-grow:1.7}
   .tabs button i{font-style:normal;font-size:13px;line-height:1.1}
   .tabs button.on{background:rgba(109,103,92,.12);color:#6d675c;box-shadow:inset 0 2px 0 0 #6d675c}
@@ -901,7 +901,6 @@
     <button data-tab="acc"><i>🧺</i>매집</button>
     <button data-tab="coin"><i>🪙</i>코인</button>
     <button data-tab="guide"><i>📖</i>보는법</button>
-    <button data-tab="book"><i>📚</i>참고서</button>
   </nav>
 
   <div id="alertBar" class="alertbar" hidden></div>
@@ -1092,7 +1091,6 @@
           <summary><span class="ico">⚠️</span>꼭 알아두세요<span class="chev">▾</span></summary>
           <div class="body">이 페이지는 무료 시세로 <b>보여주기만</b> 해요. 매수·매도 추천이 아니고, AI 분석·점수·참고가는 모두 지표를 계산한 값이에요. 무료 데이터는 <b>약 15분 늦게</b> 반영될 수 있어요(후보 목록은 트레이딩뷰, 가격은 CNBC 기준). 이미 하루 <b>150% 넘게 오른 종목</b>과 <b>이스라엘 기업</b>은 후보에서 빼요. 실제 가격은 토스증권에서 확인하세요.</div>
         </details>
-      </div>
         <details>
           <summary><span class="ico">🧭</span>상태 배지(급등·꺾임·반등·설거지·거래량·급락)는 어떻게 정해요?<span class="chev">▾</span></summary>
           <div class="body">단타맵처럼 상태별로 묶어 보여 주지만, 판정은 이 페이지 데이터(등락률·고점 대비 위치·VWAP·5분선/20분선·RVOL)로 계산한 <b>자체 규칙(추정)</b>이에요.<br>• <b>📉 급락</b>: 등락률 -10% 이하<br>• <b>🪣 설거지 의심(추정)</b>: 고점 대비 -25% 이상 밀림 + RVOL 3배↑ + 장중 고점이 전일 종가보다 +30%↑(또는 등락률 +40%↑)<br>• <b>🔥 급등</b>: +20% 이상, 또는 +8% 이상이면서 RVOL 2배↑나 고점의 90% 위<br>• <b>↘ 꺾임(추정)</b>: +3% 이상 올랐는데 고점 대비 -12% 이상 밀렸고 5분 흐름이 약세거나 VWAP 아래<br>• <b>↗ 반등(추정)</b>: 오늘 저점에서 +5% 이상 올라오고 5분 흐름이 위쪽<br>• <b>📊 거래량 급증</b>: RVOL 5배 이상<br>상태 배지는 종목 카드·상세에 표시되고, 랭킹 탭의 거래량 5배↑·저점 반등 칩으로도 걸러 볼 수 있어요.</div>
@@ -1125,9 +1123,8 @@
           <summary><span class="ico">⚡</span>지금 오르는 미국 주식은 뭔가요?<span class="chev">▾</span></summary>
           <div class="body">한눈에 탭과 랭킹 탭의 <b>⚡ 지금 오르는</b> 칩에서 <b>$5 미만</b>이면서 지금 오르는 종목을 현재가·등락률·거래량·RVOL과 함께 보여줘요. 프리마켓·애프터장이면 그 시간대 등락률을 우선 쓰고, 없으면 정규장 값을 써요. 종목마다 <b>한 줄 이유</b>(뉴스 제목·최근 공시 요약, 없으면 뉴스 없음)를 붙여요.</div>
         </details>
-      <div id="gdFollow"></div>
-    </section>
-    <section id="tab-book" hidden>
+      </div>
+      <div class="hsec" style="margin-top:18px"><span class="hico">📚</span><b>참고서</b><span class="hsub">소미 님 규칙 · 실전 룰 · 용어</span></div>
       <div class="smbox" id="smRules">
         <div class="smh"><span aria-hidden="true">🧭</span> 소미 님에겐 이렇게 — 투자 성공 규칙</div>
         <p class="smsub">사주(정화 일간·식신 넷)와 ISFP 성향, 그동안의 매매 기록에서 뽑은 규칙이에요. 투자 조언이 아니라 지키기 위한 메모예요.</p>
@@ -4646,7 +4643,6 @@ function followHtml(){
 }
 function renderFollow(){
   const a=$('#bkFollow'); if(a) a.innerHTML=followHtml();
-  const b=$('#gdFollow'); if(b) b.innerHTML=followHtml();
 }
 
 /* ── 💡 실전 팁 (한 줄에 {제목, 본문, 이유} 로 추가/수정) ── */
@@ -4778,7 +4774,7 @@ $('#homeNow').addEventListener('click',e=>{ const b=e.target.closest('[data-gora
 $('#alertBar').addEventListener('click',e=>{ const c=e.target.closest('[data-sym]'); if(c) openSheet(c.dataset.sym); });
 $('#tabs').addEventListener('click',e=>{ const b=e.target.closest('[data-tab]'); if(!b) return; switchTab(b.dataset.tab); });
 function switchTab(t){ st.tab=t; $$('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.tab===t));
-  ['brief','home','rank','news','cap','scre','after','acc','coin','guide','book'].forEach(k=>{ const s=$('#tab-'+k); if(s) s.hidden=(k!==t); });
+  ['brief','home','rank','news','cap','scre','after','acc','coin','guide'].forEach(k=>{ const s=$('#tab-'+k); if(s) s.hidden=(k!==t); });
   const tb=$('#tabs'), onb=$('#tabs button.on'); if(tb&&onb){ try{ tb.scrollLeft=Math.max(0,onb.offsetLeft-(tb.clientWidth-onb.offsetWidth)/2); }catch(e){} }
   if(t==='home'){ renderHome(); loadMarketNews(false); }
   else if(t==='news'){ renderNewsTab(); loadNewsTab(false); }
@@ -4788,9 +4784,9 @@ function switchTab(t){ st.tab=t; $$('#tabs button').forEach(x=>x.classList.toggl
   else if(t==='rank') renderRank();
   else if(t==='cap') renderCap();
   else if(t==='coin'){ if(!st.coins.length||Date.now()-st.coinsAt>60000) refreshCoins(); else renderCoins(); }
-  else if(t==='guide'){ renderFollow(); }
-  else if(t==='book'){ renderRules(); renderBook(); }
+  else if(t==='guide'){ renderRules(); renderBook(); }
   else if(t==='brief'){ renderBrief(); loadBrief(false); loadWatchlist(false); }
+  try{ history.replaceState(null,'','#'+t); }catch(e){}
   window.scrollTo(0,0); }
 $('#capSum').addEventListener('click',e=>{ const b=e.target.closest('[data-crit]'); if(!b) return; st.crit=+b.dataset.crit; try{localStorage.setItem(LS.crit,st.crit);}catch(e){} renderCap(); renderHeader(); });
 $('#capDateChips').addEventListener('click',e=>{ const b=e.target.closest('[data-cd]'); if(!b) return; st.capDate=b.dataset.cd; renderCap(); });
@@ -4965,6 +4961,9 @@ function init(){
   loadWatchLocal(); loadBrief(false); loadWatchlist(false);
   (async()=>{ await loadFx(); await refresh(true); if(st.tab==='home') loadMarketNews(true); if(st.tab==='coin') refreshCoins(); setTimeout(()=>{ loadFilings(); }, 1200); })();
   setInterval(tickCd, 1000);
+  try{ let h=(location.hash||'').replace('#',''); if(h==='book') h='guide';
+    if(['brief','home','rank','news','cap','scre','after','acc','coin','guide'].indexOf(h)>=0) switchTab(h);
+  }catch(e){}
 }
 init();
 })();
