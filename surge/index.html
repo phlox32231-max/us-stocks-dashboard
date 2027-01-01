@@ -261,6 +261,7 @@
   .lrow b{font-size:14.5px;font-weight:900}
   .lrow em{font-style:normal;margin-left:auto;font-size:11px;font-weight:800;color:var(--tx2)}
   .lrow b em{margin-left:4px;font-size:11px;font-weight:700;color:var(--tx3)}
+  .rrrow b em{font-style:normal;margin-left:3px;font-size:11px;font-weight:700;color:var(--tx3)}
   .lrow em.u{color:var(--up)} .lrow em.d{color:var(--down)}
   .lbar{position:relative;height:6px;border-radius:99px;background:linear-gradient(90deg,#f4b3ab,#e9edf3 45%,#cfe9d9);margin:5px 0}
   .lbar .cur{position:absolute;top:-3px;width:12px;height:12px;border-radius:50%;background:#1f2937;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transform:translateX(-50%)}
@@ -2516,7 +2517,7 @@ function renderDetail(c,bars,rec,loading){
     html+='<div class="lrow e"><span class="ll">🔵 돌파 진입</span><b>'+usd(plan.entry)+(st.krw?' <em>'+won(plan.entry)+'</em>':'')+'</b><em>현재에서 '+pctTxt(plan.dEntry)+(plan.atHigh?' · 지금 고점 부근':'')+'</em></div>';
     if(plan.pull) html+='<div class="lrow p"><span class="ll">🟣 눌림 진입</span><b>'+usd(plan.pull)+(st.krw?' <em>'+won(plan.pull)+'</em>':'')+'</b><em>현재에서 '+pctTxt(plan.dPull)+'</em></div>';
     html+='<div class="lrow s"><span class="ll">🔴 손절 참고</span><b>'+usd(plan.stop)+(st.krw?' <em>'+won(plan.stop)+'</em>':'')+'</b><em class="d">현재에서 '+pctTxt(plan.dStop)+'</em></div>';
-    html+='</div><div class="rrrow"><span>손익비(돌파) <b>'+plan.rr.toFixed(1)+'배</b></span>'+(plan.rrPull!=null?'<span>손익비(눌림) <b>'+plan.rrPull.toFixed(1)+'배</b></span>':'')+'<span>지지선 <b>'+usd(plan.sup)+'</b></span><span>오늘 폭 <b>'+usd(plan.range)+'</b></span></div>'
+    html+='</div><div class="rrrow"><span>손익비(돌파) <b>'+plan.rr.toFixed(1)+'배</b></span>'+(plan.rrPull!=null?'<span>손익비(눌림) <b>'+plan.rrPull.toFixed(1)+'배</b></span>':'')+'<span>지지선 <b>'+usd(plan.sup)+(st.krw?' <em>'+won(plan.sup)+'</em>':'')+'</b></span><span>오늘 폭 <b>'+usd(plan.range)+(st.krw?' <em>'+won(plan.range)+'</em>':'')+'</b></span></div>'
       +'<p class="dim" style="margin-top:6px">돌파 진입은 오늘 고점 위에서 버틸 때, 눌림 진입은 지지선까지 내려왔을 때, 손절은 지지선 아래로 내려갈 때 기준이에요.</p></div>';
   }
 
